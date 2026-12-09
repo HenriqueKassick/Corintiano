@@ -14,7 +14,8 @@ const links = [
 <header class="header">
   <div class="header__inner">
     <a class="logo" href="#inicio" aria-label="Escritório Corintiano, voltar ao início">
-      <span class="logo__marca" style={`--src: url(${logo.src})`}></span>
+      <!-- URL entre aspas: em desenvolvimento o caminho tem espaço ("Site Corintiano") e, sem aspas, a máscara quebra. -->
+      <span class="logo__marca" style={`--src: url(${JSON.stringify(logo.src)})`}></span>
     </a>
 
     <button class="header__menu" type="button" aria-expanded="false" aria-controls="menu-principal">
