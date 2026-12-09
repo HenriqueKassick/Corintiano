@@ -1,0 +1,69 @@
+/*
+ * Tokens e animações globais do site.
+ * Valores vindos do protótipo (prototipo/styles.css) e do padrão de motion
+ * (docs/DESIGN_DIRECTION.md, seção 10): a saída é sempre mais curta que a entrada.
+ */
+:root {
+  --g-0: #fefefe;
+  --g-100: #efefef;
+  --g-200: #e0e0e0;
+  --g-500: #8d8d8d;
+  --g-600: #6b6b6b;
+  --g-900: #232323;
+  --g-950: #1a1a1a;
+
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --dur-press: 0.16s;
+  --dur-exit: 0.2s;
+  --dur-enter: 0.45s;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+    filter: blur(6px);
+  }
+}
+@keyframes enter-sm {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.8;
+    filter: blur(4px);
+  }
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* !important é intencional: movimento reduzido precisa vencer qualquer animação de componente. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+  }
+}

@@ -53,7 +53,10 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
     <label for="f-mensagem">Mensagem</label>
     <textarea id="f-mensagem" name="mensagem" rows="3"></textarea>
   </div>
-  <button class="form__submit" type="submit">Enviar mensagem</button>
+  <button class="form__submit" type="submit">
+    <span class="form__spinner" aria-hidden="true"></span>
+    <span class="form__label">Enviar mensagem</span>
+  </button>
   <p class="form__status" role="status"></p>
 </form>
 
@@ -91,24 +94,192 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
       });
     }
 
+    const label = submit?.querySelector<HTMLElement>('.form__label');
+    const idleLabel = label?.textContent ?? '';
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let busy = false;
+
+    // Saída da mensagem anterior: mais curta e discreta que a entrada.
+    const hideStatus = async () => {
+      if (!status?.textContent) return;
+      if (!reducedMotion.matches) {
+        status.classList.add('is-leaving');
+        await new Promise((done) => setTimeout(done, 200));
+      }
+      status.classList.remove('is-leaving');
+      status.textContent = '';
+    };
+
+    const setLoading = (on: boolean) => {
+      if (!submit || !label) return;
+      // aria-disabled em vez de disabled: o botão não perde o foco durante o envio.
+      submit.classList.toggle('is-loading', on);
+      if (on) submit.setAttribute('aria-busy', 'true');
+      else submit.removeAttribute('aria-busy');
+      submit.setAttribute('aria-disabled', String(on));
+      label.textContent = on ? 'Enviando…' : idleLabel;
+    };
+
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (!status || !submit) return;
-      status.textContent = '';
+      if (!status || !submit || busy) return;
       const invalid = fields.filter((field) => !check(field));
       if (invalid.length > 0) {
+        await hideStatus();
         invalid[0]?.focus();
         return;
       }
-      submit.disabled = true;
-      submit.setAttribute('aria-busy', 'true');
+      busy = true;
+      setLoading(true);
       const payload = Object.fromEntries(new FormData(form)) as Record<string, string>;
-      const result = await submitContact(payload, form.dataset.endpoint ?? '/api/contato');
-      submit.disabled = false;
-      submit.removeAttribute('aria-busy');
-      status.textContent = result.ok ? SUCCESS : FAILURE;
+      const [result] = await Promise.all([
+        submitContact(payload, form.dataset.endpoint ?? '/api/contato'),
+        hideStatus(),
+      ]);
+      setLoading(false);
+      busy = false;
       status.dataset.state = result.ok ? 'success' : 'error';
+      status.textContent = result.ok ? SUCCESS : FAILURE;
       if (result.ok) form.reset();
     });
   }
 </script>
+
+<style>
+  .contact-form {
+    display: grid;
+    gap: 16px;
+    max-width: 640px;
+  }
+  .field {
+    display: grid;
+    gap: 6px;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    font: inherit;
+    padding: 12px 14px;
+    border: 1px solid var(--g-200);
+    border-radius: 10px;
+    background: var(--g-0);
+    color: var(--g-950);
+    transition:
+      border-color 0.2s var(--ease),
+      background-color 0.2s var(--ease);
+  }
+  .field input:hover,
+  .field select:hover,
+  .field textarea:hover {
+    border-color: var(--g-500);
+  }
+  .field :focus-visible {
+    outline: 2px solid var(--g-950);
+    outline-offset: 1px;
+    border-color: var(--g-950);
+  }
+  .field [aria-invalid='true'] {
+    border-color: var(--g-950);
+    border-width: 2px;
+  }
+
+  /* Erro do campo: entra curto, logo abaixo do campo. */
+  .field__err {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--g-950);
+    animation: enter-sm 0.24s var(--ease-out) backwards;
+  }
+  .field__err:empty {
+    display: none;
+  }
+
+  .form__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--g-950);
+    color: var(--g-0);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 0.25s var(--ease),
+      transform var(--dur-press) var(--ease-out);
+  }
+  .form__submit:active {
+    transform: scale(0.97);
+  }
+  .form__submit:focus-visible {
+    outline: 2px solid var(--g-950);
+    outline-offset: 3px;
+  }
+
+  /* Envio em andamento: indicador giratório ao lado do texto. */
+  .form__spinner {
+    display: none;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+  }
+  .form__submit.is-loading {
+    cursor: progress;
+  }
+  .form__submit.is-loading .form__spinner {
+    display: block;
+    animation:
+      spin 0.7s linear infinite,
+      fade-in 0.2s var(--ease-out) backwards;
+  }
+
+  /* Resultado do envio: entrada suave com ícone; saída curta. */
+  .form__status {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--g-100);
+    color: var(--g-900);
+    animation: enter var(--dur-enter) var(--ease-out) backwards;
+  }
+  .form__status:empty {
+    display: none;
+  }
+  .form__status::before {
+    content: '✓';
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--g-950);
+    color: var(--g-0);
+    font-size: 13px;
+    line-height: 1;
+    animation: pop 0.4s var(--ease-out) 0.12s backwards;
+  }
+  .form__status[data-state='error'] {
+    background: var(--g-950);
+    color: var(--g-0);
+  }
+  .form__status[data-state='error']::before {
+    content: '!';
+    background: var(--g-0);
+    color: var(--g-950);
+  }
+  .form__status.is-leaving {
+    animation: leave var(--dur-exit) var(--ease-in) forwards;
+  }
+</style>
