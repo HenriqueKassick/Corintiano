@@ -22,6 +22,46 @@ test.describe('Home: Header, Hero e Serviços', () => {
     await expect(foto).toHaveAttribute('alt', /Fabrício Werb/);
   });
 
+  test('renderiza o SVG oficial transparente na proporção correta', async ({ page }) => {
+    const logo = page.locator('.logo__marca');
+    const logoAsset = await logo.evaluate((el) => {
+      const style = getComputedStyle(el);
+      const source = style.maskImage.match(/^url\(["']?(.*?)["']?\)$/)?.[1];
+      const { width, height } = el.getBoundingClientRect();
+
+      if (!source) throw new Error('A máscara do logo oficial não foi configurada');
+      return { source, aspectRatio: width / height };
+    });
+
+    expect(logoAsset.source).toContain('logo-corintiano');
+    expect(logoAsset.aspectRatio).toBeCloseTo(454 / 99, 2);
+
+    const alpha = await page.evaluate(async (source) => {
+      const image = new Image();
+      image.src = source;
+      await image.decode();
+
+      const canvas = document.createElement('canvas');
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('Não foi possível verificar a transparência do logo');
+      context.drawImage(image, 0, 0);
+
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+      let transparent = 0;
+      let painted = 0;
+      for (let index = 3; index < pixels.length; index += 4) {
+        if (pixels[index] === 0) transparent += 1;
+        else painted += 1;
+      }
+      return { transparent, painted };
+    }, logoAsset.source);
+
+    expect(alpha.transparent).toBeGreaterThan(0);
+    expect(alpha.painted).toBeGreaterThan(0);
+  });
+
   test('a frase institucional é lida inteira por leitores de tela', async ({ page }) => {
     await expect(page.locator('.hero__frase')).toContainText(
       'Há mais de 50 anos, oferecemos soluções contábeis, fiscais e trabalhistas para empresas de Sapiranga e região, com experiência e atendimento próximo.',
@@ -197,10 +237,25 @@ test.describe('Hero em dois tempos (desktop)', () => {
 
   test('o header acompanha o tema da seção embaixo dele', async ({ page }) => {
     const header = page.locator('.header');
+    const logo = page.locator('.logo__marca');
     await expect(header).not.toHaveClass(/is-light/);
+    const expectLogoColorToMatchHeader = async () => {
+      await expect
+        .poll(async () => {
+          const [logoColor, headerColor] = await Promise.all([
+            logo.evaluate((el) => getComputedStyle(el).backgroundColor),
+            header.evaluate((el) => getComputedStyle(el).color),
+          ]);
+          return logoColor === headerColor;
+        })
+        .toBe(true);
+    };
+    await expectLogoColorToMatchHeader();
+
     await page.locator('#servicos').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
     await expect(header).toHaveClass(/is-light/);
     await expect(header).toHaveClass(/is-solid/);
+    await expectLogoColorToMatchHeader();
     const progresso = await page
       .locator('.header__progresso')
       .evaluate((el) => getComputedStyle(el).transform);
