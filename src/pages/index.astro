@@ -1,6 +1,11 @@
 ---
+import ClientesSection from '../components/ClientesSection.astro';
 import ContactForm from '../components/ContactForm.astro';
+import ConversaSection from '../components/ConversaSection.astro';
+import DiferenciaisSection from '../components/DiferenciaisSection.astro';
 import Hero from '../components/Hero.astro';
+import HistoriaSection from '../components/HistoriaSection.astro';
+import PessoasSection from '../components/PessoasSection.astro';
 import ServicesSection from '../components/ServicesSection.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -14,6 +19,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <main id="conteudo">
     <Hero />
     <ServicesSection />
+    <ConversaSection />
+    <DiferenciaisSection />
+    <ClientesSection />
+    <HistoriaSection />
+    <PessoasSection />
     <!-- As próximas seções da Home (docs/HOME_ARQUITETURA_E_COPY.md) entram em outras Issues. -->
     <section class="contato container" id="contato" data-header="light" aria-labelledby="contato-titulo">
       <h2 id="contato-titulo">Conte um pouco sobre sua empresa.</h2>

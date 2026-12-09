@@ -19,15 +19,21 @@
   --cinza-200: #dee3e7;
   --cinza-300: #c4ccd2;
   --cinza-400: #b9b9b9; /* rótulos sobre o azul-noite */
+  --cinza-500: #6f8291; /* texto secundário grande sobre branco */
   --cinza-600: #526675;
   --cinza-800: #37444f;
 
   /* Tipografia: Outfit, servida pelo próprio site (sem requisição a terceiros). */
   --fonte: "Outfit Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 
+  --azul-profundo: #00152a; /* rodapé */
+
   /* Layout */
   --largura: 1312px;
   --margem: clamp(20px, 5vw, 64px);
+  --secao: 80px;
+  --raio-lg: 24px;
+  --raio-md: 20px;
 
   /* Motion (docs/DESIGN_DIRECTION.md, seção 10): a saída é sempre mais curta que a entrada. */
   --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
@@ -37,6 +43,12 @@
   --dur-exit: 0.2s;
   --dur-enter: 0.45s;
   --dur-reveal: 0.75s;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --secao: 128px;
+  }
 }
 
 *,
@@ -157,6 +169,48 @@ body.menu-aberto {
 .btn--azul:hover {
   background: var(--azul-titulo);
 }
+.btn--contorno {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+}
+.btn--contorno:hover {
+  border-color: var(--branco);
+  background: var(--branco);
+  color: #38393a;
+}
+
+/* Blocos de texto das seções. */
+.titulo-secao {
+  font-size: clamp(2.125rem, 4.1vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.texto-apoio {
+  max-width: 60ch;
+  color: var(--cinza-600);
+  font-size: 1.125rem;
+}
+.link-seta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.link-seta::after {
+  content: "→";
+  flex: none;
+  transition: translate 0.25s var(--ease);
+}
+.link-seta:hover::after {
+  translate: 4px 0;
+}
 
 /* Revelação ao rolar: só esconde quando o JavaScript está ativo. */
 .js [data-reveal] {
@@ -168,9 +222,19 @@ body.menu-aberto {
     translate var(--dur-reveal) var(--ease-out) var(--atraso, 0s),
     filter var(--dur-reveal) var(--ease-out) var(--atraso, 0s);
 }
+.js [data-reveal="bloco"] {
+  translate: 0 24px;
+  scale: 0.92;
+  transition:
+    opacity 0.8s var(--ease-out) var(--atraso, 0s),
+    translate 0.9s var(--ease-out) var(--atraso, 0s),
+    scale 0.9s var(--ease-out) var(--atraso, 0s),
+    filter 0.8s var(--ease-out) var(--atraso, 0s);
+}
 .js [data-reveal].is-visible {
   opacity: 1;
   translate: 0 0;
+  scale: 1;
   filter: none;
 }
 
@@ -264,6 +328,7 @@ body.menu-aberto {
   .js [data-reveal] {
     opacity: 1;
     translate: none;
+    scale: none;
     filter: none;
   }
 }

@@ -6,7 +6,7 @@ const ENDPOINT = '**/api/contato';
 async function fill(page: import('@playwright/test').Page) {
   await page.getByLabel('Nome completo').fill('Maria Teste');
   await page.getByLabel('Telefone / WhatsApp').fill('(51) 93039-6414');
-  await page.getByLabel('E-mail').fill('maria@exemplo.com.br');
+  await page.getByLabel('E-mail', { exact: true }).fill('maria@exemplo.com.br');
   await page.getByLabel('Serviço de interesse').selectOption('Assessoria Contábil');
 }
 

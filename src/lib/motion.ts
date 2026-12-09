@@ -29,3 +29,22 @@ export function temaEm(y: number, faixas: readonly Faixa[]): 'escuro' | 'claro' 
   if (!faixa) return undefined;
   return faixa.escuro ? 'escuro' : 'claro';
 }
+
+export type Deslocamento = { y: number; rotacao: number };
+
+/**
+ * Parallax: deslocamento de um elemento conforme a área que o contém passa pela tela.
+ * Fica em -amplitude quando a área entra por baixo, 0 no centro e +amplitude quando sai por cima.
+ * Com `giro`, gira de 0 até 2 × giro graus no mesmo percurso.
+ */
+export function parallax(
+  y: number,
+  vh: number,
+  topo: number,
+  altura: number,
+  amplitude: number,
+  giro = 0,
+): Deslocamento {
+  const relativo = clamp((y + vh / 2 - (topo + altura / 2)) / (vh / 2 + altura / 2), -1, 1);
+  return { y: relativo * amplitude, rotacao: giro ? (relativo + 1) * giro : 0 };
+}
