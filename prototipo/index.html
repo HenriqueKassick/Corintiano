@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escritório Corintiano | Contabilidade em Sapiranga, RS</title>
+  <meta name="description" content="Escritório de contabilidade em Sapiranga desde 1975. Assessoria contábil, fiscal e trabalhista para empresas. Conheça o Corintiano.">
+  <meta name="robots" content="noindex">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Raleway:wght@300;400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#servicos">Pular para o conteúdo</a>
+
+  <!-- 01. Header -->
+  <header class="site-header" id="header">
+    <div class="site-header__inner">
+      <a class="logo" href="#inicio" aria-label="Escritório Corintiano, voltar ao início">
+        <img class="logo__mark" src="assets/logo-simbolo.svg" alt="">
+        <img class="logo__name" src="assets/logo-nome.svg" alt="">
+      </a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <ul class="nav__list">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#historia">Sobre nós</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#conteudos">Conteúdos de Valor</a></li>
+        </ul>
+        <a class="btn btn--light nav__cta" href="#contato">Fale com um especialista</a>
+      </nav>
+    </div>
+    <span class="scroll-progress" aria-hidden="true"></span>
+  </header>
+
+  <main>
+    <!-- 02. Hero -->
+    <section class="hero" id="inicio" data-header="dark">
+      <div class="hero__stage">
+        <div class="hero__media ph ph--hero" role="img" aria-label="Espaço reservado para a foto principal da Hero">
+          <span class="ph__label">Foto principal</span>
+        </div>
+        <div class="hero__intro">
+          <p class="hero__eyebrow">DESDE 1975, AO LADO DE QUEM EMPREENDE.</p>
+          <h1 class="hero__title">Sua empresa merece uma contabilidade que caminha junto.</h1>
+          <div class="hero__actions">
+            <a class="btn btn--light" href="#contato">Converse com um especialista</a>
+            <a class="btn btn--ghost" href="#servicos">Conheça nossos serviços</a>
+          </div>
+        </div>
+        <p class="hero__sign">Seu sucesso é o nosso compromisso.</p>
+        <div class="hero__story">
+          <p class="hero__body" id="hero-body">Há mais de 50 anos, oferecemos soluções contábeis, fiscais e trabalhistas para empresas de Sapiranga e região, com experiência e atendimento próximo.</p>
+          <!-- TODO: validar com o cliente: números e rótulos -->
+          <dl class="numbers" aria-label="Indicadores a definir">
+            <div><dd>00+</dd><dt>Indicador 01</dt></div>
+            <div><dd>00+</dd><dt>Indicador 02</dt></div>
+            <div><dd>00+</dd><dt>Indicador 03</dt></div>
+          </dl>
+        </div>
+        <a class="hero__next" href="#servicos" aria-label="Ir para Serviços">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 03. Serviços -->
+    <section class="services" id="servicos" data-header="light">
+      <div class="container">
+        <div class="split-head reveal">
+          <div>
+            <p class="pill">NOSSAS SOLUÇÕES</p>
+            <h2>Tudo o que sua empresa precisa para seguir em frente.</h2>
+          </div>
+          <p class="lead">Cada negócio tem seus próprios desafios, e contar com o suporte certo faz diferença na rotina. Conheça nossas soluções e descubra como podemos ajudar sua empresa em diferentes momentos.</p>
+        </div>
+
+        <div class="svc reveal" id="svc">
+          <div class="svc__item is-active">
+            <h3><button class="svc__btn" type="button" aria-expanded="true" aria-controls="svc-1"><span class="svc__num">01</span><span class="svc__name">Escrituração Fiscal</span><span class="svc__icon" aria-hidden="true"></span></button></h3>
+            <div class="svc__panel" id="svc-1"><div class="svc__clip"><div class="svc__content">
+              <div class="ph ph--svc" role="img" aria-label="Espaço reservado para a imagem de Escrituração Fiscal"><span class="ph__label">Imagem do serviço</span></div>
+              <div class="svc__card">
+                <p>Mais organização e segurança para a rotina fiscal da sua empresa, com acompanhamento das obrigações, documentos e prazos que fazem parte do dia a dia.</p>
+                <a class="arrow-link" href="#" data-proto>Saiba mais sobre Escrituração Fiscal</a>
+              </div>
+            </div></div></div>
+          </div>
+          <div class="svc__item">
+            <h3><button class="svc__btn" type="button" aria-expanded="false" aria-controls="svc-2"><span class="svc__num">02</span><span class="svc__name">Abertura de Empresas</span><span class="svc__icon" aria-hidden="true"></span></button></h3>
+            <div class="svc__panel" id="svc-2"><div class="svc__clip"><div class="svc__content">
+              <div class="ph ph--svc" role="img" aria-label="Espaço reservado para a imagem de Abertura de Empresas"><span class="ph__label">Imagem do serviço</span></div>
+              <div class="svc__card">
+                <p>Todo grande projeto começa com um primeiro passo. Ajudamos você a formalizar seu negócio e começar essa jornada com orientação e segurança.</p>
+                <a class="arrow-link" href="#" data-proto>Saiba mais sobre Abertura de Empresas</a>
+              </div>
+            </div></div></div>
+          </div>
+          <div class="svc__item">
+            <h3><button class="svc__btn" type="button" aria-expanded="false" aria-controls="svc-3"><span class="svc__num">03</span><span class="svc__name">Assessoria Trabalhista</span><span class="svc__icon" aria-hidden="true"></span></button></h3>
+            <div class="svc__panel" id="svc-3"><div class="svc__clip"><div class="svc__content">
+              <div class="ph ph--svc" role="img" aria-label="Espaço reservado para a imagem de Assessoria Trabalhista"><span class="ph__label">Imagem do serviço</span></div>
+              <div class="svc__card">
+                <p>Apoio para lidar com as rotinas e obrigações trabalhistas da sua empresa, desde admissões e férias até os processos que fazem parte da gestão de pessoas.</p>
+                <a class="arrow-link" href="#" data-proto>Saiba mais sobre Assessoria Trabalhista</a>
+              </div>
+            </div></div></div>
+          </div>
+          <div class="svc__item">
+            <h3><button class="svc__btn" type="button" aria-expanded="false" aria-controls="svc-4"><span class="svc__num">04</span><span class="svc__name">Folha de Pagamento</span><span class="svc__icon" aria-hidden="true"></span></button></h3>
+            <div class="svc__panel" id="svc-4"><div class="svc__clip"><div class="svc__content">
+              <div class="ph ph--svc" role="img" aria-label="Espaço reservado para a imagem de Folha de Pagamento"><span class="ph__label">Imagem do serviço</span></div>
+              <div class="svc__card">
+                <p>Cuidamos dos cálculos, registros e obrigações da folha de pagamento para trazer mais organização e tranquilidade à rotina do seu negócio.</p>
+                <a class="arrow-link" href="#" data-proto>Saiba mais sobre Folha de Pagamento</a>
+              </div>
+            </div></div></div>
+          </div>
+          <div class="svc__item">
+            <h3><button class="svc__btn" type="button" aria-expanded="false" aria-controls="svc-5"><span class="svc__num">05</span><span class="svc__name">Assessoria Contábil</span><span class="svc__icon" aria-hidden="true"></span></button></h3>
+            <div class="svc__panel" id="svc-5"><div class="svc__clip"><div class="svc__content">
+              <div class="ph ph--svc" role="img" aria-label="Espaço reservado para a imagem de Assessoria Contábil"><span class="ph__label">Imagem do serviço</span></div>
+              <div class="svc__card">
+                <p>Informações contábeis organizadas e acompanhamento próximo para ajudar você a compreender melhor a realidade da sua empresa.</p>
+                <a class="arrow-link" href="#" data-proto>Saiba mais sobre Assessoria Contábil</a>
+              </div>
+            </div></div></div>
+          </div>
+          <div class="svc__item">
+            <h3><button class="svc__btn" type="button" aria-expanded="false" aria-controls="svc-6"><span class="svc__num">06</span><span class="svc__name">Serviços Societários</span><span class="svc__icon" aria-hidden="true"></span></button></h3>
+            <div class="svc__panel" id="svc-6"><div class="svc__clip"><div class="svc__content">
+              <div class="ph ph--svc" role="img" aria-label="Espaço reservado para a imagem de Serviços Societários"><span class="ph__label">Imagem do serviço</span></div>
+              <div class="svc__card">
+                <p>Da constituição às alterações contratuais, oferecemos suporte para acompanhar as diferentes necessidades societárias do seu negócio.</p>
+                <a class="arrow-link" href="#" data-proto>Saiba mais sobre Serviços Societários</a>
+              </div>
+            </div></div></div>
+          </div>
+        </div>
+
+        <div class="services__more reveal">
+          <a class="btn btn--dark" href="#" data-proto>Conheça todos os serviços</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. CTA intermediário -->
+    <section class="band" data-header="light">
+      <div class="container">
+        <h2 class="band__title reveal">Cada empresa tem uma história. <span>Queremos conhecer a sua.</span></h2>
+        <div class="band__panel">
+          <div class="band__text reveal">
+            <p>Seja para começar um negócio, organizar a rotina ou enfrentar novos desafios, estamos aqui para ouvir você e entender como podemos ajudar.</p>
+            <div class="band__actions">
+              <a class="btn btn--light" href="#contato">Vamos conversar?</a>
+              <div class="channels">
+                <a href="https://wa.me/5551930396414" aria-label="Falar pelo WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a>
+                <a href="tel:+5551930396414" aria-label="Ligar para (51) 93039-6414"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 3.2 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.2 9.9a16 16 0 0 0 6 6l1.300-1.200a2 2 0 0 1 2.100-.5c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.600 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a>
+                <a href="mailto:contato@escritoriocorintiano.com.br" aria-label="Enviar e-mail"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500" stroke="currentColor" stroke-width="1.500"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <div class="band__media-wrap">
+            <div class="band__media ph ph--light" data-parallax="-60" data-rotate="5" role="img" aria-label="Espaço reservado para a foto de atendimento"><span class="ph__label">Foto de atendimento</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Diferenciais -->
+    <section class="diff" data-header="light">
+      <div class="container">
+        <div class="center-head reveal">
+          <p class="pill">NOSSO JEITO DE FAZER CONTABILIDADE</p>
+          <h2>Experiência importa. Proximidade também.</h2>
+          <p class="lead">Acreditamos que uma boa contabilidade vai além de números e obrigações. Ela também é construída com responsabilidade, confiança e relações próximas de quem faz a empresa acontecer.</p>
+        </div>
+
+        <div class="bento">
+          <div class="bento__col">
+            <article class="card card--grow reveal">
+              <h3>Mais de 50 anos de experiência</h3>
+              <p>Uma trajetória construída desde 1975, acompanhando empresas e diferentes momentos do mundo dos negócios.</p>
+              <div class="timeline" aria-hidden="true"><span>1975</span><i></i><span>Hoje</span></div>
+            </article>
+            <aside class="card card--dark reveal">
+              <p>Seu sucesso é o nosso compromisso.</p>
+              <a class="btn btn--light" href="#contato">Fale com um especialista</a>
+            </aside>
+          </div>
+          <article class="card card--media reveal" style="--d:.08s">
+            <div class="card__text">
+              <h3>Atendimento próximo</h3>
+              <p>Valorizamos o contato humano, a escuta e a atenção às necessidades de cada empresa.</p>
+            </div>
+            <div class="ph ph--soft" role="img" aria-label="Espaço reservado para a foto de atendimento próximo"><span class="ph__label">Foto de atendimento</span></div>
+          </article>
+          <div class="bento__col">
+            <article class="card reveal" style="--d:.16s">
+              <h3>Compromisso em cada detalhe</h3>
+              <p>Levamos a sério as responsabilidades que fazem parte da rotina de quem empreende, com cuidado e atenção às informações e aos prazos.</p>
+            </article>
+            <article class="card card--grow card--media reveal" style="--d:.2s">
+              <div class="card__text">
+                <h3>Pessoas que fazem a diferença</h3>
+                <p>Uma equipe dedicada a oferecer orientação e suporte para os desafios contábeis, fiscais e trabalhistas do dia a dia.</p>
+              </div>
+              <div class="ph ph--soft" role="img" aria-label="Espaço reservado para a foto da equipe"><span class="ph__label">Foto da equipe</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Clientes -->
+    <section class="clients" data-header="light">
+      <div class="container clients__grid">
+        <div class="clients__intro reveal">
+          <p class="pill">QUEM CONFIA NO NOSSO TRABALHO</p>
+          <h2>A confiança se constrói todos os dias.</h2>
+          <p class="lead">Ao longo da nossa história, tivemos a oportunidade de caminhar ao lado de diferentes empresas, construindo relações que representam muito mais do que números.</p>
+          <p class="lead">Cada cliente faz parte dessa trajetória e reforça o nosso compromisso de continuar fazendo um trabalho sério, próximo e responsável.</p>
+        </div>
+        <!-- TODO: validar com o cliente: logos autorizados -->
+        <div class="wall" data-scroll-host aria-label="Espaço reservado para logos de clientes" role="img">
+          <div class="wall__col" data-parallax="-190">
+            <div class="logo-tile tile-in"><span>Logo cliente 01</span></div>
+            <div class="logo-tile tile-in"><span>Logo cliente 02</span></div>
+            <div class="logo-tile tile-in"><span>Logo cliente 03</span></div>
+            <div class="logo-tile tile-in"><span>Logo cliente 04</span></div>
+          </div>
+          <div class="wall__col wall__col--b" data-parallax="190">
+            <div class="logo-tile logo-tile--dark tile-in"><span>Logo cliente 05</span></div>
+            <div class="logo-tile tile-in"><span>Logo cliente 06</span></div>
+            <div class="logo-tile logo-tile--dark tile-in"><span>Logo cliente 07</span></div>
+            <div class="logo-tile tile-in"><span>Logo cliente 08</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. Nossa história -->
+    <section class="history" id="historia" data-header="dark">
+      <span class="history__year" aria-hidden="true" data-parallax="-110">1975</span>
+      <div class="container history__grid">
+        <div class="history__media reveal">
+          <div class="ph ph--dark" role="img" aria-label="Espaço reservado para a foto de arquivo de Neusa e Celso"><span class="ph__label">Foto de arquivo</span></div>
+        </div>
+        <div class="history__text reveal" style="--d:.1s">
+          <p class="pill pill--dark">DESDE 1975</p>
+          <h2>O tempo passa. Nosso compromisso permanece.</h2>
+          <p>Em 1974, Neusa e Celso voltaram ao Rio Grande do Sul trazendo grandes planos para o futuro. No início do ano seguinte, transformaram esses planos em realidade com a fundação do Escritório Corintiano.</p>
+          <p>Mais de 50 anos depois, essa história continua sendo escrita. Hoje, Fabrício dá sequência ao legado dos pais, mantendo a seriedade, o comprometimento e a proximidade que fazem parte da nossa essência.</p>
+          <p>Mudamos, crescemos e acompanhamos novas gerações de empresários, mas seguimos acreditando que boas relações são a base de um trabalho bem-feito.</p>
+          <a class="btn btn--ghost" href="#" data-proto>Saiba mais sobre o Corintiano</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. Pessoas -->
+    <section class="people" data-header="light">
+      <div class="container">
+        <div class="split-head reveal">
+          <div>
+            <p class="pill">QUEM FAZ O CORINTIANO</p>
+            <h2>Uma história construída por pessoas.</h2>
+          </div>
+          <div>
+            <p class="lead">Por trás de mais de cinco décadas de trabalho, existem pessoas que acreditam no que fazem. Uma história que começou com Neusa e Celso e segue com Fabrício, mantendo vivos os valores que deram origem ao escritório.</p>
+            <a class="arrow-link" href="#" data-proto>Conheça nossa história</a>
+          </div>
+        </div>
+        <div class="people__grid">
+          <figure class="person person--lead reveal">
+            <div class="ph ph--soft" role="img" aria-label="Espaço reservado para o retrato de Fabrício Werb"><span class="ph__label">Retrato</span></div>
+            <figcaption><strong>Fabrício Werb</strong><span>Diretor Geral</span></figcaption>
+          </figure>
+          <figure class="person reveal" style="--d:.08s">
+            <div class="ph ph--soft" role="img" aria-label="Espaço reservado para o retrato de Neusa Werb"><span class="ph__label">Retrato</span></div>
+            <figcaption><strong>Neusa Werb</strong><span>Sócia Fundadora</span></figcaption>
+          </figure>
+          <figure class="person reveal" style="--d:.16s">
+            <div class="ph ph--soft" role="img" aria-label="Espaço reservado para o retrato de Celso Werb"><span class="ph__label">Retrato</span></div>
+            <figcaption><strong>Celso Werb</strong><span>Sócio Fundador</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09. Conteúdos -->
+    <section class="blog" id="conteudos" data-header="light">
+      <div class="container blog__grid">
+        <div class="blog__intro reveal">
+          <p class="pill">CONTEÚDOS DE VALOR</p>
+          <h2>Informação que ajuda sua empresa a ir mais longe.</h2>
+          <p class="lead">O mundo dos negócios está sempre mudando, e acompanhar essas transformações faz parte de uma boa gestão. Por aqui, compartilhamos conteúdos sobre contabilidade, legislação, tributos e assuntos que fazem parte da rotina de quem empreende.</p>
+          <a class="btn btn--dark" href="#" data-proto>Ver todos os conteúdos</a>
+        </div>
+        <article class="post reveal">
+          <div class="ph ph--soft" role="img" aria-label="Espaço reservado para a imagem do artigo"><span class="ph__label">Imagem do artigo</span></div>
+          <h3>CNPJ para aluguel de imóveis: IBS e CBS mudam a tributação?</h3>
+          <a class="arrow-link" href="#" data-proto aria-label="Ler artigo: CNPJ para aluguel de imóveis">Ler artigo</a>
+        </article>
+        <article class="post reveal" style="--d:.08s">
+          <div class="ph ph--soft" role="img" aria-label="Espaço reservado para a imagem do artigo"><span class="ph__label">Imagem do artigo</span></div>
+          <h3>Contabilidade para comércio: como funciona? Quais os pontos de atenção?</h3>
+          <a class="arrow-link" href="#" data-proto aria-label="Ler artigo: Contabilidade para comércio">Ler artigo</a>
+        </article>
+        <article class="post reveal" style="--d:.16s">
+          <div class="ph ph--soft" role="img" aria-label="Espaço reservado para a imagem do artigo"><span class="ph__label">Imagem do artigo</span></div>
+          <h3>Lucro Presumido na Reforma Tributária: o que muda na tributação?</h3>
+          <a class="arrow-link" href="#" data-proto aria-label="Ler artigo: Lucro Presumido na Reforma Tributária">Ler artigo</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 10. Contato -->
+    <section class="contact" id="contato" data-header="light">
+      <div class="container">
+        <div class="contact__card reveal">
+          <div class="contact__side">
+            <p class="pill pill--dark">FALE COM A GENTE</p>
+            <h2>Vamos conversar sobre o futuro da sua empresa?</h2>
+            <p class="contact__lead">Se você procura um escritório de contabilidade que valoriza a experiência e o relacionamento próximo, queremos conhecer seu negócio. Entre em contato e conte como podemos ajudar.</p>
+            <h3 class="sr">Informações de contato</h3>
+            <dl class="info">
+              <div><dt>Onde estamos</dt><dd>Rua Piratini, 49, Sala 02, Centro<br>Sapiranga, RS | CEP 93800-054</dd></div>
+              <div><dt>Telefone / WhatsApp</dt><dd><a href="tel:+5551930396414">(51) 93039-6414</a></dd></div>
+              <div><dt>E-mail</dt><dd><a href="mailto:contato@escritoriocorintiano.com.br">contato@<wbr>escritoriocorintiano.com.br</a></dd></div>
+              <div><dt>Horário de atendimento</dt><dd>Segunda a sexta-feira, das 8h às 18h<br>Consulte o atendimento em feriados.</dd></div>
+            </dl>
+            <a class="contact__wa" href="https://wa.me/5551930396414">Prefere conversar pelo WhatsApp? <strong>Fale com nossa equipe.</strong></a>
+          </div>
+
+          <div class="contact__form">
+            <h3>Conte um pouco sobre sua empresa.</h3>
+            <p class="contact__help">Preencha os dados abaixo e nossa equipe entrará em contato para entender como podemos ajudar.</p>
+            <form id="form" novalidate>
+              <div class="field field--full">
+                <label for="f-nome">Nome completo</label>
+                <input id="f-nome" name="nome" autocomplete="name" placeholder="Seu nome" required>
+                <p class="field__err" id="f-nome-e"></p>
+              </div>
+              <div class="field">
+                <label for="f-tel">Telefone / WhatsApp</label>
+                <input id="f-tel" name="telefone" type="tel" autocomplete="tel" placeholder="(DDD) Número" required>
+                <p class="field__err" id="f-tel-e"></p>
+              </div>
+              <div class="field">
+                <label for="f-email">E-mail</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" placeholder="Seu melhor e-mail" required>
+                <p class="field__err" id="f-email-e"></p>
+              </div>
+              <div class="field">
+                <label for="f-emp">Empresa</label>
+                <input id="f-emp" name="empresa" autocomplete="organization" placeholder="Nome da sua empresa">
+                <p class="field__err" id="f-emp-e"></p>
+              </div>
+              <div class="field">
+                <label for="f-serv">Serviço de interesse</label>
+                <select id="f-serv" name="servico" required>
+                  <option value="">Selecione uma opção</option>
+                  <option>Abertura de Empresas</option>
+                  <option>Escrituração Fiscal</option>
+                  <option>Assessoria Trabalhista</option>
+                  <option>Folha de Pagamento</option>
+                  <option>Assessoria Contábil</option>
+                  <option>Serviços Societários</option>
+                  <option>Outro assunto</option>
+                </select>
+                <p class="field__err" id="f-serv-e"></p>
+              </div>
+              <div class="field field--full">
+                <label for="f-msg">Mensagem</label>
+                <textarea id="f-msg" name="mensagem" rows="3" placeholder="Conte um pouco sobre o que você precisa"></textarea>
+              </div>
+              <p class="form__privacy field--full">Seus dados serão utilizados para responder ao seu contato. Saiba mais em nossa <a href="#" data-proto>Política de Privacidade</a>.</p>
+              <button class="btn btn--dark form__submit field--full" type="submit"><span class="btn__spinner" aria-hidden="true"></span><span class="btn__label">Enviar mensagem</span></button>
+              <p class="form__status field--full" id="form-status" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. Footer -->
+  <footer class="footer" data-header="dark">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <div>
+          <span class="logo logo--footer" role="img" aria-label="Escritório Corintiano">
+            <img class="logo__mark" src="assets/logo-simbolo.svg" alt="" loading="lazy" decoding="async">
+            <img class="logo__name" src="assets/logo-nome.svg" alt="" loading="lazy" decoding="async">
+          </span>
+          <p class="footer__claim">Seu sucesso é o nosso compromisso.</p>
+          <p class="footer__desc">Há mais de 50 anos, unindo experiência, seriedade e proximidade para acompanhar quem empreende.</p>
+        </div>
+        <div>
+          <h2 class="footer__h">Redes sociais</h2>
+          <ul class="social">
+            <li><a href="#" data-proto>Instagram</a></li>
+            <li><a href="#" data-proto>Facebook</a></li>
+            <li><a href="#" data-proto>LinkedIn</a></li>
+            <li><a href="https://wa.me/5551930396414">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__main">
+        <img class="footer__watermark" src="assets/logo-simbolo.svg" alt="" loading="lazy" decoding="async">
+        <div class="footer__cols">
+          <nav aria-label="Rodapé">
+            <h2 class="footer__h">Navegação</h2>
+            <ul>
+              <li><a href="#inicio">Início</a></li>
+              <li><a href="#historia">Sobre nós</a></li>
+              <li><a href="#servicos">Serviços</a></li>
+              <li><a href="#conteudos">Conteúdos de Valor</a></li>
+              <li><a href="#contato">Contato</a></li>
+            </ul>
+          </nav>
+          <div>
+            <h2 class="footer__h">Informações</h2>
+            <ul>
+              <li>Rua Piratini, 49, Sala 02, Centro, Sapiranga/RS</li>
+              <li><a href="tel:+5551930396414">(51) 93039-6414</a></li>
+              <li><a href="mailto:contato@escritoriocorintiano.com.br">contato@<wbr>escritoriocorintiano.com.br</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer__h">Links institucionais</h2>
+            <ul>
+              <li><a href="#" data-proto>Política de Privacidade</a></li>
+              <li><a href="#" data-proto>Termos de Uso</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__legal">
+          <p>© 2026 Escritório Corintiano. Todos os direitos reservados.</p>
+          <p>CNPJ: 05.999.745/0001-20</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer__sign">
+      <p>Contabilidade é no Corintiano.</p>
+      <img class="footer__word" src="assets/logo-nome.svg" alt="" loading="lazy" decoding="async">
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="main.js"></script>
+</body>
+</html>

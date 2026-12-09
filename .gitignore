@@ -1,0 +1,27 @@
+# Dependências e build
+node_modules/
+dist/
+.astro/
+
+# Testes e relatórios
+coverage/
+reports/
+playwright-report/
+test-results/
+blob-report/
+.stryker-tmp/
+
+# Ambiente e segredos (nunca versionar)
+.env
+.env.*
+!.env.example
+
+# Sistema e editores
+.DS_Store
+*.log
+.vscode/*
+!.vscode/extensions.json
+
+# Configuração local do Claude Code
+.claude/settings.local.json
+.claude/launch.json
