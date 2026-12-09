@@ -1,0 +1,46 @@
+{
+  "name": "site-corintiano",
+  "private": true,
+  "type": "module",
+  "description": "Site do Escritório Corintiano (Sapiranga/RS)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lint": "biome check .",
+    "lint:ci": "biome ci .",
+    "format": "biome check --write .",
+    "knip": "knip",
+    "arch": "depcruise src --config .dependency-cruiser.cjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:mutation": "stryker run",
+    "test:e2e": "astro build && playwright test",
+    "verify": "npm run lint:ci && npm run check && npm run knip && npm run arch && npm run test:coverage && npm run test:e2e",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "^1.10.0",
+    "@sentry/astro": "^11.25.0",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.10",
+    "@commitlint/cli": "^21.3.0",
+    "@playwright/test": "^1.65.2",
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "dependency-cruiser": "^18.9.1",
+    "happy-dom": "^21.0.4",
+    "husky": "^9.1.7",
+    "knip": "^6.55.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

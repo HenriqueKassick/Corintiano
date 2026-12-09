@@ -479,7 +479,7 @@ Prints ou vídeo, quando houver mudança visual.
 ## 17. Qualidade, testes e observabilidade
 
 > Obrigatório para todo código do site. Nenhum PR é aprovado com um check abaixo falhando.
-> `TODO: instalar Node.js LTS e criar o projeto Astro com estas ferramentas configuradas.`
+> Tudo configurado na raiz do projeto. Antes de abrir um PR, rode `npm run verify` (lint, tipos, Knip, arquitetura, testes com cobertura e e2e). O dependency-cruiser não lê `.astro`: as camadas desses arquivos são checadas em `tests/arch/astro-layers.test.ts`.
 
 ### Qualidade e lint
 
@@ -513,7 +513,7 @@ Regras:
 - **OpenTelemetry** é o padrão de instrumentação do que roda no servidor (por exemplo, o endpoint que recebe o formulário), exportando para o Sentry. Assim é possível trocar de fornecedor sem reescrever o código.
 - Datadog e New Relic **não** são usados: duplicariam coleta, custo e scripts no navegador.
 - Toda chamada passa por um módulo único, `src/lib/observability`, para não espalhar o SDK pelo código.
-- **Privacidade (LGPD):** não enviar dados pessoais (`sendDefaultPii: false`), não usar gravação de sessão, filtrar nome, e-mail e telefone dos eventos do formulário. Ativar só depois do consentimento, quando o banner de consentimento existir.
+- **Privacidade (LGPD):** não enviar dados pessoais (`dataCollection` sem dados do usuário; antes `sendDefaultPii: false`), não usar gravação de sessão, filtrar nome, e-mail e telefone dos eventos do formulário. Ativar só depois do consentimento, quando o banner de consentimento existir.
 - Chaves (DSN do Sentry, token do Codecov) ficam em variáveis de ambiente e segredos do GitHub, nunca no repositório. `TODO: criar as contas do Sentry e do Codecov e cadastrar os segredos.`
 
 ### CI (GitHub Actions)
