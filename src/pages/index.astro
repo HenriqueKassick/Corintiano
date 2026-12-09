@@ -1,5 +1,8 @@
 ---
 import ContactForm from '../components/ContactForm.astro';
+import Hero from '../components/Hero.astro';
+import ServicesSection from '../components/ServicesSection.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -7,12 +10,28 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   title="Escritório Corintiano | Contabilidade em Sapiranga, RS"
   description="Escritório de contabilidade em Sapiranga desde 1975. Assessoria contábil, fiscal e trabalhista para empresas. Conheça o Corintiano."
 >
-  <main>
-    <!-- Base técnica do site. As seções da Home serão migradas do protótipo em outra Issue. -->
-    <h1>Sua empresa merece uma contabilidade que caminha junto.</h1>
-    <section aria-labelledby="contato-titulo">
+  <SiteHeader />
+  <main id="conteudo">
+    <Hero />
+    <ServicesSection />
+    <!-- As próximas seções da Home (docs/HOME_ARQUITETURA_E_COPY.md) entram em outras Issues. -->
+    <section class="contato container" id="contato" data-header="light" aria-labelledby="contato-titulo">
       <h2 id="contato-titulo">Conte um pouco sobre sua empresa.</h2>
       <ContactForm />
     </section>
   </main>
 </BaseLayout>
+
+<style>
+  .contato {
+    display: grid;
+    gap: 32px;
+    padding-block: clamp(56px, 7vw, 100px);
+    color: var(--azul-titulo);
+  }
+  .contato h2 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.19;
+  }
+</style>
