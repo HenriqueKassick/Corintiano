@@ -26,5 +26,6 @@ blob-report/
 .claude/settings.local.json
 .claude/launch.json
 
-# Fotos originais enviadas pelo cliente (as usadas no site ficam em src/assets/fotos)
+# Fotos e logo originais enviados pelo cliente (os usados no site ficam em src/assets)
 /Fotos/
+/Assets/
