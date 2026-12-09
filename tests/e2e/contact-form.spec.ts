@@ -90,8 +90,16 @@ test.describe('Formulário de contato', () => {
     await submit.click();
     const status = page.getByRole('status');
     await expect(status).toHaveText(/Não foi possível enviar/);
+    // A saída dura 200 ms: registra quando a classe aparece, em vez de tentar flagrá-la.
+    await status.evaluate((el) => {
+      const w = window as Window & { saiu?: boolean };
+      w.saiu = false;
+      new MutationObserver(() => {
+        if (el.classList.contains('is-leaving')) w.saiu = true;
+      }).observe(el, { attributes: true, attributeFilter: ['class'] });
+    });
     await submit.click();
-    await expect(status).toHaveClass(/is-leaving/);
+    await expect.poll(() => page.evaluate(() => (window as Window & { saiu?: boolean }).saiu)).toBe(true);
     await expect(status).toHaveText(/Não foi possível enviar/);
     await expect(status).not.toHaveClass(/is-leaving/);
   });

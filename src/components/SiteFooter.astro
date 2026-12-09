@@ -1,4 +1,5 @@
 ---
+import logo from '../assets/marca/logo-corintiano.svg';
 import logoNome from '../assets/marca/logo-nome.svg';
 import logoSimbolo from '../assets/marca/logo-simbolo.svg';
 import { CONTATO, LINKS_CONTATO } from '../lib/contato';
@@ -17,10 +18,15 @@ const navegacao = [
   <div class="rodape__topo">
     <div class="rodape__marca">
       <div>
-        <span class="rodape__logo" role="img" aria-label="Escritório Corintiano">
-          <img class="rodape__simbolo" src={logoSimbolo.src} alt="" loading="lazy" decoding="async" />
-          <img class="rodape__nome" src={logoNome.src} alt="" loading="lazy" decoding="async" />
-        </span>
+        <img
+          class="rodape__logo"
+          src={logo.src}
+          width={logo.width}
+          height={logo.height}
+          alt="Escritório Corintiano"
+          loading="lazy"
+          decoding="async"
+        />
         <p class="rodape__lema">Seu sucesso é o nosso compromisso.</p>
         <p class="rodape__descricao">
           Há mais de 50 anos, unindo experiência, seriedade e proximidade para acompanhar quem empreende.
@@ -111,23 +117,8 @@ const navegacao = [
     background: linear-gradient(to bottom, var(--azul-noite), var(--azul));
   }
   .rodape__logo {
-    position: relative;
     display: block;
-    width: 200px;
-    aspect-ratio: 259.13 / 56.11;
-  }
-  .rodape__simbolo {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 25.47%;
-    height: auto;
-  }
-  .rodape__nome {
-    position: absolute;
-    left: 27.01%;
-    top: 17.82%;
-    width: 72.99%;
+    width: 220px;
     height: auto;
   }
   .rodape__lema {
