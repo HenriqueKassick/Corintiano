@@ -34,6 +34,8 @@ test.describe('Home: Header, Hero e Serviços', () => {
     });
 
     expect(logoAsset.source).toContain('logo-corintiano');
+    // Caminhos com espaço (pasta "Site Corintiano" no `astro dev`) só funcionam com a URL entre aspas.
+    await expect(logo).toHaveAttribute('style', /url\("[^"]+"\)/);
     expect(logoAsset.aspectRatio).toBeCloseTo(454 / 99, 2);
 
     const alpha = await page.evaluate(async (source) => {
