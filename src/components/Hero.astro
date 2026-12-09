@@ -1,0 +1,144 @@
+---
+import abaHero from '../assets/icones/aba-hero.svg';
+import setaBaixo from '../assets/icones/seta-baixo.svg';
+import { INDICADORES } from '../lib/servicos';
+---
+
+<section class="hero" aria-labelledby="hero-titulo">
+  <div class="hero__conteudo container">
+    <h1 class="hero__titulo" id="hero-titulo">
+      Há mais de 50 anos, <em>oferecemos</em> soluções contábeis, fiscais e trabalhistas para empresas
+      de{' '}<em>Sapiranga e região, com</em> experiência e atendimento próximo.
+    </h1>
+
+    <!-- TODO: validar com o cliente: os indicadores ainda não têm números reais. -->
+    <dl class="hero__numeros">
+      {
+        INDICADORES.map((item, i) => (
+          <div class="hero__numero" style={`--i: ${i}`}>
+            <dt>{item.rotulo}</dt>
+            <dd>
+              {item.valor}
+              {item.unidade && <span class="hero__unidade">{item.unidade}</span>}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+
+  <div class="hero__aba">
+    <img src={abaHero.src} width={abaHero.width} height={abaHero.height} alt="" />
+    <a class="hero__seta" href="#servicos">
+      <img src={setaBaixo.src} width={setaBaixo.width} height={setaBaixo.height} alt="" />
+      <span class="sr-only">Ir para os serviços</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    padding-top: 88px;
+    background: var(--azul-noite);
+    color: var(--branco);
+    overflow: hidden;
+  }
+  .hero__conteudo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(48px, 11vw, 140px);
+    padding-block: clamp(48px, 9vw, 120px) clamp(96px, 12vw, 180px);
+  }
+  .hero__titulo {
+    max-width: 1294px;
+    font-size: clamp(2.125rem, 4.85vw, 4.375rem);
+    font-weight: 400;
+    line-height: 1.19;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+    animation: enter 0.8s var(--ease-out) 0.1s backwards;
+  }
+  .hero__titulo em {
+    font-style: normal;
+    color: var(--azul-vivo);
+  }
+
+  .hero__numeros {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+  }
+  .hero__numero {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 4px;
+    animation: enter 0.7s var(--ease-out) calc(0.35s + var(--i) * 0.08s) backwards;
+  }
+  .hero__numero dd {
+    margin: 0;
+    font-size: clamp(2rem, 4.5vw, 4.07rem);
+    font-weight: 300;
+    line-height: 1;
+  }
+  .hero__numero dt {
+    color: var(--cinza-400);
+    font-size: clamp(0.875rem, 1.6vw, 1.425rem);
+    font-weight: 300;
+    line-height: 1.2;
+  }
+  .hero__unidade {
+    margin-left: 6px;
+    color: var(--cinza-400);
+    font-size: 0.4em;
+  }
+
+  /* Aba branca com a seta: emenda visual com a seção de Serviços. */
+  .hero__aba {
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    width: min(328px, 70vw);
+    translate: -50% 0;
+    animation: rise-in 0.7s var(--ease-out) 0.55s backwards;
+  }
+  .hero__aba > img {
+    width: 100%;
+    height: auto;
+  }
+  .hero__seta {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    display: grid;
+    place-items: center;
+    width: 51px;
+    height: 51px;
+    translate: -50% 0;
+    border-radius: 50%;
+  }
+  .hero__seta img {
+    transition: translate 0.3s var(--ease-out);
+  }
+  .hero__seta:hover img {
+    translate: 0 4px;
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      padding-top: 141px;
+    }
+  }
+
+  @keyframes rise-in {
+    from {
+      translate: -50% 100%;
+    }
+  }
+</style>

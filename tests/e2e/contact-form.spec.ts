@@ -120,7 +120,9 @@ test.describe('Formulário de contato', () => {
   });
 
   test('não tem violações de acessibilidade detectáveis', async ({ page }) => {
+    // A página inteira é coberta em home.spec.ts (com movimento reduzido, sem medir no meio de uma animação).
     const { violations } = await new AxeBuilder({ page })
+      .include('#contato')
       .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
       .analyze();
     expect(violations).toEqual([]);

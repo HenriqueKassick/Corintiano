@@ -16,7 +16,8 @@
       "!**/playwright-report",
       "!**/test-results",
       "!**/.stryker-tmp",
-      "!prototipo"
+      "!prototipo",
+      "!src/assets"
     ]
   },
   "formatter": {

@@ -160,10 +160,10 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
   .field textarea {
     font: inherit;
     padding: 12px 14px;
-    border: 1px solid var(--g-200);
+    border: 1px solid var(--cinza-300);
     border-radius: 10px;
-    background: var(--g-0);
-    color: var(--g-950);
+    background: var(--branco);
+    color: var(--azul);
     transition:
       border-color 0.2s var(--ease),
       background-color 0.2s var(--ease);
@@ -171,15 +171,15 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
   .field input:hover,
   .field select:hover,
   .field textarea:hover {
-    border-color: var(--g-500);
+    border-color: var(--cinza-600);
   }
   .field :focus-visible {
-    outline: 2px solid var(--g-950);
+    outline: 2px solid var(--azul);
     outline-offset: 1px;
-    border-color: var(--g-950);
+    border-color: var(--azul);
   }
   .field [aria-invalid='true'] {
-    border-color: var(--g-950);
+    border-color: var(--azul);
     border-width: 2px;
   }
 
@@ -188,7 +188,7 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
     margin: 0;
     font-size: 14px;
     font-weight: 500;
-    color: var(--g-950);
+    color: var(--azul);
     animation: enter-sm 0.24s var(--ease-out) backwards;
   }
   .field__err:empty {
@@ -204,8 +204,8 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
     padding: 12px 24px;
     border: 0;
     border-radius: 999px;
-    background: var(--g-950);
-    color: var(--g-0);
+    background: var(--azul);
+    color: var(--branco);
     font: inherit;
     font-weight: 500;
     cursor: pointer;
@@ -217,7 +217,7 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
     transform: scale(0.97);
   }
   .form__submit:focus-visible {
-    outline: 2px solid var(--g-950);
+    outline: 2px solid var(--azul);
     outline-offset: 3px;
   }
 
@@ -249,8 +249,8 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
     margin: 0;
     padding: 12px 14px;
     border-radius: 12px;
-    background: var(--g-100);
-    color: var(--g-900);
+    background: var(--cinza-100);
+    color: var(--cinza-800);
     animation: enter var(--dur-enter) var(--ease-out) backwards;
   }
   .form__status:empty {
@@ -264,20 +264,20 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    background: var(--g-950);
-    color: var(--g-0);
+    background: var(--azul);
+    color: var(--branco);
     font-size: 13px;
     line-height: 1;
     animation: pop 0.4s var(--ease-out) 0.12s backwards;
   }
   .form__status[data-state='error'] {
-    background: var(--g-950);
-    color: var(--g-0);
+    background: var(--azul);
+    color: var(--branco);
   }
   .form__status[data-state='error']::before {
     content: '!';
-    background: var(--g-0);
-    color: var(--g-950);
+    background: var(--branco);
+    color: var(--azul);
   }
   .form__status.is-leaving {
     animation: leave var(--dur-exit) var(--ease-in) forwards;

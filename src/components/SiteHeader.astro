@@ -1,0 +1,319 @@
+---
+import logoNome from '../assets/marca/logo-nome.svg';
+import logoSimbolo from '../assets/marca/logo-simbolo.svg';
+
+// TODO: as páginas Sobre nós e Conteúdos ainda não existem (CLAUDE.md, seção 6).
+const links = [
+  { href: '/', label: 'Início' },
+  { href: '/sobre-nos/', label: 'Sobre nós' },
+  { href: '#servicos', label: 'Serviços' },
+  { href: '/conteudos/', label: 'Conteúdos de Valor' },
+];
+---
+
+<header class="header">
+  <div class="header__inner">
+    <a class="header__logo" href="/" aria-label="Escritório Corintiano, página inicial">
+      <img src={logoSimbolo.src} width={logoSimbolo.width} height={logoSimbolo.height} alt="" />
+      <img
+        class="header__nome"
+        src={logoNome.src}
+        width={logoNome.width}
+        height={logoNome.height}
+        alt=""
+      />
+    </a>
+
+    <button
+      class="header__menu"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu-principal"
+    >
+      <span class="header__menu-icone" aria-hidden="true"></span>
+      <span class="sr-only">Abrir menu</span>
+    </button>
+
+    <nav class="nav" id="menu-principal" aria-label="Principal">
+      <ul class="nav__lista">
+        {
+          links.map((link, i) => (
+            <li style={`--i: ${i}`}>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn btn--claro nav__cta" style={`--i: ${links.length}`} href="#contato">
+        Fale com um especialista
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.header');
+  const button = header?.querySelector<HTMLButtonElement>('.header__menu');
+  const label = button?.querySelector('.sr-only');
+  const nav = header?.querySelector<HTMLElement>('.nav');
+
+  const setMenu = (open: boolean, instant = false) => {
+    if (!header || !button || !nav || !label) return;
+    // Abertura ou fechamento pelo teclado acontece sem animação (resposta imediata).
+    nav.classList.toggle('is-instant', instant);
+    header.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? 'Fechar menu' : 'Abrir menu';
+    document.body.classList.toggle('menu-aberto', open);
+    if (open) nav.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
+  };
+
+  button?.addEventListener('click', (event) => {
+    setMenu(button.getAttribute('aria-expanded') !== 'true', event.detail === 0);
+  });
+
+  nav?.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('a')) setMenu(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !header?.classList.contains('is-open')) return;
+    setMenu(false, true);
+    button?.focus();
+  });
+
+  // Ao passar para o layout de desktop, o menu mobile deixa de existir.
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+    if (event.matches) setMenu(false, true);
+  });
+</script>
+
+<style>
+  .header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 20;
+    color: var(--branco);
+    animation: drop-in 0.7s var(--ease-out) 0.15s backwards;
+  }
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: min(100% - 2 * var(--margem), var(--largura));
+    min-height: 88px;
+    margin-inline: auto;
+  }
+  .header__logo {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    flex: none;
+    border-radius: 6px;
+  }
+  .header__logo img {
+    width: auto;
+    height: 40px;
+  }
+  .header__logo .header__nome {
+    height: 35px;
+    margin-top: 8px;
+  }
+
+  /* Botão do menu mobile: três traços que viram um X. */
+  .header__menu {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / 0.3);
+    border-radius: 14px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .header__menu-icone,
+  .header__menu-icone::before,
+  .header__menu-icone::after {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      translate 0.3s var(--ease-out),
+      rotate 0.3s var(--ease-out),
+      background-color 0.2s;
+  }
+  .header__menu-icone {
+    position: relative;
+  }
+  .header__menu-icone::before,
+  .header__menu-icone::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+  .header__menu-icone::before {
+    translate: 0 -6px;
+  }
+  .header__menu-icone::after {
+    translate: 0 6px;
+  }
+  .is-open .header__menu-icone {
+    background: transparent;
+  }
+  .is-open .header__menu-icone::before {
+    translate: 0 0;
+    rotate: 45deg;
+  }
+  .is-open .header__menu-icone::after {
+    translate: 0 0;
+    rotate: -45deg;
+  }
+
+  /* Mobile: menu em tela cheia sobre o azul-noite. */
+  .nav {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 40px;
+    padding: 120px var(--margem) 48px;
+    background: var(--azul-noite);
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity var(--dur-exit) var(--ease-in),
+      visibility 0s var(--dur-exit);
+  }
+  .is-open .nav {
+    visibility: visible;
+    opacity: 1;
+    transition:
+      opacity var(--dur-enter) var(--ease-out),
+      visibility 0s;
+  }
+  .nav__lista {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nav__lista a {
+    display: block;
+    padding: 8px 0;
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
+    line-height: 1.19;
+    text-decoration: none;
+  }
+  .nav__lista li,
+  .nav__cta {
+    opacity: 0;
+    translate: 0 16px;
+    filter: blur(4px);
+    transition:
+      opacity 0s var(--dur-exit),
+      translate 0s var(--dur-exit),
+      filter 0s var(--dur-exit);
+  }
+  .is-open .nav__lista li,
+  .is-open .nav__cta {
+    opacity: 1;
+    translate: 0 0;
+    filter: none;
+    transition:
+      opacity var(--dur-enter) var(--ease-out) calc(60ms + var(--i) * 45ms),
+      translate 0.55s var(--ease-out) calc(60ms + var(--i) * 45ms),
+      filter var(--dur-enter) var(--ease-out) calc(60ms + var(--i) * 45ms);
+  }
+  .nav.is-instant,
+  .nav.is-instant * {
+    transition: none !important;
+  }
+  .nav__cta {
+    align-self: flex-start;
+  }
+
+  /* Desktop: logo, links e botão na mesma linha, como no Figma. */
+  @media (min-width: 1024px) {
+    .header {
+      background: rgb(144 148 149 / 0.02);
+      backdrop-filter: blur(7.5px);
+    }
+    .header__inner {
+      justify-content: center;
+      gap: clamp(32px, 4.4vw, 64px);
+      min-height: 141px;
+    }
+    .header__logo img {
+      height: 52px;
+    }
+    .header__logo .header__nome {
+      height: 46px;
+      margin-top: 10px;
+    }
+    .header__menu {
+      display: none;
+    }
+    .nav,
+    .is-open .nav {
+      position: static;
+      flex-direction: row;
+      align-items: center;
+      gap: clamp(32px, 4.4vw, 64px);
+      padding: 0;
+      background: none;
+      visibility: visible;
+      opacity: 1;
+      transition: none;
+    }
+    .nav__lista {
+      display: flex;
+      gap: clamp(20px, 2.2vw, 32px);
+    }
+    .nav__lista a {
+      position: relative;
+      padding: 8px 0;
+      font-size: clamp(1rem, 1.4vw, 1.25rem);
+      white-space: nowrap;
+    }
+    /* Sublinhado que cresce no hover. */
+    .nav__lista a::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 2px;
+      height: 1px;
+      background: currentColor;
+      scale: 0 1;
+      transform-origin: left;
+      transition: scale 0.3s var(--ease-out);
+    }
+    .nav__lista a:hover::after {
+      scale: 1 1;
+    }
+    .nav__lista li,
+    .nav__cta,
+    .is-open .nav__lista li,
+    .is-open .nav__cta {
+      opacity: 1;
+      translate: none;
+      filter: none;
+      transition: none;
+    }
+    .nav__cta {
+      padding: 16px;
+      font-size: clamp(1rem, 1.4vw, 1.25rem);
+      white-space: nowrap;
+    }
+  }
+</style>
