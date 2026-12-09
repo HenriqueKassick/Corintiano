@@ -20,7 +20,7 @@ test.describe('Seções institucionais', () => {
     );
   });
 
-  test('os diferenciais mostram os quatro argumentos e a linha do tempo', async ({ page }) => {
+  test('o Bento Grid dos diferenciais mostra os quatro argumentos', async ({ page }) => {
     const secao = page.locator('.diferenciais');
     await secao.scrollIntoViewIfNeeded();
     for (const titulo of [
@@ -30,6 +30,39 @@ test.describe('Seções institucionais', () => {
       'Pessoas que fazem a diferença',
     ]) {
       await expect(secao.getByRole('heading', { level: 3, name: titulo })).toBeVisible();
+    }
+  });
+
+  test('o card de experiência traz a foto da família Werb e leva ao contato', async ({ page }) => {
+    const card = page.locator('.bento__experiencia');
+    const foto = card.getByRole('img', { name: /Celso, Fabrício e Neusa Werb/ });
+    await expect(foto).toHaveAttribute('loading', 'lazy');
+    await card.scrollIntoViewIfNeeded();
+    await expect(card.locator('.midia')).toHaveClass(/is-loaded/);
+    await expect(card.getByRole('link', { name: 'Fale com um especialista' })).toHaveAttribute(
+      'href',
+      '#contato',
+    );
+  });
+
+  test('chat e rotina contábil são componentes visíveis, mas decorativos', async ({ page }) => {
+    const secao = page.locator('.diferenciais');
+    await secao.scrollIntoViewIfNeeded();
+    const chat = secao.locator('[data-chat]');
+    await expect(chat).toBeVisible();
+    await expect(chat).toHaveAttribute('aria-hidden', 'true');
+    await expect(chat.locator('[data-chat-mensagem]')).toHaveCount(2);
+    const rotina = secao.locator('[data-rotina]');
+    await expect(rotina).toBeVisible();
+    await expect(rotina).toHaveAttribute('aria-hidden', 'true');
+    await expect(rotina.locator('[data-rotina-item]')).toHaveCount(3);
+  });
+
+  test('a pilha de avatares nomeia cada pessoa', async ({ page }) => {
+    const avatares = page.locator('.bento__pessoas [data-avatares]');
+    await avatares.scrollIntoViewIfNeeded();
+    for (const nome of ['Celso Werb', 'Fabrício Werb', 'Neusa Werb']) {
+      await expect(avatares.getByRole('img', { name: nome })).toBeVisible();
     }
   });
 

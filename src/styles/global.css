@@ -35,6 +35,12 @@
   --raio-lg: 24px;
   --raio-md: 20px;
 
+  /* Bento Grid (Figma: Corintiano-Site, nó 1:5754): sombra e linha suaves. */
+  --raio-bento: 24px;
+  --sombra-bento: 0 1px 2px rgb(12 35 65 / 0.04), 7px 15px 36px rgb(12 35 65 / 0.1);
+  --linha-suave: #e8ecf0;
+  --verde: #22a55a; /* confirmações e status "em dia" */
+
   /* Motion (docs/DESIGN_DIRECTION.md, seção 10): a saída é sempre mais curta que a entrada. */
   --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);

@@ -1,0 +1,44 @@
+---
+// Selo de situação ("Em dia"), com ponto colorido.
+interface Props {
+  tom?: 'positivo' | 'neutro';
+}
+
+const { tom = 'positivo' } = Astro.props;
+---
+
+<span class:list={['status-selo', `status-selo--${tom}`]} data-status-selo>
+  <i></i>
+  <slot />
+</span>
+
+<style>
+  .status-selo {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .status-selo i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .status-selo--positivo {
+    background: #e7f6ec;
+    color: #1d7a43;
+  }
+  .status-selo--positivo i {
+    background: var(--verde);
+  }
+  .status-selo--neutro {
+    background: var(--cinza-100);
+    color: var(--cinza-600);
+  }
+</style>

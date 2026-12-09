@@ -1,0 +1,25 @@
+---
+// Indicador de presença do contato ("Online"), com o ponto verde.
+---
+
+<span class="chat-status" data-chat-status>
+  <i class="chat-status__ponto" data-chat-status-ponto></i>
+  <slot />
+</span>
+
+<style>
+  .chat-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--cinza-500);
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+  .chat-status__ponto {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--verde);
+  }
+</style>

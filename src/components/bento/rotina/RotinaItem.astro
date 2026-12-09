@@ -1,0 +1,59 @@
+---
+// Item da rotina contábil: check, nome da tarefa e uma barra que lembra o andamento.
+interface Props {
+  concluido?: boolean;
+}
+
+const { concluido = true } = Astro.props;
+---
+
+<li class:list={['rotina-item', { 'rotina-item--concluido': concluido }]} data-rotina-item>
+  <span class="rotina-item__check" data-rotina-check>
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m3.5 8.5 3 3 6-7" />
+    </svg>
+  </span>
+  <span class="rotina-item__nome"><slot /></span>
+  <i class="rotina-item__barra" data-rotina-barra></i>
+</li>
+
+<style>
+  .rotina-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--linha-suave);
+    border-radius: 12px;
+    background: var(--branco);
+  }
+  .rotina-item__check {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 1.5px solid var(--cinza-300);
+    border-radius: 50%;
+    color: transparent;
+  }
+  .rotina-item--concluido .rotina-item__check {
+    border-color: var(--verde);
+    background: var(--verde);
+    color: var(--branco);
+  }
+  .rotina-item__nome {
+    flex: 1;
+    min-width: 0;
+    color: var(--cinza-800);
+    font-size: 0.875rem;
+    line-height: 1.25;
+  }
+  .rotina-item__barra {
+    flex: none;
+    width: clamp(24px, 14vw, 56px);
+    height: 10px;
+    border-radius: 100px;
+    background: var(--cinza-100);
+  }
+</style>
