@@ -1,12 +1,14 @@
 ---
 import ClientesSection from '../components/ClientesSection.astro';
-import ContactForm from '../components/ContactForm.astro';
+import ContatoSection from '../components/ContatoSection.astro';
+import ConteudosSection from '../components/ConteudosSection.astro';
 import ConversaSection from '../components/ConversaSection.astro';
 import DiferenciaisSection from '../components/DiferenciaisSection.astro';
 import Hero from '../components/Hero.astro';
 import HistoriaSection from '../components/HistoriaSection.astro';
 import PessoasSection from '../components/PessoasSection.astro';
 import ServicesSection from '../components/ServicesSection.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
@@ -24,24 +26,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <ClientesSection />
     <HistoriaSection />
     <PessoasSection />
-    <!-- As próximas seções da Home (docs/HOME_ARQUITETURA_E_COPY.md) entram em outras Issues. -->
-    <section class="contato container" id="contato" data-header="light" aria-labelledby="contato-titulo">
-      <h2 id="contato-titulo">Conte um pouco sobre sua empresa.</h2>
-      <ContactForm />
-    </section>
+    <ConteudosSection />
+    <ContatoSection />
   </main>
+  <SiteFooter />
 </BaseLayout>
-
-<style>
-  .contato {
-    display: grid;
-    gap: 32px;
-    padding-block: clamp(56px, 7vw, 100px);
-    color: var(--azul-titulo);
-  }
-  .contato h2 {
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    font-weight: 400;
-    line-height: 1.19;
-  }
-</style>

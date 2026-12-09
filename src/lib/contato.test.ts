@@ -20,3 +20,14 @@ describe('LINKS_CONTATO', () => {
     expect(CONTATO.email).toMatch(/^[^\s@]+@[^\s@]+\.[a-z.]+$/);
   });
 });
+
+describe('CONTATO', () => {
+  it('tem CEP e CNPJ no formato oficial', () => {
+    expect(CONTATO.cep).toMatch(/^\d{5}-\d{3}$/);
+    expect(CONTATO.cnpj).toMatch(/^\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}$/);
+  });
+
+  it('tem telefone com DDD', () => {
+    expect(CONTATO.telefone).toMatch(/^\(\d{2}\) \d{4,5}-\d{4}$/);
+  });
+});

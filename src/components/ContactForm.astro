@@ -22,24 +22,38 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
 ---
 
 <form class="contact-form" data-endpoint={endpoint} novalidate>
-  <div class="field">
+  <div class="field field--inteiro">
     <label for="f-nome">Nome completo</label>
-    <input id="f-nome" name="nome" autocomplete="name" required={isRequired('nome')} />
+    <input id="f-nome" name="nome" autocomplete="name" placeholder="Seu nome" required={isRequired('nome')} />
     <p class="field__err" id="f-nome-e"></p>
   </div>
   <div class="field">
     <label for="f-telefone">Telefone / WhatsApp</label>
-    <input id="f-telefone" name="telefone" type="tel" autocomplete="tel" required={isRequired('telefone')} />
+    <input
+      id="f-telefone"
+      name="telefone"
+      type="tel"
+      autocomplete="tel"
+      placeholder="(DDD) Número"
+      required={isRequired('telefone')}
+    />
     <p class="field__err" id="f-telefone-e"></p>
   </div>
   <div class="field">
     <label for="f-email">E-mail</label>
-    <input id="f-email" name="email" type="email" autocomplete="email" required={isRequired('email')} />
+    <input
+      id="f-email"
+      name="email"
+      type="email"
+      autocomplete="email"
+      placeholder="Seu melhor e-mail"
+      required={isRequired('email')}
+    />
     <p class="field__err" id="f-email-e"></p>
   </div>
   <div class="field">
     <label for="f-empresa">Empresa</label>
-    <input id="f-empresa" name="empresa" autocomplete="organization" />
+    <input id="f-empresa" name="empresa" autocomplete="organization" placeholder="Nome da sua empresa" />
   </div>
   <div class="field">
     <label for="f-servico">Serviço de interesse</label>
@@ -49,15 +63,21 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
     </select>
     <p class="field__err" id="f-servico-e"></p>
   </div>
-  <div class="field">
+  <div class="field field--inteiro">
     <label for="f-mensagem">Mensagem</label>
-    <textarea id="f-mensagem" name="mensagem" rows="3"></textarea>
+    <textarea id="f-mensagem" name="mensagem" rows="3" placeholder="Conte um pouco sobre o que você precisa"
+    ></textarea>
   </div>
-  <button class="form__submit" type="submit">
+  <!-- TODO: a página de Política de Privacidade ainda não existe (CLAUDE.md, seção 6). -->
+  <p class="form__privacidade field--inteiro">
+    Seus dados serão utilizados para responder ao seu contato. Saiba mais em nossa{' '}
+    <a href="/politica-de-privacidade/">Política de Privacidade</a>.
+  </p>
+  <button class="form__submit field--inteiro" type="submit">
     <span class="form__spinner" aria-hidden="true"></span>
     <span class="form__label">Enviar mensagem</span>
   </button>
-  <p class="form__status" role="status"></p>
+  <p class="form__status field--inteiro" role="status"></p>
 </form>
 
 <script>
@@ -148,25 +168,40 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
 <style>
   .contact-form {
     display: grid;
-    gap: 16px;
-    max-width: 640px;
+    gap: 14px;
   }
   .field {
     display: grid;
     gap: 6px;
+    min-width: 0;
+  }
+  .field label {
+    color: var(--cinza-800);
+    font-size: 0.9375rem;
   }
   .field input,
   .field select,
   .field textarea {
-    font: inherit;
+    width: 100%;
+    min-height: 50px;
     padding: 12px 14px;
     border: 1px solid var(--cinza-300);
-    border-radius: 10px;
-    background: var(--branco);
-    color: var(--azul);
+    border-radius: 12px;
+    background: var(--cinza-50);
+    color: var(--azul-titulo);
+    font: inherit;
+    font-size: 1rem;
     transition:
       border-color 0.2s var(--ease),
       background-color 0.2s var(--ease);
+  }
+  .field textarea {
+    display: block;
+    resize: vertical;
+  }
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: var(--cinza-600);
   }
   .field input:hover,
   .field select:hover,
@@ -177,6 +212,7 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
     outline: 2px solid var(--azul);
     outline-offset: 1px;
     border-color: var(--azul);
+    background: var(--branco);
   }
   .field [aria-invalid='true'] {
     border-color: var(--azul);
@@ -195,16 +231,22 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
     display: none;
   }
 
+  .form__privacidade {
+    margin: 0;
+    color: var(--cinza-600);
+    font-size: 0.875rem;
+  }
   .form__submit {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    min-height: 48px;
-    padding: 12px 24px;
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 20px;
     border: 0;
-    border-radius: 999px;
-    background: var(--azul);
+    border-radius: 15px;
+    background: var(--azul-noite);
     color: var(--branco);
     font: inherit;
     font-weight: 500;
@@ -212,6 +254,9 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
     transition:
       background-color 0.25s var(--ease),
       transform var(--dur-press) var(--ease-out);
+  }
+  .form__submit:hover {
+    background: var(--azul);
   }
   .form__submit:active {
     transform: scale(0.97);
@@ -281,5 +326,14 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
   }
   .form__status.is-leaving {
     animation: leave var(--dur-exit) var(--ease-in) forwards;
+  }
+
+  @media (min-width: 620px) {
+    .contact-form {
+      grid-template-columns: 1fr 1fr;
+    }
+    .field--inteiro {
+      grid-column: 1 / -1;
+    }
   }
 </style>
