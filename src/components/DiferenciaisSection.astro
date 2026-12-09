@@ -1,0 +1,215 @@
+---
+import EspacoReservado from './EspacoReservado.astro';
+import Selo from './Selo.astro';
+---
+
+<section class="diferenciais" data-header="light" aria-labelledby="diferenciais-titulo">
+  <div class="container">
+    <header class="diferenciais__topo" data-reveal>
+      <Selo>Nosso jeito de fazer contabilidade</Selo>
+      <h2 class="titulo-secao" id="diferenciais-titulo">Experiência importa. Proximidade também.</h2>
+      <p class="texto-apoio">
+        Acreditamos que uma boa contabilidade vai além de números e obrigações. Ela também é construída com
+        responsabilidade, confiança e relações próximas de quem faz a empresa acontecer.
+      </p>
+    </header>
+
+    <div class="bento">
+      <div class="bento__coluna">
+        <article class="card card--cresce" data-reveal>
+          <h3>Mais de 50 anos de experiência</h3>
+          <p>
+            Uma trajetória construída desde 1975, acompanhando empresas e diferentes momentos do mundo dos
+            negócios.
+          </p>
+          <div class="linha-do-tempo" aria-hidden="true"><span>1975</span><i></i><span>Hoje</span></div>
+        </article>
+        <aside class="card card--escuro" data-reveal aria-label="Nosso compromisso">
+          <p>Seu sucesso é o nosso compromisso.</p>
+          <a class="btn btn--claro" href="#contato">Fale com um especialista</a>
+        </aside>
+      </div>
+
+      <article class="card card--midia" data-reveal style="--atraso: 0.08s">
+        <div class="card__texto">
+          <h3>Atendimento próximo</h3>
+          <p>Valorizamos o contato humano, a escuta e a atenção às necessidades de cada empresa.</p>
+        </div>
+        <EspacoReservado descricao="a foto de atendimento próximo" rotulo="Foto de atendimento" />
+      </article>
+
+      <div class="bento__coluna">
+        <article class="card" data-reveal style="--atraso: 0.16s">
+          <h3>Compromisso em cada detalhe</h3>
+          <p>
+            Levamos a sério as responsabilidades que fazem parte da rotina de quem empreende, com cuidado e
+            atenção às informações e aos prazos.
+          </p>
+        </article>
+        <article class="card card--cresce card--midia" data-reveal style="--atraso: 0.2s">
+          <div class="card__texto">
+            <h3>Pessoas que fazem a diferença</h3>
+            <p>
+              Uma equipe dedicada a oferecer orientação e suporte para os desafios contábeis, fiscais e
+              trabalhistas do dia a dia.
+            </p>
+          </div>
+          <EspacoReservado descricao="a foto da equipe" rotulo="Foto da equipe" />
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .diferenciais {
+    padding-block: var(--secao);
+    background: var(--cinza-100);
+    color: var(--azul-titulo);
+  }
+  .diferenciais__topo {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  .diferenciais__topo :global(.selo) {
+    justify-self: center;
+  }
+  .diferenciais__topo h2 {
+    max-width: 15em;
+  }
+  .diferenciais__topo .texto-apoio {
+    margin-top: 16px;
+  }
+
+  .bento {
+    display: grid;
+    gap: 16px;
+  }
+  .bento__coluna {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    overflow: hidden;
+    border-radius: var(--raio-md);
+    background: var(--branco);
+  }
+  .card h3 {
+    margin-bottom: 8px;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  .card p {
+    color: var(--cinza-600);
+  }
+  .card--escuro {
+    align-items: flex-start;
+    gap: 20px;
+    background: var(--azul-noite);
+    color: var(--branco);
+  }
+  .card--escuro p {
+    color: var(--branco);
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+  .card--midia {
+    padding: 0;
+  }
+  .card__texto {
+    padding: 24px 24px 20px;
+  }
+  .card--midia :global(.espaco) {
+    flex: 1;
+    min-height: 240px;
+  }
+
+  /* Linha do tempo 1975 → Hoje. */
+  .linha-do-tempo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 12px;
+    margin-top: 32px;
+    color: var(--azul-titulo);
+    font-size: 1.375rem;
+    font-weight: 300;
+    line-height: 1;
+  }
+  .linha-do-tempo span:first-child {
+    flex: 0 0 100%;
+    font-size: clamp(4.75rem, 8.4vw, 7.75rem);
+    letter-spacing: -0.02em;
+  }
+  .linha-do-tempo i {
+    position: relative;
+    flex: 1;
+    height: 1px;
+    background: var(--cinza-300);
+  }
+  .linha-do-tempo i::before,
+  .linha-do-tempo i::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--dourado);
+  }
+  .linha-do-tempo i::before {
+    left: 0;
+  }
+  .linha-do-tempo i::after {
+    right: 0;
+  }
+
+  @media (min-width: 720px) {
+    .bento {
+      grid-template-columns: 1fr 1fr;
+    }
+    .bento > .card--midia {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+  @media (min-width: 1080px) {
+    .diferenciais__topo {
+      margin-bottom: 56px;
+    }
+    .bento {
+      grid-template-columns: repeat(3, 1fr);
+      min-height: 660px;
+    }
+    .bento > .card--midia {
+      grid-column: auto;
+      grid-row: auto;
+    }
+    .bento__coluna {
+      display: flex;
+      flex-direction: column;
+    }
+    .card,
+    .card__texto {
+      padding: 28px;
+    }
+    .card--midia {
+      padding: 0;
+    }
+    .card--cresce {
+      flex: 1;
+    }
+    .linha-do-tempo {
+      margin-top: auto;
+      padding-top: 32px;
+    }
+  }
+</style>
