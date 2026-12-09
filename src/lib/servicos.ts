@@ -47,6 +47,16 @@ export const SERVICOS: readonly Servico[] = [
   },
 ];
 
+/**
+ * Serviços em destaque na Home, na ordem do Figma (seção 2). Os outros três continuam
+ * descobríveis nas páginas de serviço. TODO: criar as páginas de serviço (CLAUDE.md, seção 6).
+ */
+const DESTAQUES_HOME = ['escrituracao-fiscal', 'abertura-de-empresas', 'assessoria-trabalhista'];
+
+export const SERVICOS_HOME: readonly Servico[] = DESTAQUES_HOME.flatMap((slug) =>
+  SERVICOS.filter((servico) => servico.slug === slug),
+);
+
 /** Indicadores da Hero. TODO: validar com o cliente: os números do layout não são reais. */
 export type Indicador = { valor: string; unidade?: string; rotulo: string };
 

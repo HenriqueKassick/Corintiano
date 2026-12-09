@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { INDICADORES, SERVICOS } from './servicos';
+import { INDICADORES, SERVICOS, SERVICOS_HOME } from './servicos';
 
 describe('SERVICOS', () => {
   it('mantém os seis serviços descobríveis (CLAUDE.md, seção 6)', () => {
@@ -17,6 +17,16 @@ describe('SERVICOS', () => {
       expect(s.titulo.trim()).not.toBe('');
       expect(s.descricao.trim().length).toBeGreaterThan(20);
     }
+  });
+});
+
+describe('SERVICOS_HOME', () => {
+  it('destaca na Home os três serviços do Figma, nessa ordem', () => {
+    expect(SERVICOS_HOME.map((s) => s.titulo)).toEqual([
+      'Escrituração Fiscal',
+      'Abertura de Empresas',
+      'Assessoria Trabalhista',
+    ]);
   });
 });
 
