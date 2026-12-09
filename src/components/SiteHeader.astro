@@ -1,6 +1,5 @@
 ---
-import logoNome from '../assets/marca/logo-nome.svg';
-import logoSimbolo from '../assets/marca/logo-simbolo.svg';
+import logo from '../assets/marca/logo-corintiano.svg';
 
 // Âncoras da Home, como no protótipo aprovado. As seções Sobre nós (#historia) e Conteúdos
 // (#conteudos) chegam nas Issues #19 e #20.
@@ -15,8 +14,7 @@ const links = [
 <header class="header">
   <div class="header__inner">
     <a class="logo" href="#inicio" aria-label="Escritório Corintiano, voltar ao início">
-      <span class="logo__simbolo" style={`--src: url(${logoSimbolo.src})`}></span>
-      <span class="logo__nome" style={`--src: url(${logoNome.src})`}></span>
+      <span class="logo__marca" style={`--src: url(${logo.src})`}></span>
     </a>
 
     <button class="header__menu" type="button" aria-expanded="false" aria-controls="menu-principal">
@@ -179,28 +177,17 @@ const links = [
     display: block;
     flex: none;
     width: 156px;
-    aspect-ratio: 259.13 / 56.11;
+    aspect-ratio: 454 / 99;
     border-radius: 4px;
   }
-  .logo span {
+  /* O SVG oficial tem fundo transparente; a máscara preserva o contorno e acompanha o tema. */
+  .logo__marca {
     position: absolute;
+    inset: 0;
     background: currentColor;
     -webkit-mask: var(--src) no-repeat center / contain;
     mask: var(--src) no-repeat center / contain;
   }
-  .logo__simbolo {
-    left: 0;
-    top: 0;
-    width: 25.47%;
-    aspect-ratio: 66 / 51.99;
-  }
-  .logo__nome {
-    left: 27.01%;
-    top: 17.82%;
-    width: 72.99%;
-    aspect-ratio: 189.133 / 46.11;
-  }
-
   /* Botão do menu mobile: dois traços que viram um X. */
   .header__menu {
     position: relative;
