@@ -2,34 +2,24 @@
 import logoNome from '../assets/marca/logo-nome.svg';
 import logoSimbolo from '../assets/marca/logo-simbolo.svg';
 
-// TODO: as páginas Sobre nós e Conteúdos ainda não existem (CLAUDE.md, seção 6).
+// Âncoras da Home, como no protótipo aprovado. As seções Sobre nós (#historia) e Conteúdos
+// (#conteudos) chegam nas Issues #19 e #20.
 const links = [
-  { href: '/', label: 'Início' },
-  { href: '/sobre-nos/', label: 'Sobre nós' },
+  { href: '#inicio', label: 'Início' },
+  { href: '#historia', label: 'Sobre nós' },
   { href: '#servicos', label: 'Serviços' },
-  { href: '/conteudos/', label: 'Conteúdos de Valor' },
+  { href: '#conteudos', label: 'Conteúdos de Valor' },
 ];
 ---
 
 <header class="header">
   <div class="header__inner">
-    <a class="header__logo" href="/" aria-label="Escritório Corintiano, página inicial">
-      <img src={logoSimbolo.src} width={logoSimbolo.width} height={logoSimbolo.height} alt="" />
-      <img
-        class="header__nome"
-        src={logoNome.src}
-        width={logoNome.width}
-        height={logoNome.height}
-        alt=""
-      />
+    <a class="logo" href="#inicio" aria-label="Escritório Corintiano, voltar ao início">
+      <span class="logo__simbolo" style={`--src: url(${logoSimbolo.src})`}></span>
+      <span class="logo__nome" style={`--src: url(${logoNome.src})`}></span>
     </a>
 
-    <button
-      class="header__menu"
-      type="button"
-      aria-expanded="false"
-      aria-controls="menu-principal"
-    >
+    <button class="header__menu" type="button" aria-expanded="false" aria-controls="menu-principal">
       <span class="header__menu-icone" aria-hidden="true"></span>
       <span class="sr-only">Abrir menu</span>
     </button>
@@ -49,14 +39,19 @@ const links = [
       </a>
     </nav>
   </div>
+  <span class="header__progresso" aria-hidden="true"></span>
 </header>
 
 <script>
+  import { type Faixa, temaEm } from '../lib/motion';
+
   const header = document.querySelector<HTMLElement>('.header');
   const button = header?.querySelector<HTMLButtonElement>('.header__menu');
   const label = button?.querySelector('.sr-only');
   const nav = header?.querySelector<HTMLElement>('.nav');
+  const progresso = header?.querySelector<HTMLElement>('.header__progresso');
 
+  /* Menu mobile */
   const setMenu = (open: boolean, instant = false) => {
     if (!header || !button || !nav || !label) return;
     // Abertura ou fechamento pelo teclado acontece sem animação (resposta imediata).
@@ -73,7 +68,7 @@ const links = [
   });
 
   nav?.addEventListener('click', (event) => {
-    if ((event.target as HTMLElement).closest('a')) setMenu(false);
+    if ((event.target as HTMLElement).closest('a')) setMenu(false, (event as MouseEvent).detail === 0);
   });
 
   document.addEventListener('keydown', (event) => {
@@ -83,18 +78,74 @@ const links = [
   });
 
   // Ao passar para o layout de desktop, o menu mobile deixa de existir.
-  window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+  matchMedia('(min-width: 900px)').addEventListener('change', (event) => {
     if (event.matches) setMenu(false, true);
   });
+
+  /* Tema conforme a seção que está embaixo do header, fundo ao rolar e progresso de leitura. */
+  let faixas: Faixa[] = [];
+  let maximo = 1;
+
+  const atualizar = () => {
+    if (!header || !progresso) return;
+    const y = scrollY;
+    const tema = temaEm(y + 40, faixas);
+    if (tema) header.classList.toggle('is-light', tema === 'claro');
+    header.classList.toggle('is-solid', y > 24);
+    progresso.style.transform = `scaleX(${Math.min(1, y / maximo)})`;
+  };
+
+  const medir = () => {
+    faixas = [...document.querySelectorAll<HTMLElement>('[data-header]')].map((el) => {
+      const top = el.getBoundingClientRect().top + scrollY;
+      return { top, bottom: top + el.offsetHeight, escuro: el.dataset.header === 'dark' };
+    });
+    maximo = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    atualizar();
+  };
+
+  addEventListener('scroll', atualizar, { passive: true });
+  let espera = 0;
+  addEventListener('resize', () => {
+    clearTimeout(espera);
+    espera = window.setTimeout(medir, 120);
+  });
+  addEventListener('load', medir);
+  document.fonts?.ready.then(medir);
+  // A Hero muda de altura quando a coreografia liga; mede de novo depois disso.
+  new ResizeObserver(medir).observe(document.body);
+  medir();
 </script>
 
 <style>
   .header {
-    position: absolute;
+    --header-h: 72px;
+    position: fixed;
     inset: 0 0 auto;
-    z-index: 20;
+    z-index: 50;
+    height: var(--header-h);
     color: var(--branco);
+    transition:
+      background-color 0.35s var(--ease),
+      color 0.35s var(--ease);
     animation: drop-in 0.7s var(--ease-out) 0.15s backwards;
+  }
+  .header.is-solid {
+    background: rgb(0 29 55 / 0.55);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .header.is-light {
+    color: var(--azul-titulo);
+  }
+  .header.is-light.is-solid {
+    background: rgb(255 255 255 / 0.86);
+  }
+  .header.is-open {
+    color: var(--branco);
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
   .header__inner {
     display: flex;
@@ -102,28 +153,55 @@ const links = [
     justify-content: space-between;
     gap: 24px;
     width: min(100% - 2 * var(--margem), var(--largura));
-    min-height: 88px;
+    height: 100%;
     margin-inline: auto;
   }
-  .header__logo {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: flex-start;
-    gap: 4px;
-    flex: none;
-    border-radius: 6px;
+
+  /* Progresso de leitura da página, preso à borda inferior do header. */
+  .header__progresso {
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: currentColor;
+    opacity: 0.45;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    pointer-events: none;
   }
-  .header__logo img {
-    width: auto;
-    height: 40px;
-  }
-  .header__logo .header__nome {
-    height: 35px;
-    margin-top: 8px;
+  .header.is-open .header__progresso {
+    opacity: 0;
   }
 
-  /* Botão do menu mobile: três traços que viram um X. */
+  /* Logo: os SVGs viram máscara, então a cor acompanha o tema do header. */
+  .logo {
+    position: relative;
+    z-index: 2;
+    display: block;
+    flex: none;
+    width: 156px;
+    aspect-ratio: 259.13 / 56.11;
+    border-radius: 4px;
+  }
+  .logo span {
+    position: absolute;
+    background: currentColor;
+    -webkit-mask: var(--src) no-repeat center / contain;
+    mask: var(--src) no-repeat center / contain;
+  }
+  .logo__simbolo {
+    left: 0;
+    top: 0;
+    width: 25.47%;
+    aspect-ratio: 66 / 51.99;
+  }
+  .logo__nome {
+    left: 27.01%;
+    top: 17.82%;
+    width: 72.99%;
+    aspect-ratio: 189.133 / 46.11;
+  }
+
+  /* Botão do menu mobile: dois traços que viram um X. */
   .header__menu {
     position: relative;
     z-index: 2;
@@ -131,54 +209,43 @@ const links = [
     place-items: center;
     width: 48px;
     height: 48px;
+    margin-right: -10px;
     padding: 0;
-    border: 1px solid rgb(255 255 255 / 0.3);
-    border-radius: 14px;
+    border: 0;
     background: transparent;
     color: inherit;
     cursor: pointer;
   }
   .header__menu-icone,
-  .header__menu-icone::before,
-  .header__menu-icone::after {
+  .header__menu-icone::before {
     display: block;
-    width: 20px;
-    height: 2px;
-    border-radius: 2px;
+    width: 24px;
+    height: 1.5px;
     background: currentColor;
     transition:
-      translate 0.3s var(--ease-out),
-      rotate 0.3s var(--ease-out),
-      background-color 0.2s;
+      translate 0.3s var(--ease),
+      rotate 0.3s var(--ease);
   }
   .header__menu-icone {
     position: relative;
+    translate: 0 -4.5px;
   }
-  .header__menu-icone::before,
-  .header__menu-icone::after {
+  .header__menu-icone::before {
     content: '';
     position: absolute;
     left: 0;
-  }
-  .header__menu-icone::before {
-    translate: 0 -6px;
-  }
-  .header__menu-icone::after {
-    translate: 0 6px;
+    translate: 0 9px;
   }
   .is-open .header__menu-icone {
-    background: transparent;
-  }
-  .is-open .header__menu-icone::before {
     translate: 0 0;
     rotate: 45deg;
   }
-  .is-open .header__menu-icone::after {
+  .is-open .header__menu-icone::before {
     translate: 0 0;
-    rotate: -45deg;
+    rotate: -90deg;
   }
 
-  /* Mobile: menu em tela cheia sobre o azul-noite. */
+  /* Mobile: menu em tela cheia sobre o azul-noite. Na saída, só o fundo some, rápido. */
   .nav {
     position: fixed;
     inset: 0;
@@ -186,9 +253,10 @@ const links = [
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 40px;
-    padding: 120px var(--margem) 48px;
+    gap: 32px;
+    padding: calc(var(--header-h) + 16px) var(--margem) 32px;
     background: var(--azul-noite);
+    color: var(--branco);
     visibility: hidden;
     opacity: 0;
     transition:
@@ -199,7 +267,7 @@ const links = [
     visibility: visible;
     opacity: 1;
     transition:
-      opacity var(--dur-enter) var(--ease-out),
+      opacity 0.32s var(--ease-out),
       visibility 0s;
   }
   .nav__lista {
@@ -212,10 +280,11 @@ const links = [
   .nav__lista a {
     display: block;
     padding: 8px 0;
-    font-size: clamp(1.75rem, 8vw, 2.5rem);
-    line-height: 1.19;
+    font-size: 2.125rem;
+    line-height: 1.2;
     text-decoration: none;
   }
+  /* Os links chegam em sequência; na saída voltam ao início sem ser vistos. */
   .nav__lista li,
   .nav__cta {
     opacity: 0;
@@ -244,23 +313,12 @@ const links = [
     align-self: flex-start;
   }
 
-  /* Desktop: logo, links e botão na mesma linha, como no Figma. */
-  @media (min-width: 1024px) {
+  @media (min-width: 900px) {
     .header {
-      background: rgb(144 148 149 / 0.02);
-      backdrop-filter: blur(7.5px);
+      --header-h: 96px;
     }
-    .header__inner {
-      justify-content: center;
-      gap: clamp(32px, 4.4vw, 64px);
-      min-height: 141px;
-    }
-    .header__logo img {
-      height: 52px;
-    }
-    .header__logo .header__nome {
-      height: 46px;
-      margin-top: 10px;
+    .logo {
+      width: 200px;
     }
     .header__menu {
       display: none;
@@ -270,36 +328,27 @@ const links = [
       position: static;
       flex-direction: row;
       align-items: center;
-      gap: clamp(32px, 4.4vw, 64px);
+      gap: 40px;
       padding: 0;
       background: none;
+      color: inherit;
       visibility: visible;
       opacity: 1;
       transition: none;
     }
     .nav__lista {
       display: flex;
-      gap: clamp(20px, 2.2vw, 32px);
+      gap: 28px;
     }
     .nav__lista a {
-      position: relative;
       padding: 8px 0;
-      font-size: clamp(1rem, 1.4vw, 1.25rem);
+      font-size: 1.0625rem;
       white-space: nowrap;
+      background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+      transition: background-size 0.28s var(--ease);
     }
-    /* Sublinhado que cresce no hover. */
-    .nav__lista a::after {
-      content: '';
-      position: absolute;
-      inset: auto 0 2px;
-      height: 1px;
-      background: currentColor;
-      scale: 0 1;
-      transform-origin: left;
-      transition: scale 0.3s var(--ease-out);
-    }
-    .nav__lista a:hover::after {
-      scale: 1 1;
+    .nav__lista a:hover {
+      background-size: 100% 1px;
     }
     .nav__lista li,
     .nav__cta,
@@ -311,9 +360,29 @@ const links = [
       transition: none;
     }
     .nav__cta {
-      padding: 16px;
-      font-size: clamp(1rem, 1.4vw, 1.25rem);
+      font-size: 1.0625rem;
       white-space: nowrap;
+    }
+    .is-light .nav__cta {
+      background: var(--azul);
+      color: var(--branco);
+    }
+    .is-light .nav__cta:hover {
+      background: var(--azul-titulo);
+    }
+  }
+  @media (min-width: 1200px) {
+    .logo {
+      width: 236px;
+    }
+    .nav {
+      gap: 56px;
+    }
+    .nav__lista {
+      gap: 32px;
+    }
+    .nav__lista a {
+      font-size: 1.125rem;
     }
   }
 </style>

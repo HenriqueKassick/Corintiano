@@ -17,8 +17,22 @@ test.describe('Home: Header, Hero e Serviços', () => {
 
   test('mostra a mensagem principal sem precisar rolar', async ({ page }) => {
     const titulo = page.getByRole('heading', { level: 1 });
-    await expect(titulo).toContainText('Há mais de 50 anos');
+    await expect(titulo).toHaveText('Sua empresa merece uma contabilidade que caminha junto.');
     await expect(titulo).toBeInViewport();
+    await expect(page.getByRole('link', { name: 'Converse com um especialista' })).toBeInViewport();
+  });
+
+  test('a foto da Hero carrega de imediato, por ser o maior elemento da primeira dobra', async ({ page }) => {
+    const foto = page.locator('.hero__media img');
+    await expect(foto).toHaveAttribute('loading', 'eager');
+    await expect(foto).toHaveAttribute('fetchpriority', 'high');
+    await expect(foto).toHaveAttribute('alt', /Fabrício Werb/);
+  });
+
+  test('a frase institucional é lida inteira por leitores de tela', async ({ page }) => {
+    await expect(page.locator('.hero__frase')).toContainText(
+      'Há mais de 50 anos, oferecemos soluções contábeis, fiscais e trabalhistas para empresas de Sapiranga e região, com experiência e atendimento próximo.',
+    );
   });
 
   test('lista os seis serviços, todos visíveis', async ({ page }) => {
@@ -97,6 +111,60 @@ test.describe('Menu mobile', () => {
     await page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'Serviços' }).click();
     await expect(page.getByRole('button', { name: 'Abrir menu' })).toHaveAttribute('aria-expanded', 'false');
     await expect(page).toHaveURL(/#servicos$/);
+  });
+});
+
+test.describe('Hero em dois tempos (desktop)', () => {
+  test.beforeEach(async ({ page }, info) => {
+    test.skip(Boolean(info.project.use.isMobile), 'A coreografia completa é só no desktop.');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+  });
+
+  test('ao rolar, a foto recolhe e a frase acende palavra a palavra', async ({ page }) => {
+    await expect(page.locator('html')).toHaveClass(/hero-motion/);
+    const frase = page.locator('.hero__frase');
+    await expect(frase).toHaveCSS('opacity', '0');
+
+    const trecho = await page.evaluate(
+      () => (document.querySelector<HTMLElement>('.hero')?.offsetHeight ?? 0) - innerHeight,
+    );
+    await page.evaluate((y) => window.scrollTo(0, y), trecho);
+    await expect(frase).toHaveCSS('opacity', '1');
+    await expect(page.locator('.hero__media')).toHaveCSS('clip-path', /inset\(0px 0px 0px 65\.8\d*%\)/);
+    await expect(page.locator('.hero__frase .w').last()).toHaveCSS('opacity', '1');
+    await expect(page.locator('.hero__intro')).toHaveCSS('opacity', '0');
+  });
+
+  test('o foco por teclado em um botão escondido volta ao início da Hero', async ({ page }) => {
+    const trecho = await page.evaluate(
+      () => (document.querySelector<HTMLElement>('.hero')?.offsetHeight ?? 0) - innerHeight,
+    );
+    await page.evaluate((y) => window.scrollTo(0, y), trecho);
+    // Espera a rolagem suavizada assentar, com os botões já escondidos.
+    await expect(page.locator('.hero__intro')).toHaveCSS('opacity', '0');
+    await page.getByRole('link', { name: 'Converse com um especialista' }).focus();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  });
+
+  test('o header acompanha o tema da seção embaixo dele', async ({ page }) => {
+    const header = page.locator('.header');
+    await expect(header).not.toHaveClass(/is-light/);
+    await page.locator('#servicos').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+    await expect(header).toHaveClass(/is-light/);
+    await expect(header).toHaveClass(/is-solid/);
+    const progresso = await page
+      .locator('.header__progresso')
+      .evaluate((el) => getComputedStyle(el).transform);
+    expect(progresso).not.toBe('matrix(0, 0, 0, 1, 0, 0)');
+  });
+
+  test('com movimento reduzido, não há coreografia nem conteúdo escondido', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    await expect(page.locator('html')).not.toHaveClass(/hero-motion/);
+    await expect(page.locator('.hero__frase')).toHaveCSS('opacity', '1');
+    await expect(page.locator('.hero__frase .w').first()).toHaveCSS('opacity', '1');
   });
 });
 

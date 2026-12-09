@@ -25,3 +25,6 @@ blob-report/
 # Configuração local do Claude Code
 .claude/settings.local.json
 .claude/launch.json
+
+# Fotos originais enviadas pelo cliente (as usadas no site ficam em src/assets/fotos)
+Fotos/

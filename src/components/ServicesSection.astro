@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import foto from '../assets/fotos/servicos.webp';
 import escrituracao from '../assets/icones/escrituracao.svg';
 import escudo from '../assets/icones/escudo.svg';
 import ponto from '../assets/icones/ponto.svg';
@@ -7,7 +8,6 @@ import predio1 from '../assets/icones/predio-1.svg';
 import predio2 from '../assets/icones/predio-2.svg';
 import predio3 from '../assets/icones/predio-3.svg';
 import janela from '../assets/icones/predio-janela.svg';
-import foto from '../assets/servicos/foto-escrituracao.png';
 import { SERVICOS } from '../lib/servicos';
 
 // Ícone do prédio (Abertura de Empresas): peças do Figma nas posições originais (top right bottom left, em %).
@@ -38,7 +38,7 @@ const icones: Record<string, typeof escudo> = {
 };
 ---
 
-<section class="servicos" id="servicos" aria-labelledby="servicos-titulo">
+<section class="servicos" id="servicos" data-header="light" aria-labelledby="servicos-titulo">
   <div class="container servicos__grade">
     <header class="servicos__topo">
       <p class="servicos__eyebrow" data-reveal>
@@ -88,7 +88,7 @@ const icones: Record<string, typeof escudo> = {
     <div class="servicos__foto midia" data-reveal>
       <Image
         src={foto}
-        alt="Mãos fazendo anotações ao lado de uma calculadora"
+        alt="Mão escrevendo em um caderno ao lado de uma calculadora e um teclado"
         widths={[480, 720, 1120]}
         sizes="(min-width: 1024px) 557px, calc(100vw - 40px)"
         loading="lazy"
@@ -99,7 +99,12 @@ const icones: Record<string, typeof escudo> = {
 </section>
 
 <style>
+  /* Sobe sobre o fim da Hero com cantos arredondados, como no protótipo. */
   .servicos {
+    position: relative;
+    z-index: 2;
+    margin-top: -28px;
+    border-radius: 28px 28px 0 0;
     padding-block: clamp(56px, 7vw, 100px) clamp(64px, 8vw, 120px);
     color: var(--azul-titulo);
     background: var(--branco);
@@ -243,7 +248,7 @@ const icones: Record<string, typeof escudo> = {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 40% 50%;
+    object-position: 45% 50%;
   }
 
   @media (min-width: 1024px) {
@@ -282,7 +287,7 @@ const icones: Record<string, typeof escudo> = {
     /* A foto acompanha a lista enquanto ela passa. */
     .servicos__foto {
       position: sticky;
-      top: 32px;
+      top: 120px;
       align-self: start;
       border-radius: 32px;
     }
