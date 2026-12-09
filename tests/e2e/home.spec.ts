@@ -1,14 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const SERVICOS = [
-  'Escrituração Fiscal',
-  'Abertura de Empresas',
-  'Assessoria Trabalhista',
-  'Folha de Pagamento',
-  'Assessoria Contábil',
-  'Serviços Societários',
-];
+const SERVICOS = ['Escrituração Fiscal', 'Abertura de Empresas', 'Assessoria Trabalhista'];
 
 test.describe('Home: Header, Hero e Serviços', () => {
   test.beforeEach(async ({ page }) => {
@@ -35,7 +28,7 @@ test.describe('Home: Header, Hero e Serviços', () => {
     );
   });
 
-  test('lista os seis serviços, todos visíveis', async ({ page }) => {
+  test('lista os três serviços em destaque, todos visíveis', async ({ page }) => {
     const secao = page.locator('#servicos');
     await secao.scrollIntoViewIfNeeded();
     const itens = secao.getByRole('listitem');
@@ -60,8 +53,8 @@ test.describe('Home: Header, Hero e Serviços', () => {
   });
 
   test('a foto dos serviços some do skeleton depois de carregar', async ({ page }) => {
-    const foto = page.locator('.servicos__foto');
-    await foto.scrollIntoViewIfNeeded();
+    const foto = page.locator('.servicos__camada.midia').first();
+    await page.locator('.servicos__foto').scrollIntoViewIfNeeded();
     await expect(foto).toHaveClass(/is-loaded/);
     await expect(foto.getByRole('img')).toHaveAttribute('loading', 'lazy');
   });
@@ -83,6 +76,61 @@ test.describe('Home: Header, Hero e Serviços', () => {
     await page.reload();
     const ultimo = page.locator('.servico').last();
     await expect(ultimo).toHaveCSS('opacity', '1');
+  });
+});
+
+test.describe('Serviços: foto e barrinha acompanham a rolagem (desktop)', () => {
+  test.beforeEach(async ({ page }, info) => {
+    test.skip(Boolean(info.project.use.isMobile), 'No mobile, a lista e a foto seguem o fluxo da página.');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+  });
+
+  /** Rola até a fração do percurso dos serviços (0 a 1). */
+  const rolarPara = async (page: import('@playwright/test').Page, fracao: number) => {
+    await page.evaluate((f) => {
+      const palco = document.querySelector<HTMLElement>('.servicos__palco');
+      const fixo = document.querySelector<HTMLElement>('.servicos__fixo');
+      if (!palco || !fixo) return;
+      const topo = Number.parseFloat(getComputedStyle(fixo).top);
+      const inicio = palco.getBoundingClientRect().top + scrollY - topo;
+      scrollTo({ top: inicio + (palco.offsetHeight - fixo.offsetHeight) * f, behavior: 'instant' });
+    }, fracao);
+  };
+
+  test('cada serviço em foco traz a sua foto e enche a sua barrinha', async ({ page }) => {
+    const itens = page.locator('.servico');
+    const camadas = page.locator('.servicos__camada');
+    for (const [fracao, indice] of [
+      [0.15, 0],
+      [0.5, 1],
+      [0.85, 2],
+    ] as const) {
+      await rolarPara(page, fracao);
+      await expect(itens.nth(indice)).toHaveClass(/is-ativo/);
+      await expect(camadas.nth(indice)).toHaveClass(/is-ativa/);
+      await expect(camadas.nth(indice)).not.toHaveAttribute('aria-hidden');
+      await expect(itens.nth(indice)).toHaveCSS('--preenchido', /0\.[1-9]/);
+      for (const outro of [0, 1, 2].filter((i) => i !== indice)) {
+        await expect(camadas.nth(outro)).toHaveAttribute('aria-hidden', '');
+      }
+    }
+  });
+
+  test('a lista e a foto ficam na tela enquanto os serviços passam', async ({ page }) => {
+    await rolarPara(page, 0.1);
+    const antes = await page.locator('.servicos__fixo').boundingBox();
+    await rolarPara(page, 0.9);
+    const depois = await page.locator('.servicos__fixo').boundingBox();
+    expect(Math.abs((depois?.y ?? 0) - (antes?.y ?? 1))).toBeLessThan(2);
+    await expect(page.locator('.servicos__foto')).toBeInViewport();
+  });
+
+  test('serviço sem foto ainda mostra um espaço reservado acessível', async ({ page }) => {
+    await rolarPara(page, 0.5);
+    await expect(
+      page.getByRole('img', { name: 'Espaço reservado para a foto de Abertura de Empresas' }),
+    ).toBeVisible();
   });
 });
 

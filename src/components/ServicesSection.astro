@@ -8,7 +8,8 @@ import predio1 from '../assets/icones/predio-1.svg';
 import predio2 from '../assets/icones/predio-2.svg';
 import predio3 from '../assets/icones/predio-3.svg';
 import janela from '../assets/icones/predio-janela.svg';
-import { SERVICOS } from '../lib/servicos';
+import { SERVICOS_HOME } from '../lib/servicos';
+import EspacoReservado from './EspacoReservado.astro';
 
 // Ícone do prédio (Abertura de Empresas): peças do Figma nas posições originais (top right bottom left, em %).
 const predio = [
@@ -30,11 +31,18 @@ const predio = [
   ].map((inset) => ({ svg: janela, inset })),
 ];
 
-// TODO: validar com o cliente: Folha de Pagamento, Assessoria Contábil e Serviços Societários
-// ainda não têm ícone no Figma; até lá, usam o número do serviço.
 const icones: Record<string, typeof escudo> = {
   'escrituracao-fiscal': escrituracao,
   'assessoria-trabalhista': escudo,
+};
+
+// Foto de cada serviço, trocada conforme o serviço em foco na rolagem.
+// TODO: validar com o cliente: fotos de Abertura de Empresas e Assessoria Trabalhista.
+const fotos: Record<string, { src: typeof foto; alt: string }> = {
+  'escrituracao-fiscal': {
+    src: foto,
+    alt: 'Mão escrevendo em um caderno ao lado de uma calculadora e um teclado',
+  },
 };
 ---
 
@@ -54,49 +62,135 @@ const icones: Record<string, typeof escudo> = {
       </p>
     </header>
 
-    <ol class="servicos__lista">
-      {
-        SERVICOS.map((servico, i) => {
-          const icone = icones[servico.slug];
-          return (
-            <li class="servico" data-reveal style={`--atraso: ${i * 0.06}s`}>
-              <span class="servico__icone" aria-hidden="true">
-                {icone && <img src={icone.src} width={icone.width} height={icone.height} alt="" />}
-                {servico.slug === 'abertura-de-empresas' && (
-                  <span class="servico__predio">
-                    {predio.map((peca) => (
-                      <span style={`inset: ${peca.inset}`}>
-                        <img src={peca.svg.src} alt="" />
+    <div class="servicos__palco">
+      <div class="servicos__fixo">
+        <ol class="servicos__lista">
+          {
+            SERVICOS_HOME.map((servico, i) => {
+              const icone = icones[servico.slug];
+              return (
+                <li class:list={['servico', { 'is-ativo': i === 0 }]} data-reveal style={`--atraso: ${i * 0.06}s`}>
+                  <span class="servico__icone" aria-hidden="true">
+                    {icone && <img src={icone.src} width={icone.width} height={icone.height} alt="" />}
+                    {servico.slug === 'abertura-de-empresas' && (
+                      <span class="servico__predio">
+                        {predio.map((peca) => (
+                          <span style={`inset: ${peca.inset}`}>
+                            <img src={peca.svg.src} alt="" />
+                          </span>
+                        ))}
                       </span>
-                    ))}
+                    )}
                   </span>
-                )}
-                {!icone && servico.slug !== 'abertura-de-empresas' && (
-                  <span class="servico__numero">{String(i + 1).padStart(2, '0')}</span>
-                )}
-              </span>
-              <div class="servico__texto">
-                <h3>{servico.titulo}</h3>
-                <p>{servico.descricao}</p>
-              </div>
-            </li>
-          );
-        })
-      }
-    </ol>
+                  <div class="servico__texto">
+                    <h3>{servico.titulo}</h3>
+                    <p>{servico.descricao}</p>
+                  </div>
+                </li>
+              );
+            })
+          }
+        </ol>
 
-    <div class="servicos__foto midia" data-reveal>
-      <Image
-        src={foto}
-        alt="Mão escrevendo em um caderno ao lado de uma calculadora e um teclado"
-        widths={[480, 720, 1120]}
-        sizes="(min-width: 1024px) 557px, calc(100vw - 40px)"
-        loading="lazy"
-        decoding="async"
-      />
+        <div class="servicos__foto" data-reveal>
+          {
+            SERVICOS_HOME.map((servico, i) => {
+              const imagem = fotos[servico.slug];
+              return (
+                <div class:list={['servicos__camada', { midia: imagem, 'is-ativa': i === 0 }]}>
+                  {imagem ? (
+                    <Image
+                      src={imagem.src}
+                      alt={imagem.alt}
+                      widths={[480, 720, 1120]}
+                      sizes="(min-width: 1024px) 557px, calc(100vw - 40px)"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <EspacoReservado
+                      descricao={`a foto de ${servico.titulo}`}
+                      rotulo={`Foto: ${servico.titulo}`}
+                      tom="medio"
+                    />
+                  )}
+                </div>
+              );
+            })
+          }
+        </div>
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+  import { clamp } from '../lib/motion';
+  import { etapaServicos } from '../lib/servicos-scroll';
+
+  // Desktop: a lista e a foto ficam fixas enquanto a rolagem passa pelos serviços.
+  // Cada serviço ganha uma fatia do percurso; a barrinha enche e a foto acompanha o serviço em foco.
+  // No mobile, a lista e a foto seguem o fluxo normal da página.
+  const secao = document.querySelector<HTMLElement>('.servicos');
+  const palco = secao?.querySelector<HTMLElement>('.servicos__palco');
+  const fixo = secao?.querySelector<HTMLElement>('.servicos__fixo');
+  const itens = [...(secao?.querySelectorAll<HTMLElement>('.servico') ?? [])];
+  const camadas = [...(secao?.querySelectorAll<HTMLElement>('.servicos__camada') ?? [])];
+  const desktop = window.matchMedia('(min-width: 1024px)');
+  const FATIA = 0.5; // percurso de cada serviço, em alturas de tela
+
+  if (secao && palco && fixo && itens.length > 0) {
+    let ativo = -1;
+    let quadro = 0;
+
+    const mostrar = (indice: number) => {
+      if (indice === ativo) return;
+      ativo = indice;
+      itens.forEach((item, i) => {
+        item.classList.toggle('is-ativo', i === indice);
+      });
+      camadas.forEach((camada, i) => {
+        camada.classList.toggle('is-ativa', i === indice);
+        camada.toggleAttribute('aria-hidden', i !== indice);
+      });
+    };
+
+    const desenhar = () => {
+      quadro = 0;
+      if (!secao.classList.contains('is-palco')) return;
+      const topo = Number.parseFloat(getComputedStyle(fixo).top) || 0;
+      const percurso = palco.offsetHeight - fixo.offsetHeight;
+      const progresso = percurso > 0 ? clamp((topo - palco.getBoundingClientRect().top) / percurso) : 0;
+      const etapa = etapaServicos(progresso, itens.length);
+      itens.forEach((item, i) => {
+        item.style.setProperty('--preenchido', String(etapa.preenchimento[i] ?? 0));
+      });
+      mostrar(etapa.ativo);
+    };
+    const pedir = () => {
+      if (!quadro) quadro = requestAnimationFrame(desenhar);
+    };
+
+    const medir = () => {
+      const ligado = desktop.matches;
+      secao.classList.toggle('is-palco', ligado);
+      if (ligado) {
+        palco.style.height = `${fixo.offsetHeight + itens.length * FATIA * window.innerHeight}px`;
+      } else {
+        palco.style.removeProperty('height');
+        for (const item of itens) item.style.removeProperty('--preenchido');
+        mostrar(0);
+      }
+      pedir();
+    };
+
+    medir();
+    desktop.addEventListener('change', medir);
+    new ResizeObserver(medir).observe(fixo);
+    window.addEventListener('resize', medir, { passive: true });
+    window.addEventListener('scroll', pedir, { passive: true });
+  }
+</script>
 
 <style>
   /* Sobe sobre o fim da Hero com cantos arredondados, como no protótipo. */
@@ -173,21 +267,15 @@ const icones: Record<string, typeof escudo> = {
   .servico::before {
     background: #e2e1e6;
   }
+  /* Sem o palco (mobile ou sem JS), o primeiro serviço mostra a barrinha como no Figma. */
   .servico::after {
     background: var(--azul);
-    scale: 1 0;
+    scale: 1 var(--preenchido, 0);
     transform-origin: top;
-    transition: scale 0.5s var(--ease-out);
+    transition: scale 0.15s linear;
   }
-  .servico:first-child::after {
-    scale: 1 0.6;
-  }
-  .servico:hover::after {
-    scale: 1 1;
-  }
-  .servicos__lista:hover .servico:first-child:not(:hover)::after {
-    scale: 1 0;
-    transition-duration: var(--dur-exit);
+  .servico:first-child {
+    --preenchido: 0.54;
   }
 
   .servico__icone {
@@ -201,7 +289,7 @@ const icones: Record<string, typeof escudo> = {
     background: var(--azul-claro);
     transition: transform 0.4s var(--ease-out);
   }
-  .servico:hover .servico__icone {
+  .servico.is-ativo .servico__icone {
     transform: scale(1.05);
   }
   .servico__icone > img {
@@ -220,11 +308,6 @@ const icones: Record<string, typeof escudo> = {
     width: 100%;
     height: 100%;
   }
-  .servico__numero {
-    font-size: 1.25rem;
-    font-weight: 500;
-    color: var(--azul);
-  }
   .servico__texto {
     display: grid;
     gap: 8px;
@@ -240,25 +323,45 @@ const icones: Record<string, typeof escudo> = {
     color: var(--azul);
   }
 
+  .servicos__palco {
+    display: grid;
+  }
+  .servicos__fixo {
+    display: grid;
+    gap: 40px;
+  }
+
+  /* Fotos empilhadas: só a do serviço em foco aparece. */
   .servicos__foto {
+    position: relative;
+    display: grid;
+    overflow: hidden;
     aspect-ratio: 557 / 532;
     border-radius: 24px;
   }
-  .servicos__foto :global(img) {
+  .servicos__camada {
+    grid-area: 1 / 1;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+  .servicos__camada:not(.is-ativa) {
+    display: none;
+  }
+  .servicos__camada :global(img),
+  .servicos__camada :global(.espaco) {
     width: 100%;
     height: 100%;
+  }
+  .servicos__camada :global(img) {
     object-fit: cover;
     object-position: 45% 50%;
   }
 
   @media (min-width: 1024px) {
     .servicos__grade {
-      grid-template-columns: minmax(0, 646fr) minmax(0, 557fr);
-      column-gap: clamp(48px, 8vw, 110px);
       row-gap: 64px;
     }
     .servicos__topo {
-      grid-column: 1 / -1;
       grid-template-columns: minmax(0, 786fr) minmax(0, 526fr);
       align-items: end;
       column-gap: 0;
@@ -274,6 +377,11 @@ const icones: Record<string, typeof escudo> = {
       align-self: center;
       text-align: right;
     }
+    .servicos__fixo {
+      grid-template-columns: minmax(0, 646fr) minmax(0, 557fr);
+      align-items: center;
+      column-gap: clamp(48px, 8vw, 110px);
+    }
     .servico {
       align-items: center;
       gap: 15px;
@@ -284,12 +392,47 @@ const icones: Record<string, typeof escudo> = {
       width: 80px;
       height: 80px;
     }
-    /* A foto acompanha a lista enquanto ela passa. */
     .servicos__foto {
-      position: sticky;
-      top: 120px;
-      align-self: start;
       border-radius: 32px;
+    }
+
+    /* Palco: lista e foto ficam fixas enquanto a rolagem passa pelos serviços. */
+    .servicos.is-palco .servicos__palco {
+      align-items: start;
+    }
+    .servicos.is-palco .servicos__fixo {
+      position: sticky;
+      top: max(112px, calc(50vh - 230px));
+    }
+    .servicos.is-palco .servico:first-child {
+      --preenchido: 0;
+    }
+    .servicos.is-palco .servicos__camada {
+      display: block;
+      opacity: 0;
+      scale: 1.04;
+      transition:
+        opacity var(--dur-exit) var(--ease-in),
+        scale 0.6s var(--ease-out);
+    }
+    .servicos.is-palco .servicos__camada.is-ativa {
+      opacity: 1;
+      scale: 1;
+      transition:
+        opacity 0.6s var(--ease-out),
+        scale 0.9s var(--ease-out);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .servico::after,
+    .servicos.is-palco .servicos__camada,
+    .servicos.is-palco .servicos__camada.is-ativa {
+      transition: none;
+      scale: none;
+    }
+    .servico::after {
+      scale: 1 var(--preenchido, 0);
     }
   }
 </style>
