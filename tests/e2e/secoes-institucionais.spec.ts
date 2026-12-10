@@ -56,6 +56,42 @@ test.describe('Seções institucionais', () => {
     await expect.poll(medir).toEqual({ sobe: true, diferencaBase: 0 });
   });
 
+  test('o card "Compromisso" não tem o traço acima do título', async ({ page }) => {
+    await expect(page.locator('.bento__compromisso .compromisso__traco')).toHaveCount(0);
+  });
+
+  test('a parede de clientes mostra logos ilustrativos, descritos como tal', async ({ page }) => {
+    const parede = page.getByRole('img', { name: 'Logos ilustrativos de empresas clientes' });
+    await expect(parede).toBeVisible();
+    await expect(parede.locator('.logo-exemplo')).toHaveCount(8);
+  });
+
+  test('no desktop, a introdução de Clientes fica centralizada na altura da tela', async ({ page }, info) => {
+    test.skip(Boolean(info.project.use.isMobile), 'No mobile, a introdução segue o fluxo da página.');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    // Rola até o meio da parede de logos, onde a introdução já está presa.
+    await page.evaluate(() => {
+      const parede = document.querySelector<HTMLElement>('.parede');
+      if (!parede) return;
+      const r = parede.getBoundingClientRect();
+      scrollTo({ top: scrollY + r.top + r.height / 2 - innerHeight / 2, behavior: 'instant' });
+    });
+    const centroUtil = 96 + (900 - 96) / 2;
+    await expect
+      .poll(async () => {
+        const intro = await page.locator('.clientes__intro').boundingBox();
+        return intro ? Math.round(Math.abs(intro.y + intro.height / 2 - centroUtil)) : 999;
+      })
+      .toBeLessThan(4);
+  });
+
+  test('o contato tem foto de fundo decorativa sob o degradê', async ({ page }) => {
+    const fundo = page.locator('.contato__fundo');
+    await expect(fundo).toHaveAttribute('aria-hidden', 'true');
+    await expect(fundo.locator('img')).toHaveAttribute('loading', 'lazy');
+    await expect(fundo.locator('img')).toHaveAttribute('alt', '');
+  });
+
   test('o Bento Grid dos diferenciais mostra os quatro argumentos', async ({ page }) => {
     const secao = page.locator('.diferenciais');
     await secao.scrollIntoViewIfNeeded();
@@ -94,7 +130,7 @@ test.describe('Seções institucionais', () => {
     await expect(rotina.locator('[data-rotina-item]')).toHaveCount(3);
   });
 
-  test('os cards do bento animam por dentro uma única vez e terminam no estado final', async ({ page }) => {
+  test('os cards do bento animam ao entrar e terminam no estado final', async ({ page }) => {
     const enviada = page.locator('.balao--enviada');
     const ultimoCheck = page.locator('[data-rotina-item]:last-child .rotina-item__preenchimento');
     // Antes de o card entrar na tela, a conversa ainda não começou.
@@ -104,10 +140,28 @@ test.describe('Seções institucionais', () => {
     await expect(enviada).toHaveCSS('opacity', '1', { timeout: 8000 });
     await expect(ultimoCheck).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)', { timeout: 8000 });
     await expect(page.locator('[data-chat-digitando]')).toHaveCSS('opacity', '0');
-    // Ao rolar para longe e voltar, a sequência não recomeça.
-    await page.locator('#historia').scrollIntoViewIfNeeded();
+  });
+
+  test('depois de uma pausa no estado final, a sequência recomeça sozinha', async ({ page }) => {
+    test.slow();
+    const chat = page.locator('.atendimento__chat');
     await page.locator('.bento__atendimento').scrollIntoViewIfNeeded();
-    await expect(enviada).toHaveCSS('opacity', '1');
+    await expect(page.locator('.balao--enviada')).toHaveCSS('opacity', '1', { timeout: 8000 });
+    await expect(chat).not.toHaveAttribute('data-ciclo');
+    // Fim da sequência (~4 s) + pausa de 4,5 s: o chat recomeça e a mensagem enviada some de novo.
+    await expect(chat).toHaveAttribute('data-ciclo', '1', { timeout: 15000 });
+    await expect(page.locator('.balao--enviada')).toHaveCSS('opacity', '0');
+    await expect(page.locator('.balao--enviada')).toHaveCSS('opacity', '1', { timeout: 8000 });
+  });
+
+  test('com movimento reduzido, a sequência não recomeça', async ({ page }) => {
+    test.slow();
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    await page.locator('.bento__atendimento').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(10000);
+    await expect(page.locator('.atendimento__chat')).not.toHaveAttribute('data-ciclo');
+    await expect(page.locator('.balao--enviada')).toHaveCSS('opacity', '1');
   });
 
   test('com movimento reduzido, chat, rotina e avatares aparecem já no estado final', async ({ page }) => {
