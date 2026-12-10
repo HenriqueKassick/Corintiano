@@ -104,6 +104,76 @@ const equipe = [equipe1, equipe2, equipe3, equipe4, equipe5, equipe6].map((foto)
   </div>
 </section>
 
+<script>
+  import { aoEntrar, aoSair, type EstadoCard } from '../lib/bento-replay';
+
+  // Repetição das animações dos cards (regras em src/lib/bento-replay.ts).
+  // Fora da tela, tudo pausa; se a sequência já terminou há um tempo, volta ao início e toca de novo na volta.
+  const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cards = [...document.querySelectorAll<HTMLElement>('.diferenciais .bento-card')];
+
+  if (!reduzido && cards.length > 0 && 'getAnimations' in Element.prototype) {
+    const estados = new Map<HTMLElement, EstadoCard>();
+    const animacoes = (card: HTMLElement) =>
+      card.getAnimations({ subtree: true }).filter((a): a is CSSAnimation => a instanceof CSSAnimation);
+    const finita = (a: Animation) => a.effect?.getComputedTiming().iterations !== Infinity;
+
+    // Marca o fim da sequência (só as animações finitas; os movimentos contínuos seguem tocando).
+    const armar = (card: HTMLElement) => {
+      const estado = estados.get(card);
+      const finitas = animacoes(card).filter(finita);
+      if (!estado || finitas.length === 0) return;
+      Promise.all(finitas.map((a) => a.finished))
+        .then(() => {
+          estado.terminouEm = performance.now();
+        })
+        .catch(() => {
+          // Reiniciada antes de terminar: o próximo armar() cuida disso.
+        });
+    };
+
+    // Cards que já apareceram ao menos uma vez (o aviso inicial do observador, fora da tela, é ignorado).
+    const vistos = new Set<HTMLElement>();
+
+    const observador = new IntersectionObserver((entradas) => {
+      for (const { target, isIntersecting } of entradas) {
+        const card = target as HTMLElement;
+        const estado = estados.get(card);
+        if (!estado) continue;
+        if (isIntersecting) {
+          vistos.add(card);
+          // Só retoma o que está pausado: play() num trecho já terminado o faria recomeçar.
+          if (aoEntrar(estado) === 'tocar') {
+            for (const a of animacoes(card)) if (a.playState === 'paused') a.play();
+          }
+          continue;
+        }
+        if (!vistos.has(card)) continue;
+        const acao = aoSair(estado, performance.now());
+        for (const a of animacoes(card)) {
+          if (acao === 'reiniciar') {
+            a.pause();
+            a.currentTime = 0;
+          } else if (a.playState === 'running') {
+            a.pause();
+          }
+        }
+        estado.controlado = true;
+        if (acao === 'reiniciar') {
+          estado.terminouEm = undefined;
+          armar(card);
+        }
+      }
+    });
+
+    for (const card of cards) {
+      estados.set(card, { controlado: false });
+      armar(card);
+      observador.observe(card);
+    }
+  }
+</script>
+
 <style>
   .diferenciais {
     padding-block: var(--secao);
@@ -216,13 +286,17 @@ const equipe = [equipe1, equipe2, equipe3, equipe4, equipe5, equipe6].map((foto)
   }
 
   /*
-   * Motion de entrada (Issue #24). Cada card entra pelo [data-reveal] global, uma única vez.
-   * Por dentro, as sequências ficam pausadas até o card ganhar .is-visible.
-   * Sem JavaScript ou com movimento reduzido, tudo aparece no estado final.
+   * Motion (Issue #24). Cada card entra pelo [data-reveal] global.
+   * Por dentro, as sequências ficam pausadas até o card ganhar .is-visible; o <script> acima
+   * pausa tudo fora da tela e reinicia a sequência na volta do usuário, depois de um respiro.
+   * Sem JavaScript ou com movimento reduzido, tudo aparece no estado final, sem movimento contínuo.
    */
   :global(.js) .bento :global(.experiencia__foto) {
     transform-origin: 70% 40%;
-    animation: foto-assenta 1.6s var(--ease-out) 0.1s both paused;
+    animation:
+      foto-assenta 1.6s var(--ease-out) 0.1s both,
+      foto-respira 9s ease-in-out 1.8s infinite alternate;
+    animation-play-state: paused;
   }
   :global(.js) .experiencia__texto > *,
   :global(.js) .compromisso__texto > * {
@@ -249,6 +323,11 @@ const equipe = [equipe1, equipe2, equipe3, equipe4, equipe5, equipe6].map((foto)
   @keyframes foto-assenta {
     from {
       transform: scale(1.08);
+    }
+  }
+  @keyframes foto-respira {
+    to {
+      transform: scale(1.035);
     }
   }
   @keyframes texto-sobe {

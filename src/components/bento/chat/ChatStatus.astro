@@ -23,7 +23,7 @@
     border-radius: 50%;
     background: var(--verde);
   }
-  /* Onda que sai do ponto duas vezes quando a janela aparece; depois some. */
+  /* Onda que sai do ponto, em ciclos com pausa, como um sinal de "online". */
   .chat-status__ponto::after {
     content: '';
     position: absolute;
@@ -33,18 +33,19 @@
     opacity: 0;
   }
   :global(.js) .chat-status__ponto::after {
-    animation: onda 1.2s var(--ease-out) calc(var(--atraso, 0s) + 0.8s) 2 paused;
+    animation: onda 2.6s var(--ease-out) calc(var(--atraso, 0s) + 0.8s) infinite paused;
   }
   :global(.js .is-visible) .chat-status__ponto::after {
     animation-play-state: running;
   }
 
   @keyframes onda {
-    from {
+    0% {
       opacity: 0.5;
       transform: scale(1);
     }
-    to {
+    55%,
+    100% {
       opacity: 0;
       transform: scale(2.8);
     }

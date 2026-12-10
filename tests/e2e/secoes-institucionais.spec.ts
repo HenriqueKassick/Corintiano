@@ -58,7 +58,7 @@ test.describe('Seções institucionais', () => {
     await expect(rotina.locator('[data-rotina-item]')).toHaveCount(3);
   });
 
-  test('os cards do bento animam por dentro uma única vez e terminam no estado final', async ({ page }) => {
+  test('os cards do bento animam por dentro e terminam no estado final', async ({ page }) => {
     const enviada = page.locator('.balao--enviada');
     const ultimoCheck = page.locator('[data-rotina-item]:last-child .rotina-item__preenchimento');
     // Antes de o card entrar na tela, a conversa ainda não começou.
@@ -68,10 +68,25 @@ test.describe('Seções institucionais', () => {
     await expect(enviada).toHaveCSS('opacity', '1', { timeout: 8000 });
     await expect(ultimoCheck).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)', { timeout: 8000 });
     await expect(page.locator('[data-chat-digitando]')).toHaveCSS('opacity', '0');
-    // Ao rolar para longe e voltar, a sequência não recomeça.
-    await page.locator('#historia').scrollIntoViewIfNeeded();
-    await page.locator('.bento__atendimento').scrollIntoViewIfNeeded();
+  });
+
+  test('a conversa só recomeça quando o usuário volta depois de um respiro', async ({ page }) => {
+    const card = page.locator('.bento__atendimento');
+    const enviada = page.locator('.balao--enviada');
+    const topo = () => page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await card.scrollIntoViewIfNeeded();
+    await expect(enviada).toHaveCSS('opacity', '1', { timeout: 8000 });
+    // Volta rápida: a conversa continua como estava.
+    await topo();
+    await card.scrollIntoViewIfNeeded();
     await expect(enviada).toHaveCSS('opacity', '1');
+    // Depois do respiro (RESPIRO_REPLAY, 4 s), sair e voltar faz a conversa recomeçar e terminar de novo.
+    // A confirmação de leitura termina depois do balão: espera com folga para o respiro contar a partir dela.
+    await page.waitForTimeout(5500);
+    await topo();
+    await expect(enviada).toHaveCSS('opacity', '0');
+    await card.scrollIntoViewIfNeeded();
+    await expect(enviada).toHaveCSS('opacity', '1', { timeout: 8000 });
   });
 
   test('com movimento reduzido, chat, rotina e avatares aparecem já no estado final', async ({ page }) => {
@@ -83,6 +98,11 @@ test.describe('Seções institucionais', () => {
     await expect(page.locator('.rotina-item__preenchimento').first()).toHaveCSS('transform', 'none');
     await expect(page.locator('.status-selo')).toHaveCSS('opacity', '1');
     await expect(page.locator('.avatares__item').last()).toHaveCSS('opacity', '1');
+    // Nem os movimentos contínuos (pulso, flutuação) rodam.
+    const animacoes = await page
+      .locator('.diferenciais')
+      .evaluate((secao) => secao.getAnimations({ subtree: true }).length);
+    expect(animacoes).toBe(0);
   });
 
   test('a pilha de avatares mostra as seis fotos, decorativas enquanto não têm nome', async ({ page }) => {

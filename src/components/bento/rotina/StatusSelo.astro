@@ -46,10 +46,26 @@ const { tom = 'positivo' } = Astro.props;
   :global(.js) .status-selo {
     animation: selo-aparece 0.5s var(--ease-out) calc(var(--atraso, 0s) + var(--selo, 0s)) both paused;
   }
-  :global(.js .is-visible) .status-selo {
+  /* Depois de aparecer, o ponto do selo pulsa devagar. */
+  :global(.js) .status-selo i {
+    animation: ponto-pulsa 2.4s ease-in-out calc(var(--atraso, 0s) + var(--selo, 0s) + 0.6s) infinite paused;
+  }
+  :global(.js .is-visible) .status-selo,
+  :global(.js .is-visible) .status-selo i {
     animation-play-state: running;
   }
 
+  @keyframes ponto-pulsa {
+    0%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+    50% {
+      opacity: 0.45;
+      transform: scale(0.75);
+    }
+  }
   @keyframes selo-aparece {
     from {
       opacity: 0;
