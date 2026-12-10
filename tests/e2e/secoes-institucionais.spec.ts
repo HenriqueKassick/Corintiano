@@ -58,12 +58,12 @@ test.describe('Seções institucionais', () => {
     await expect(rotina.locator('[data-rotina-item]')).toHaveCount(3);
   });
 
-  test('a pilha de avatares nomeia cada pessoa', async ({ page }) => {
+  test('a pilha de avatares mostra as seis fotos, decorativas enquanto não têm nome', async ({ page }) => {
     const avatares = page.locator('.bento__pessoas [data-avatares]');
     await avatares.scrollIntoViewIfNeeded();
-    for (const nome of ['Celso Werb', 'Fabrício Werb', 'Neusa Werb']) {
-      await expect(avatares.getByRole('img', { name: nome })).toBeVisible();
-    }
+    await expect(avatares).toBeVisible();
+    await expect(avatares).toHaveAttribute('aria-hidden', 'true');
+    await expect(avatares.locator('img')).toHaveCount(6);
   });
 
   test('a História mostra a foto dos fundadores, carregada sob demanda', async ({ page }) => {

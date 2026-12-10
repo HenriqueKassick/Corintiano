@@ -1,7 +1,10 @@
 ---
-import avatarCelso from '../assets/fotos/avatar-celso.webp';
-import avatarFabricio from '../assets/fotos/avatar-fabricio.webp';
-import avatarNeusa from '../assets/fotos/avatar-neusa.webp';
+import equipe1 from '../assets/fotos/equipe-1.webp';
+import equipe2 from '../assets/fotos/equipe-2.webp';
+import equipe3 from '../assets/fotos/equipe-3.webp';
+import equipe4 from '../assets/fotos/equipe-4.webp';
+import equipe5 from '../assets/fotos/equipe-5.webp';
+import equipe6 from '../assets/fotos/equipe-6.webp';
 import familiaWerb from '../assets/fotos/familia-werb.webp';
 import AvatarPilha from './bento/AvatarPilha.astro';
 import BentoCard from './bento/BentoCard.astro';
@@ -16,11 +19,9 @@ import Foto from './Foto.astro';
 import Selo from './Selo.astro';
 
 // Bento Grid dos diferenciais (Figma: Corintiano-Site, nó 1:5754). Textos: docs/HOME_ARQUITETURA_E_COPY.md, seção 05.
-const equipe = [
-  { nome: 'Celso Werb', foto: avatarCelso },
-  { nome: 'Fabrício Werb', foto: avatarFabricio },
-  { nome: 'Neusa Werb', foto: avatarNeusa },
-];
+// Fotos da pilha de avatares escolhidas no Figma (nó 5:113). Sem nome, ficam decorativas.
+// TODO: validar com o cliente: trocar por fotos reais da equipe, com o nome de cada pessoa, antes de publicar.
+const equipe = [equipe1, equipe2, equipe3, equipe4, equipe5, equipe6].map((foto) => ({ foto }));
 ---
 
 <section class="diferenciais" data-header="light" aria-labelledby="diferenciais-titulo">
