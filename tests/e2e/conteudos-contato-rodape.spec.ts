@@ -33,9 +33,9 @@ test.describe('Conteúdos, Contato e Footer', () => {
       'href',
       'tel:+5551930396414',
     );
-    await expect(page.locator('.conversa').getByRole('link', { name: `Ligar para ${TELEFONE}` })).toHaveCount(
-      1,
-    );
+    await expect(
+      page.locator('.conversa').getByRole('link', { name: 'Falar pelo WhatsApp' }),
+    ).toHaveAttribute('href', 'https://wa.me/5551930396414');
     await expect(contato).toContainText('Sapiranga, RS | CEP 93800-054');
   });
 

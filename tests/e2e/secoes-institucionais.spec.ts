@@ -5,7 +5,7 @@ test.describe('Seções institucionais', () => {
     await page.goto('/');
   });
 
-  test('o CTA intermediário leva ao contato e os canais usam o mesmo número', async ({ page }) => {
+  test('o CTA intermediário leva ao contato e ao WhatsApp oficial', async ({ page }) => {
     const secao = page.locator('.conversa');
     await secao.scrollIntoViewIfNeeded();
     await expect(secao.getByRole('heading', { level: 2 })).toContainText('Queremos conhecer a sua.');
@@ -14,10 +14,46 @@ test.describe('Seções institucionais', () => {
       'href',
       'https://wa.me/5551930396414',
     );
-    await expect(secao.getByRole('link', { name: /Ligar para/ })).toHaveAttribute(
-      'href',
-      'tel:+5551930396414',
+    await expect(secao.getByRole('img', { name: /conversa no WhatsApp/i })).toHaveAttribute(
+      'loading',
+      'lazy',
     );
+  });
+
+  test('o símbolo de fundo da Conversa fica atrás do conteúdo e não captura cliques', async ({ page }) => {
+    const simbolo = page.locator('.conversa__simbolo');
+    await expect(simbolo).toHaveAttribute('aria-hidden', 'true');
+    await expect(simbolo).toHaveCSS('pointer-events', 'none');
+    const botao = page.locator('.conversa').getByRole('link', { name: 'Vamos conversar?' });
+    await botao.scrollIntoViewIfNeeded();
+    await botao.click();
+    await expect(page).toHaveURL(/#contato$/);
+  });
+
+  for (const largura of [375, 768, 1440]) {
+    test(`a Conversa não cria rolagem horizontal em ${largura}px`, async ({ page }) => {
+      await page.setViewportSize({ width: largura, height: 900 });
+      await page.locator('.conversa').scrollIntoViewIfNeeded();
+      const largo = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(largo).toBeLessThanOrEqual(largura);
+    });
+  }
+
+  test('no desktop, o celular sai pela borda de cima do painel e termina na de baixo', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.locator('.conversa').scrollIntoViewIfNeeded();
+    // O painel entra com escala e deslocamento; mede só depois que a entrada termina.
+    await expect(page.locator('.conversa__painel')).toHaveClass(/is-visible/);
+    const medir = async () => {
+      const painel = await page.locator('.conversa__painel').boundingBox();
+      const celular = await page.locator('.conversa__celular').boundingBox();
+      if (!painel || !celular) throw new Error('painel ou celular sem caixa');
+      return {
+        sobe: celular.y < painel.y,
+        diferencaBase: Math.round(Math.abs(celular.y + celular.height - (painel.y + painel.height))),
+      };
+    };
+    await expect.poll(medir).toEqual({ sobe: true, diferencaBase: 0 });
   });
 
   test('o Bento Grid dos diferenciais mostra os quatro argumentos', async ({ page }) => {
