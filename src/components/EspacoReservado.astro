@@ -1,0 +1,72 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+// Lugar de uma foto ou logo que o cliente ainda vai enviar.
+// TODO: validar com o cliente: trocar cada espaço reservado pelo material real.
+interface Props extends HTMLAttributes<'div'> {
+  /** O que vai aqui, lido por leitores de tela. */
+  descricao: string;
+  /** Texto curto mostrado no centro. */
+  rotulo: string;
+  tom?: 'claro' | 'medio' | 'escuro';
+}
+
+const { descricao, rotulo, tom = 'claro', class: classe, ...resto } = Astro.props;
+---
+
+<div
+  class:list={['espaco', `espaco--${tom}`, classe]}
+  role="img"
+  aria-label={`Espaço reservado para ${descricao}`}
+  {...resto}
+>
+  <span>{rotulo}</span>
+</div>
+
+<style>
+  .espaco {
+    --linha: rgb(0 52 84 / 0.1);
+    --fundo: var(--cinza-200);
+    --texto: var(--cinza-600);
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background:
+      linear-gradient(
+        to top right,
+        transparent calc(50% - 0.5px),
+        var(--linha) calc(50% - 0.5px),
+        var(--linha) calc(50% + 0.5px),
+        transparent calc(50% + 0.5px)
+      ),
+      linear-gradient(
+        to bottom right,
+        transparent calc(50% - 0.5px),
+        var(--linha) calc(50% - 0.5px),
+        var(--linha) calc(50% + 0.5px),
+        transparent calc(50% + 0.5px)
+      ),
+      var(--fundo);
+  }
+  .espaco span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    padding: 4px 10px;
+    border-radius: 100px;
+    background: var(--fundo);
+    color: var(--texto);
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    translate: -50% -50%;
+  }
+  .espaco--medio {
+    --fundo: var(--cinza-300);
+    --texto: var(--cinza-800);
+  }
+  .espaco--escuro {
+    --linha: rgb(255 255 255 / 0.12);
+    --fundo: #12385a;
+    --texto: var(--cinza-200);
+  }
+</style>

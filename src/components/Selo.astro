@@ -1,0 +1,37 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import ponto from '../assets/icones/ponto.svg';
+
+// Selo de abertura das seções (Figma: "Nossas soluções"), com o ponto dourado.
+interface Props extends HTMLAttributes<'p'> {
+  escuro?: boolean;
+}
+
+const { escuro = false, class: classe, ...resto } = Astro.props;
+---
+
+<p class:list={['selo', { 'selo--escuro': escuro }, classe]} {...resto}>
+  <img src={ponto.src} width={ponto.width} height={ponto.height} alt="" loading="lazy" decoding="async" />
+  <slot />
+</p>
+
+<style>
+  .selo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    justify-self: start;
+    align-self: start;
+    margin-bottom: 20px;
+    padding: 6px 10px 6px 8px;
+    border: 1px solid currentColor;
+    border-radius: 43px;
+    color: var(--azul-titulo);
+    font-size: 1rem;
+    line-height: 1.19;
+  }
+  .selo--escuro {
+    border-color: rgb(255 255 255 / 0.35);
+    color: var(--cinza-200);
+  }
+</style>
