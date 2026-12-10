@@ -1,0 +1,340 @@
+/*
+ * Tokens, base e animações globais do site.
+ * Cores e fonte: style guide do Figma (COR | SITE). Motion: docs/DESIGN_DIRECTION.md, seção 10.
+ */
+:root {
+  /* Cores do style guide (Figma: Guia visual · Escritório Corintiano). */
+  --azul: #1f4c6f; /* marca e ações */
+  --azul-noite: #001d37; /* fundo da Hero */
+  --azul-vivo: #0088ff; /* destaques sobre o azul-noite */
+  --azul-titulo: #003454; /* títulos de seção sobre fundo claro */
+  --azul-claro: #e6f2ff; /* fundo dos ícones */
+  --dourado-claro: #f0d36e;
+  --dourado: #d8ba50;
+  --branco: #ffffff;
+
+  /* Cinzas azulados, derivados do azul principal. */
+  --cinza-50: #f6f8f9;
+  --cinza-100: #edf0f2;
+  --cinza-200: #dee3e7;
+  --cinza-300: #c4ccd2;
+  --cinza-400: #b9b9b9; /* rótulos sobre o azul-noite */
+  --cinza-500: #6f8291; /* texto secundário grande sobre branco */
+  --cinza-600: #526675;
+  --cinza-800: #37444f;
+
+  /* Tipografia: Outfit, servida pelo próprio site (sem requisição a terceiros). */
+  --fonte: "Outfit Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --azul-profundo: #00152a; /* rodapé */
+
+  /* Layout */
+  --largura: 1312px;
+  --margem: clamp(20px, 5vw, 64px);
+  --secao: 80px;
+  --raio-lg: 24px;
+  --raio-md: 20px;
+
+  /* Bento Grid (Figma: Corintiano-Site, nó 1:5754): sombra e linha suaves. */
+  --raio-bento: 24px;
+  --sombra-bento: 0 1px 2px rgb(12 35 65 / 0.04), 7px 15px 36px rgb(12 35 65 / 0.1);
+  --linha-suave: #e8ecf0;
+  --verde: #22a55a; /* confirmações e status "em dia" */
+
+  /* Motion (docs/DESIGN_DIRECTION.md, seção 10): a saída é sempre mais curta que a entrada. */
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --dur-press: 0.16s;
+  --dur-exit: 0.2s;
+  --dur-enter: 0.45s;
+  --dur-reveal: 0.75s;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --secao: 128px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--cinza-800);
+  background: var(--branco);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+/* Menu mobile aberto: a página por trás não rola. */
+body.menu-aberto {
+  overflow: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--azul-vivo);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(100% - 2 * var(--margem), var(--largura));
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Pular direto para o conteúdo (teclado e leitores de tela). */
+.skip-link {
+  position: absolute;
+  left: var(--margem);
+  top: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--branco);
+  color: var(--azul);
+  font-weight: 500;
+  translate: 0 -200%;
+  transition: translate var(--dur-exit) var(--ease-in);
+}
+.skip-link:focus-visible {
+  translate: 0 0;
+  transition: translate var(--dur-enter) var(--ease-out);
+}
+
+/* Botões do style guide. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 15px;
+  font: inherit;
+  font-size: 1.125rem;
+  line-height: 1.19;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.25s var(--ease),
+    color 0.25s var(--ease),
+    transform var(--dur-press) var(--ease-out);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn--claro {
+  background: var(--branco);
+  color: #38393a;
+}
+.btn--claro:hover {
+  background: var(--azul-claro);
+}
+.btn--azul {
+  background: var(--azul);
+  color: var(--branco);
+}
+.btn--azul:hover {
+  background: var(--azul-titulo);
+}
+.btn--contorno {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+}
+.btn--contorno:hover {
+  border-color: var(--branco);
+  background: var(--branco);
+  color: #38393a;
+}
+
+/* Blocos de texto das seções. */
+.titulo-secao {
+  font-size: clamp(2.125rem, 4.1vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.texto-apoio {
+  max-width: 60ch;
+  color: var(--cinza-600);
+  font-size: 1.125rem;
+}
+.link-seta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.link-seta::after {
+  content: "→";
+  flex: none;
+  transition: translate 0.25s var(--ease);
+}
+.link-seta:hover::after {
+  translate: 4px 0;
+}
+
+/* Revelação ao rolar: só esconde quando o JavaScript está ativo. */
+.js [data-reveal] {
+  opacity: 0;
+  translate: 0 16px;
+  filter: blur(6px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-out) var(--atraso, 0s),
+    translate var(--dur-reveal) var(--ease-out) var(--atraso, 0s),
+    filter var(--dur-reveal) var(--ease-out) var(--atraso, 0s);
+}
+.js [data-reveal="bloco"] {
+  translate: 0 24px;
+  scale: 0.92;
+  transition:
+    opacity 0.8s var(--ease-out) var(--atraso, 0s),
+    translate 0.9s var(--ease-out) var(--atraso, 0s),
+    scale 0.9s var(--ease-out) var(--atraso, 0s),
+    filter 0.8s var(--ease-out) var(--atraso, 0s);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  filter: none;
+}
+
+/* Skeleton de mídia carregada sob demanda. */
+.midia {
+  position: relative;
+  overflow: hidden;
+  background: var(--cinza-100);
+}
+.js .midia::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.6) 50%, transparent 70%);
+  translate: -100% 0;
+  animation: shimmer 1.5s linear infinite;
+  transition: opacity 0.4s var(--ease-out);
+}
+.js .midia img {
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out);
+}
+.js .midia.is-loaded::after {
+  opacity: 0;
+  animation: none;
+}
+.js .midia.is-loaded img {
+  opacity: 1;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+    filter: blur(6px);
+  }
+}
+@keyframes enter-sm {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.8;
+    filter: blur(4px);
+  }
+}
+@keyframes shimmer {
+  to {
+    translate: 100% 0;
+  }
+}
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    translate: 0 -24px;
+  }
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* !important é intencional: movimento reduzido precisa vencer qualquer animação de componente. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    translate: none;
+    scale: none;
+    filter: none;
+  }
+}

@@ -1,0 +1,66 @@
+---
+// Calendário translúcido com brilho azul, atrás do painel da rotina. Só decoração.
+---
+
+<div class="calendario" aria-hidden="true" data-calendario>
+  <span class="calendario__brilho"></span>
+  <svg class="calendario__desenho" width="120" height="120" viewBox="0 0 120 120" fill="none">
+    <rect x="14" y="22" width="92" height="84" rx="16" fill="#ffffff" fill-opacity="0.75" stroke="#9cc6f5" stroke-width="3" />
+    <path d="M14 46h92" stroke="#9cc6f5" stroke-width="3" />
+    <rect x="36" y="10" width="7" height="24" rx="3.5" fill="#5aa2ef" />
+    <rect x="77" y="10" width="7" height="24" rx="3.5" fill="#5aa2ef" />
+    <rect x="32" y="58" width="16" height="14" rx="4" fill="#cfe4fb" />
+    <rect x="56" y="58" width="16" height="14" rx="4" fill="#cfe4fb" />
+    <rect x="80" y="58" width="12" height="14" rx="4" fill="#e3effc" />
+    <rect x="32" y="80" width="16" height="14" rx="4" fill="#e3effc" />
+    <rect x="56" y="80" width="16" height="14" rx="4" fill="#cfe4fb" />
+  </svg>
+</div>
+
+<style>
+  .calendario {
+    position: absolute;
+    top: -40px;
+    right: -32px;
+    width: 180px;
+    height: 180px;
+    pointer-events: none;
+  }
+  .calendario__brilho {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(0 136 255 / 0.18) 0%, rgb(0 136 255 / 0.08) 45%, transparent 70%);
+  }
+  .calendario__desenho {
+    position: absolute;
+    top: 30px;
+    left: 34px;
+    filter: drop-shadow(0 12px 20px rgb(0 136 255 / 0.18));
+  }
+
+  /* O brilho acende e o calendário pousa atrás do painel, logo depois dele. */
+  :global(.js) .calendario__brilho {
+    animation: brilho 1.2s var(--ease-out) calc(var(--atraso, 0s) + 0.5s) both paused;
+  }
+  :global(.js) .calendario__desenho {
+    animation: pousa 0.9s var(--ease-out) calc(var(--atraso, 0s) + 0.6s) both paused;
+  }
+  :global(.js .is-visible) .calendario__brilho,
+  :global(.js .is-visible) .calendario__desenho {
+    animation-play-state: running;
+  }
+
+  @keyframes brilho {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+  @keyframes pousa {
+    from {
+      opacity: 0;
+      transform: translate(16px, -16px) rotate(8deg);
+    }
+  }
+</style>
