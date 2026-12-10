@@ -158,8 +158,14 @@ body.menu-aberto {
     color 0.25s var(--ease),
     transform var(--dur-press) var(--ease-out);
 }
+/* Hover: o botão sobe 1px; no clique, volta e afunda levemente. */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+}
 .btn:active {
-  transform: scale(0.97);
+  transform: translateY(0) scale(0.97);
 }
 .btn--claro {
   background: var(--branco);
@@ -242,6 +248,14 @@ body.menu-aberto {
   translate: 0 0;
   scale: 1;
   filter: none;
+}
+/* Quem chega pelo teclado vê o foco na hora, sem esperar a revelação. */
+.js [data-reveal]:focus-within {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  filter: none;
+  transition-duration: 0s;
 }
 
 /* Skeleton de mídia carregada sob demanda. */

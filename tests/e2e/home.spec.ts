@@ -101,6 +101,29 @@ test.describe('Home: Header, Hero e Serviços', () => {
     await expect(foto.getByRole('img')).toHaveAttribute('loading', 'lazy');
   });
 
+  test('traz endereço canônico, ícone e prévia para links compartilhados', async ({ page }) => {
+    const head = page.locator('head');
+    await expect(head.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://corintianors.com.br/',
+    );
+    await expect(head.locator('link[rel="icon"]')).toHaveAttribute('href', /\.svg$/);
+    await expect(head.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#1f4c6f');
+    await expect(head.locator('meta[property="og:title"]')).toHaveAttribute('content', await page.title());
+    await expect(head.locator('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      /^https:\/\/corintianors\.com\.br\/_astro\/.+\.jpg$/,
+    );
+    await expect(head.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
+  });
+
+  test('um bloco ainda não revelado aparece na hora quando recebe o foco do teclado', async ({ page }) => {
+    const painel = page.locator('.conversa__painel');
+    await expect(painel).not.toHaveClass(/is-visible/);
+    await page.getByRole('link', { name: 'Vamos conversar?' }).focus();
+    await expect(painel).toHaveCSS('opacity', '1');
+  });
+
   test('não tem violações de acessibilidade (axe)', async ({ page }) => {
     // O conteúdo com entrada animada é revelado antes da análise de contraste.
     await page.emulateMedia({ reducedMotion: 'reduce' });
