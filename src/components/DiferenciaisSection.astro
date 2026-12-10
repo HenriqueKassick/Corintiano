@@ -60,7 +60,7 @@ const equipe = [equipe1, equipe2, equipe3, equipe4, equipe5, equipe6].map((foto)
           <h3>Atendimento próximo</h3>
           <p>Valorizamos o contato humano, a escuta e a atenção às necessidades de cada empresa.</p>
         </div>
-        <div class="atendimento__chat">
+        <div class="atendimento__chat" data-loop>
           <ChatJanela>
             <ChatCabecalho slot="cabecalho" nome="Atendimento Contábil" iniciais="AC" />
             <ChatDigitando atraso={0.9} duracao={1.2} />
@@ -72,7 +72,7 @@ const equipe = [equipe1, equipe2, equipe3, equipe4, equipe5, equipe6].map((foto)
 
       <BentoCard tom="gelo" class="bento__pessoas" data-reveal="bloco" style="--atraso: 0.12s">
         <div class="bento__texto">
-          <AvatarPilha pessoas={equipe} />
+          <div data-loop><AvatarPilha pessoas={equipe} /></div>
           <h3>Pessoas que fazem a diferença</h3>
           <p>
             Uma equipe dedicada a oferecer orientação e suporte para os desafios contábeis, fiscais e
@@ -83,14 +83,13 @@ const equipe = [equipe1, equipe2, equipe3, equipe4, equipe5, equipe6].map((foto)
 
       <BentoCard tom="azulado" class="bento__compromisso" data-reveal="bloco" style="--atraso: 0.16s">
         <div class="bento__texto compromisso__texto">
-          <i class="compromisso__traco" aria-hidden="true"></i>
           <h3>Compromisso em cada detalhe</h3>
           <p>
             Levamos a sério as responsabilidades que fazem parte da rotina de quem empreende, com cuidado e
             atenção às informações e aos prazos.
           </p>
         </div>
-        <div class="compromisso__painel">
+        <div class="compromisso__painel" data-loop>
           <CalendarioDecorativo />
           <RotinaPainel titulo="Rotina contábil">
             <StatusSelo slot="status">Em dia</StatusSelo>
@@ -202,14 +201,6 @@ const equipe = [equipe1, equipe2, equipe3, equipe4, equipe5, equipe6].map((foto)
   }
 
   /* Compromisso em cada detalhe: texto e painel da rotina. */
-  .compromisso__traco {
-    display: block;
-    width: 48px;
-    height: 5px;
-    margin-bottom: 22px;
-    border-radius: 100px;
-    background: #2f7ae5;
-  }
   .compromisso__painel {
     position: relative;
     padding: 24px 14px 20px;
@@ -217,12 +208,15 @@ const equipe = [equipe1, equipe2, equipe3, equipe4, equipe5, equipe6].map((foto)
 
   /*
    * Motion de entrada (Issue #24). Cada card entra pelo [data-reveal] global, uma única vez.
-   * Por dentro, as sequências ficam pausadas até o card ganhar .is-visible.
+   * Por dentro, as sequências ficam pausadas até o card ganhar .is-visible e, depois de uma pausa,
+   * as ilustrações marcadas com [data-loop] recomeçam (Issue #29, script abaixo).
    * Sem JavaScript ou com movimento reduzido, tudo aparece no estado final.
    */
   :global(.js) .bento :global(.experiencia__foto) {
     transform-origin: 70% 40%;
-    animation: foto-assenta 1.6s var(--ease-out) 0.1s both paused;
+    animation:
+      foto-assenta 1.6s var(--ease-out) 0.1s both paused,
+      foto-respira 14s ease-in-out 1.7s infinite alternate paused;
   }
   :global(.js) .experiencia__texto > *,
   :global(.js) .compromisso__texto > * {
@@ -235,10 +229,6 @@ const equipe = [equipe1, equipe2, equipe3, equipe4, equipe5, equipe6].map((foto)
   .experiencia__texto > :nth-child(3),
   .compromisso__texto > :nth-child(3) {
     --ordem: 2;
-  }
-  :global(.js) .compromisso__texto > .compromisso__traco {
-    transform-origin: left;
-    animation-name: traco-cresce;
   }
   :global(.js) .bento :global(.is-visible .experiencia__foto),
   :global(.js .is-visible) .experiencia__texto > *,
@@ -257,10 +247,10 @@ const equipe = [equipe1, equipe2, equipe3, equipe4, equipe5, equipe6].map((foto)
       transform: translateY(14px);
     }
   }
-  @keyframes traco-cresce {
-    from {
-      opacity: 0;
-      transform: scaleX(0);
+  /* Depois de assentar, a foto "respira" devagar, sem parar, para o card nunca ficar estático. */
+  @keyframes foto-respira {
+    to {
+      transform: scale(1.05);
     }
   }
 
@@ -335,3 +325,73 @@ const equipe = [equipe1, equipe2, equipe3, equipe4, equipe5, equipe6].map((foto)
     }
   }
 </style>
+
+<script>
+  import { atrasoReinicio, SAIDA_LOOP_MS } from '../lib/bento-loop';
+
+  // Recomeça as sequências das ilustrações do Bento (chat, rotina e avatares) depois de uma pausa.
+  // Só roda com o card na tela e a aba ativa; com movimento reduzido, tudo fica no estado final.
+  const reduzido = matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const alvo of document.querySelectorAll<HTMLElement>('.bento [data-loop]')) {
+    const card = alvo.closest<HTMLElement>('[data-reveal]');
+    if (!card) continue;
+    let visivel = false;
+    let pendente = false;
+    let iniciado = false;
+
+    const animacoes = () =>
+      alvo
+        .getAnimations({ subtree: true })
+        .filter((a) => a instanceof CSSAnimation && a.effect?.getComputedTiming().iterations !== Infinity);
+
+    const agendar = () => {
+      const fins = animacoes().map((a) => Number(a.effect?.getComputedTiming().endTime ?? 0));
+      window.setTimeout(tentar, atrasoReinicio(fins));
+    };
+
+    const reiniciar = async () => {
+      pendente = false;
+      // Saída curta e discreta; a entrada é a própria sequência, que já começa suave.
+      const saida = alvo.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: SAIDA_LOOP_MS,
+        easing: 'cubic-bezier(0.55, 0, 1, 0.45)',
+        fill: 'forwards',
+      });
+      await saida.finished;
+      for (const a of animacoes()) {
+        a.currentTime = 0;
+        a.play();
+      }
+      saida.cancel();
+      alvo.dataset.ciclo = String(Number(alvo.dataset.ciclo ?? 0) + 1);
+      agendar();
+    };
+
+    function tentar() {
+      if (!visivel || document.hidden || reduzido.matches) {
+        pendente = true;
+        return;
+      }
+      void reiniciar();
+    }
+
+    // Fora da tela, espera: ao voltar, o visitante vê a sequência desde o começo.
+    new IntersectionObserver(([entrada]) => {
+      visivel = entrada?.isIntersecting ?? false;
+      if (visivel && pendente) void reiniciar();
+    }).observe(card);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && visivel && pendente) void reiniciar();
+    });
+
+    // A primeira sequência começa quando o card ganha .is-visible (reveal global).
+    const comecar = () => {
+      if (iniciado || !card.classList.contains('is-visible') || reduzido.matches) return;
+      iniciado = true;
+      agendar();
+    };
+    new MutationObserver(comecar).observe(card, { attributes: true, attributeFilter: ['class'] });
+    comecar();
+  }
+</script>
