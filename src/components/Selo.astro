@@ -11,7 +11,7 @@ const { escuro = false, class: classe, ...resto } = Astro.props;
 ---
 
 <p class:list={['selo', { 'selo--escuro': escuro }, classe]} {...resto}>
-  <img src={ponto.src} width={ponto.width} height={ponto.height} alt="" />
+  <img src={ponto.src} width={ponto.width} height={ponto.height} alt="" loading="lazy" decoding="async" />
   <slot />
 </p>
 

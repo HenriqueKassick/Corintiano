@@ -64,7 +64,7 @@ const fotos: Record<string, FotoServico> = {
       <div class="servicos__fixo">
         <header class="servicos__topo">
           <p class="servicos__eyebrow" data-reveal>
-            <img src={ponto.src} width={ponto.width} height={ponto.height} alt="" />
+            <img src={ponto.src} width={ponto.width} height={ponto.height} alt="" loading="lazy" decoding="async" />
             Nossas soluções
           </p>
           <h2 class="servicos__titulo" id="servicos-titulo" data-reveal style="--atraso: 0.06s">
@@ -83,12 +83,12 @@ const fotos: Record<string, FotoServico> = {
                 return (
                   <li class:list={['servico', { 'is-ativo': i === 0 }]} data-reveal style={`--atraso: ${i * 0.06}s`}>
                     <span class="servico__icone" aria-hidden="true">
-                      {icone && <img src={icone.src} width={icone.width} height={icone.height} alt="" />}
+                      {icone && <img src={icone.src} width={icone.width} height={icone.height} alt="" loading="lazy" decoding="async" />}
                       {servico.slug === 'abertura-de-empresas' && (
                         <span class="servico__predio">
                           {predio.map((peca) => (
                             <span style={`inset: ${peca.inset}`}>
-                              <img src={peca.svg.src} alt="" />
+                              <img src={peca.svg.src} width={peca.svg.width} height={peca.svg.height} alt="" loading="lazy" decoding="async" />
                             </span>
                           ))}
                         </span>
