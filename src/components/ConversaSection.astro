@@ -51,20 +51,22 @@ import { LINKS_CONTATO } from '../lib/contato';
 </section>
 
 <style>
+  /* Fica acima de Serviços: o símbolo e o celular podem subir sobre o fim daquela seção. */
   .conversa {
     position: relative;
+    z-index: 3;
     padding-block: var(--secao);
-    overflow: clip;
+    overflow-x: clip;
+    overflow-y: visible;
     color: #061e3b;
   }
 
-  /* Símbolo da marca no fundo: decorativo, atrás do conteúdo e sem capturar cliques. */
+  /* Símbolo da marca no fundo: inteiro, decorativo, atrás do conteúdo e sem capturar cliques. */
   .conversa__simbolo {
     position: absolute;
-    top: 0;
-    left: 30%;
-    width: 140%;
-    max-width: none;
+    top: -24px;
+    right: 0;
+    width: 100%;
     height: auto;
     pointer-events: none;
     user-select: none;
@@ -156,12 +158,13 @@ import { LINKS_CONTATO } from '../lib/contato';
 
   @media (min-width: 1024px) {
     .conversa {
-      /* Espaço para o celular, que sobe além do painel. */
-      padding-top: clamp(140px, 16.5vw, 237px);
+      /* Espaço para o celular, que sobe além do painel (grade de 8 pt). */
+      padding-top: clamp(96px, 9.5vw, 136px);
     }
     .conversa__simbolo {
-      left: 45.2%;
-      width: 96.9%;
+      top: calc(-1 * clamp(48px, 7vw, 104px));
+      right: clamp(16px, 3vw, 48px);
+      width: min(60vw, 880px);
     }
     .conversa__titulo {
       margin-left: 4.5%;
