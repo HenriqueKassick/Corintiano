@@ -29,3 +29,7 @@ blob-report/
 # Fotos e logo originais enviados pelo cliente (os usados no site ficam em src/assets)
 /Fotos/
 /Assets/
+
+# Histórico e verificações locais da skill de design
+.taste-skill/
+shots/

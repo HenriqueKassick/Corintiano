@@ -18,7 +18,8 @@
       "!**/.stryker-tmp",
       "!prototipo",
       "!.claude",
-      "!src/assets"
+      "!src/assets",
+      "!public/assets"
     ]
   },
   "formatter": {

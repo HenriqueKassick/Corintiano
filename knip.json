@@ -1,4 +1,4 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignore": ["prototipo/**", ".claude/**"]
+  "ignore": ["prototipo/**", ".claude/**", "public/assets/**"]
 }
