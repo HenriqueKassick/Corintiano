@@ -5,14 +5,13 @@ const U = 1;
 const VH = 1000;
 
 describe('heroFrame', () => {
-  it('no topo mostra a foto inteira, o título e a seta, com a frase escondida', () => {
+  it('no topo mostra a foto inteira, o título, com a frase escondida', () => {
     const f = heroFrame(0, U, VH);
     expect(f.mediaRecorte).toBe(0);
     expect(f.mediaY).toBeCloseTo(0);
     expect(f.mediaOpacidade).toBe(1);
     expect(f.introY).toBeCloseTo(0);
     expect(f.introOpacidade).toBe(1);
-    expect(f.assinaturaOpacidade).toBe(1);
     expect(f.fraseOpacidade).toBe(0);
     expect(f.fraseY).toBe(70);
     expect(f.fraseEscala).toBe(1);
@@ -28,7 +27,6 @@ describe('heroFrame', () => {
     expect(f.mediaOpacidade).toBeCloseTo(0.16);
     expect(f.introOpacidade).toBe(0);
     expect(f.introY).toBe(-460);
-    expect(f.assinaturaOpacidade).toBe(0);
     expect(f.fraseOpacidade).toBe(1);
     expect(f.fraseY).toBe(-372);
     expect(f.fraseEscala).toBeCloseTo(1.68);
@@ -38,9 +36,8 @@ describe('heroFrame', () => {
     expect(f.numerosEscala).toBeCloseTo(1.7);
   });
 
-  it('a assinatura e a seta somem antes de a frase aparecer', () => {
+  it('a frase ainda não aparece no começo da rolagem', () => {
     const f = heroFrame(0.1, U, VH);
-    expect(f.assinaturaOpacidade).toBe(0);
     expect(f.fraseOpacidade).toBe(0);
   });
 

@@ -11,8 +11,6 @@ export type HeroFrame = {
   mediaOpacidade: number;
   introY: number;
   introOpacidade: number;
-  /** Assinatura e seta: somem logo no começo. */
-  assinaturaOpacidade: number;
   fraseOpacidade: number;
   fraseY: number;
   fraseEscala: number;
@@ -34,7 +32,6 @@ export function heroFrame(p: number, u: number, vh: number): HeroFrame {
     mediaOpacidade: 1 - ease(span(p, 0.62, 1)) * 0.84,
     introY: divide * -210 * u + cresce * -250 * u,
     introOpacidade: 1 - ease(span(p, 0.42, 0.88)),
-    assinaturaOpacidade: 1 - ease(span(p, 0, 0.09)),
     fraseOpacidade: entraFrase,
     fraseY: (1 - entraFrase) * 70 * u + cresce * -372 * u,
     fraseEscala: 1 + cresce * 0.68,

@@ -1,8 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import fotoFabricio from '../assets/fotos/hero-fabricio.webp';
-import abaHero from '../assets/icones/aba-hero.svg';
-import setaBaixo from '../assets/icones/seta-baixo.svg';
 import { INDICADORES } from '../lib/servicos';
 
 // Frase institucional (frame da Hero no Figma). Os trechos em destaque ficam em azul.
@@ -41,8 +39,6 @@ const palavras = trechos.flatMap((t) =>
       </div>
     </div>
 
-    <p class="hero__assinatura">Seu sucesso é o nosso compromisso.</p>
-
     <div class="hero__historia">
       <p class="hero__frase">
         <span class="sr-only">{frase}</span>
@@ -73,13 +69,6 @@ const palavras = trechos.flatMap((t) =>
       </dl>
     </div>
 
-    <div class="hero__aba">
-      <img src={abaHero.src} width={abaHero.width} height={abaHero.height} alt="" />
-      <a class="hero__seta" href="#servicos">
-        <img src={setaBaixo.src} width={setaBaixo.width} height={setaBaixo.height} alt="" />
-        <span class="sr-only">Ir para os serviços</span>
-      </a>
-    </div>
   </div>
 </section>
 
@@ -90,16 +79,14 @@ const palavras = trechos.flatMap((t) =>
   const hero = document.querySelector<HTMLElement>('.hero');
   const media = hero?.querySelector<HTMLElement>('.hero__media');
   const intro = hero?.querySelector<HTMLElement>('.hero__intro');
-  const assinatura = hero?.querySelector<HTMLElement>('.hero__assinatura');
   const historia = hero?.querySelector<HTMLElement>('.hero__historia');
   const frase = hero?.querySelector<HTMLElement>('.hero__frase');
   const numeros = hero?.querySelector<HTMLElement>('.hero__numeros');
-  const aba = hero?.querySelector<HTMLElement>('.hero__aba');
 
-  if (hero && media && intro && assinatura && historia && frase && numeros && aba) {
+  if (hero && media && intro && historia && frase && numeros) {
     const root = document.documentElement;
     const palavras = [...frase.querySelectorAll<HTMLElement>('.w')];
-    const camadas = [media, intro, assinatura, frase, numeros, aba];
+    const camadas = [media, intro, frase, numeros];
     const reduzido = matchMedia('(prefers-reduced-motion: reduce)');
     const desktop = matchMedia('(min-width: 900px)');
 
@@ -133,9 +120,6 @@ const palavras = trechos.flatMap((t) =>
         media.style.opacity = String(f.mediaOpacidade);
         intro.style.transform = `translate3d(0, ${f.introY}px, 0)`;
         intro.style.opacity = String(f.introOpacidade);
-        assinatura.style.opacity = String(f.assinaturaOpacidade);
-        aba.style.opacity = String(f.assinaturaOpacidade);
-        aba.style.pointerEvents = progresso > 0.09 ? 'none' : '';
         frase.style.opacity = String(f.fraseOpacidade);
         frase.style.transform = `translate3d(0, ${f.fraseY}px, 0) scale(${f.fraseEscala})`;
         numeros.style.opacity = String(f.numerosOpacidade);
@@ -263,10 +247,6 @@ const palavras = trechos.flatMap((t) =>
     gap: 12px;
     margin-top: 24px;
   }
-  .hero__assinatura {
-    display: none;
-  }
-
   .hero__historia {
     position: relative;
     padding: 72px var(--margem) 140px;
@@ -308,38 +288,6 @@ const palavras = trechos.flatMap((t) =>
     margin-left: 6px;
     color: var(--cinza-400);
     font-size: 0.4em;
-  }
-
-  /* Aba branca com a seta, na borda inferior da primeira dobra (Figma). */
-  .hero__aba {
-    position: absolute;
-    left: 50%;
-    top: calc(100svh - min(56.5px, 17.2vw) + 1px);
-    z-index: 2;
-    width: min(328px, 100vw);
-    translate: -50% 0;
-    animation: rise-in 0.7s var(--ease-out) 0.55s backwards;
-  }
-  .hero__aba > img {
-    width: 100%;
-    height: auto;
-  }
-  .hero__seta {
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    display: grid;
-    place-items: center;
-    width: 51px;
-    height: 51px;
-    translate: -50% 0;
-    border-radius: 50%;
-  }
-  .hero__seta img {
-    transition: translate 0.3s var(--ease-out);
-  }
-  .hero__seta:hover img {
-    translate: 0 4px;
   }
 
   /* Entrada da primeira dobra: acontece uma vez por visita. Usa `translate` para não
@@ -432,21 +380,13 @@ const palavras = trechos.flatMap((t) =>
     padding: 0 calc(var(--u) * 18);
     font-size: max(15px, calc(var(--u) * 20));
   }
-  :global(.hero-motion) .hero__assinatura {
-    position: absolute;
-    right: calc(var(--u) * 76);
-    bottom: calc(var(--u) * 84);
-    display: block;
-    font-size: calc(var(--u) * 20);
-    will-change: opacity;
-  }
   :global(.hero-motion) .hero__historia {
     position: absolute;
     left: calc(var(--u) * 76);
     top: calc(var(--u) * 580);
     width: calc(var(--u) * 790);
     padding: 0;
-    /* Texto sem interação: mesmo invisível no início, não pode bloquear o clique na seta. */
+    /* Texto sem interação: mesmo invisível no início, não bloqueia cliques. */
     pointer-events: none;
   }
   :global(.hero-motion) .hero__frase {
@@ -473,21 +413,5 @@ const palavras = trechos.flatMap((t) =>
   }
   :global(.hero-motion) .hero__numero dt {
     font-size: calc(var(--u) * 20);
-  }
-  :global(.hero-motion) .hero__aba {
-    top: auto;
-    bottom: -1px;
-    width: calc(var(--u) * 328);
-    will-change: opacity;
-  }
-  :global(.hero-motion) .hero__seta {
-    width: calc(var(--u) * 51);
-    height: calc(var(--u) * 51);
-  }
-
-  @keyframes rise-in {
-    from {
-      translate: -50% 100%;
-    }
   }
 </style>
