@@ -16,7 +16,7 @@ test.describe('Formulário de contato', () => {
   });
 
   test('mostra os erros e leva o foco ao primeiro campo inválido', async ({ page }) => {
-    await page.getByRole('button', { name: 'Enviar mensagem' }).click();
+    await page.getByRole('button', { name: 'Converse com um especialista' }).click();
     await expect(page.getByText('Informe seu nome.')).toBeVisible();
     await expect(page.getByText('Informe um telefone com DDD.')).toBeVisible();
     await expect(page.getByLabel('Nome completo')).toBeFocused();
@@ -30,7 +30,7 @@ test.describe('Formulário de contato', () => {
       await route.fulfill({ status: 200 });
     });
     await fill(page);
-    await page.getByRole('button', { name: 'Enviar mensagem' }).click();
+    await page.getByRole('button', { name: 'Converse com um especialista' }).click();
     await expect(page.getByRole('status')).toHaveText(/Mensagem enviada!/);
     expect(body).toMatchObject({ nome: 'Maria Teste', servico: 'Assessoria Contábil' });
     await expect(page.getByLabel('Nome completo')).toHaveValue('');
@@ -39,7 +39,7 @@ test.describe('Formulário de contato', () => {
   test('avisa e mantém os dados quando o envio falha', async ({ page }) => {
     await page.route(ENDPOINT, (route) => route.fulfill({ status: 500 }));
     await fill(page);
-    await page.getByRole('button', { name: 'Enviar mensagem' }).click();
+    await page.getByRole('button', { name: 'Converse com um especialista' }).click();
     await expect(page.getByRole('status')).toHaveText(/Não foi possível enviar/);
     await expect(page.getByLabel('Nome completo')).toHaveValue('Maria Teste');
   });
@@ -64,7 +64,7 @@ test.describe('Formulário de contato', () => {
     release();
     await expect(page.getByRole('status')).toHaveText(/Mensagem enviada!/);
     await expect(submit).not.toHaveAttribute('aria-busy');
-    await expect(submit).toHaveText('Enviar mensagem');
+    await expect(submit).toHaveText('Converse com um especialista');
     await expect(page.locator('.form__spinner')).toBeHidden();
   });
 
@@ -86,7 +86,7 @@ test.describe('Formulário de contato', () => {
   test('a mensagem anterior sai antes do novo resultado', async ({ page }) => {
     await page.route(ENDPOINT, (route) => route.fulfill({ status: 500 }));
     await fill(page);
-    const submit = page.getByRole('button', { name: 'Enviar mensagem' });
+    const submit = page.getByRole('button', { name: 'Converse com um especialista' });
     await submit.click();
     const status = page.getByRole('status');
     await expect(status).toHaveText(/Não foi possível enviar/);
@@ -117,7 +117,7 @@ test.describe('Formulário de contato', () => {
     });
     await page.goto('/');
     await fill(page);
-    await page.getByRole('button', { name: 'Enviar mensagem' }).click();
+    await page.getByRole('button', { name: 'Converse com um especialista' }).click();
     await expect(page.locator('.form__submit')).toHaveText('Enviando…');
     await expect(page.locator('.form__spinner')).toHaveCSS('animation-name', 'none');
     release();

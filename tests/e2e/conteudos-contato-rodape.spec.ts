@@ -7,51 +7,72 @@ test.describe('Conteúdos, Contato e Footer', () => {
     await page.goto('/');
   });
 
-  test('Conteúdos mostra três artigos com links descritivos', async ({ page }) => {
+  test('Conteúdos mostra três artigos, cada um um link com título e foto descrita', async ({ page }) => {
     const secao = page.locator('#conteudos');
     await secao.scrollIntoViewIfNeeded();
-    await expect(secao.getByRole('article')).toHaveCount(3);
-    await expect(secao.getByRole('link', { name: /^Ler artigo: / })).toHaveCount(3);
-    await expect(secao.getByRole('link', { name: 'Ver todos os conteúdos' })).toBeVisible();
+    const cartoes = secao.locator('a.tile');
+    await expect(cartoes).toHaveCount(3);
+    for (const cartao of await cartoes.all()) {
+      await expect(cartao.getByRole('heading', { level: 3 })).toBeVisible();
+      await expect(cartao.getByRole('img')).toHaveAttribute('alt', /\S/);
+    }
   });
 
   test('o botão do header leva ao formulário de contato', async ({ page }, info) => {
-    test.skip(Boolean(info.project.use.isMobile), 'No mobile o botão fica no menu.');
+    test.skip(Boolean(info.project.use.isMobile), 'No mobile o botão fica na barra de ação.');
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.getByRole('banner').getByRole('link', { name: 'Fale com um especialista' }).click();
+    await page.getByRole('banner').getByRole('link', { name: 'Converse com um especialista' }).click();
     await expect(page).toHaveURL(/#contato$/);
-    await expect(
-      page.getByRole('heading', { name: 'Vamos conversar sobre o futuro da sua empresa?' }),
-    ).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Vamos conversar sobre sua empresa?' })).toBeVisible();
     await expect(page.getByLabel('Nome completo')).toBeVisible();
   });
 
-  test('o telefone é o mesmo no contato, no CTA e no rodapé (NAP)', async ({ page }) => {
-    const contato = page.locator('#contato');
-    await expect(contato.getByRole('link', { name: TELEFONE })).toHaveAttribute('href', 'tel:+5551930396414');
-    await expect(page.getByRole('contentinfo').getByRole('link', { name: TELEFONE })).toHaveAttribute(
-      'href',
-      'tel:+5551930396414',
-    );
-    await expect(
-      page.locator('.conversa').getByRole('link', { name: 'Falar pelo WhatsApp' }),
-    ).toHaveAttribute('href', 'https://wa.me/5551930396414');
-    await expect(contato).toContainText('Sapiranga, RS | CEP 93800-054');
+  test('no celular, a barra de ação aparece depois da Hero e leva ao contato', async ({ page }, info) => {
+    test.skip(!info.project.use.isMobile, 'A barra de ação é só do celular.');
+    const barra = page.getByRole('navigation', { name: 'Ação rápida' });
+    await page.locator('#servicos').scrollIntoViewIfNeeded();
+    const botao = barra.getByRole('link', { name: 'Converse com um especialista' });
+    await expect(botao).toBeVisible();
+    await botao.click();
+    await expect(page).toHaveURL(/#contato$/);
   });
 
-  test('o rodapé traz navegação, contatos e CNPJ', async ({ page }) => {
+  test('o contato traz telefone, e-mail e endereço reais do escritório (NAP)', async ({ page }) => {
+    const contato = page.locator('#contato');
+    await expect(contato.getByRole('link', { name: TELEFONE })).toHaveAttribute(
+      'href',
+      'https://wa.me/5551930396414',
+    );
+    await expect(contato.getByRole('link', { name: 'contato@escritoriocorintiano.com.br' })).toHaveAttribute(
+      'href',
+      'mailto:contato@escritoriocorintiano.com.br',
+    );
+    await expect(contato).toContainText('Rua Piratini, 49, Sala 02, Centro, Sapiranga/RS');
+    await expect(page.getByRole('contentinfo')).toContainText('Rua Piratini, 49, Sala 02, Centro');
+  });
+
+  test('o rodapé traz navegação, horário e os créditos das fotos', async ({ page }) => {
     const rodape = page.getByRole('contentinfo');
     await rodape.scrollIntoViewIfNeeded();
     const nav = rodape.getByRole('navigation', { name: 'Rodapé' });
-    for (const nome of ['Início', 'Sobre nós', 'Serviços', 'Conteúdos de Valor', 'Contato']) {
-      await expect(nav.getByRole('link', { name: nome })).toBeVisible();
+    for (const nome of ['Serviços', 'Sobre nós', 'Equipe', 'Conteúdos', 'Contato']) {
+      await expect(nav.getByRole('link', { name: nome, exact: true })).toBeVisible();
     }
-    await expect(rodape).toContainText('CNPJ: 05.999.745/0001-20');
+    await expect(rodape).toContainText('Segunda a sexta');
     await expect(rodape).toContainText(`© ${new Date().getFullYear()} Escritório Corintiano`);
-    await expect(rodape.getByRole('img', { name: 'Escritório Corintiano' })).toBeVisible();
+    await expect(rodape.getByRole('link', { name: /Fotos provisórias/ })).toHaveAttribute(
+      'href',
+      '/creditos/',
+    );
+  });
+
+  test('a página de créditos lista as fotos provisórias com autor e licença', async ({ page }) => {
+    await page.goto('/creditos/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Créditos das fotos');
+    await expect(page.locator('main li')).toHaveCount(8);
   });
 
   test('o formulário avisa sobre a política de privacidade', async ({ page }) => {
-    await expect(page.locator('.form__privacidade')).toContainText('em nossa Política de Privacidade.');
+    await expect(page.locator('.form__privacidade')).toContainText('Política de Privacidade');
   });
 });
