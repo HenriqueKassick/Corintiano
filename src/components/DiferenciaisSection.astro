@@ -10,6 +10,7 @@ import AvatarPilha from './bento/AvatarPilha.astro';
 import BentoCard from './bento/BentoCard.astro';
 import ChatBalao from './bento/chat/ChatBalao.astro';
 import ChatCabecalho from './bento/chat/ChatCabecalho.astro';
+import ChatDigitando from './bento/chat/ChatDigitando.astro';
 import ChatJanela from './bento/chat/ChatJanela.astro';
 import CalendarioDecorativo from './bento/rotina/CalendarioDecorativo.astro';
 import RotinaItem from './bento/rotina/RotinaItem.astro';
@@ -36,7 +37,7 @@ const equipe = [equipe1, equipe2, equipe3, equipe4, equipe5, equipe6].map((foto)
     </header>
 
     <div class="bento">
-      <BentoCard tom="escuro" class="bento__experiencia" data-reveal>
+      <BentoCard tom="escuro" class="bento__experiencia" data-reveal="bloco">
         <Foto
           src={familiaWerb}
           alt="Celso, Fabrício e Neusa Werb no escritório do Corintiano"
@@ -54,7 +55,7 @@ const equipe = [equipe1, equipe2, equipe3, equipe4, equipe5, equipe6].map((foto)
         </div>
       </BentoCard>
 
-      <BentoCard class="bento__atendimento" data-reveal style="--atraso: 0.08s">
+      <BentoCard class="bento__atendimento" data-reveal="bloco" style="--atraso: 0.08s">
         <div class="bento__texto">
           <h3>Atendimento próximo</h3>
           <p>Valorizamos o contato humano, a escuta e a atenção às necessidades de cada empresa.</p>
@@ -62,13 +63,14 @@ const equipe = [equipe1, equipe2, equipe3, equipe4, equipe5, equipe6].map((foto)
         <div class="atendimento__chat">
           <ChatJanela>
             <ChatCabecalho slot="cabecalho" nome="Atendimento Contábil" iniciais="AC" />
-            <ChatBalao lado="recebida" hora="10:24">Olá! Em que podemos ajudar hoje?</ChatBalao>
-            <ChatBalao lado="enviada" hora="10:26" lida>Preciso de orientação sobre a folha.</ChatBalao>
+            <ChatDigitando atraso={0.9} duracao={1.2} />
+            <ChatBalao lado="recebida" hora="10:24" atraso={2}>Olá! Em que podemos ajudar hoje?</ChatBalao>
+            <ChatBalao lado="enviada" hora="10:26" atraso={3} lida>Preciso de orientação sobre a folha.</ChatBalao>
           </ChatJanela>
         </div>
       </BentoCard>
 
-      <BentoCard tom="gelo" class="bento__pessoas" data-reveal style="--atraso: 0.12s">
+      <BentoCard tom="gelo" class="bento__pessoas" data-reveal="bloco" style="--atraso: 0.12s">
         <div class="bento__texto">
           <AvatarPilha pessoas={equipe} />
           <h3>Pessoas que fazem a diferença</h3>
@@ -79,7 +81,7 @@ const equipe = [equipe1, equipe2, equipe3, equipe4, equipe5, equipe6].map((foto)
         </div>
       </BentoCard>
 
-      <BentoCard tom="azulado" class="bento__compromisso" data-reveal style="--atraso: 0.16s">
+      <BentoCard tom="azulado" class="bento__compromisso" data-reveal="bloco" style="--atraso: 0.16s">
         <div class="bento__texto compromisso__texto">
           <i class="compromisso__traco" aria-hidden="true"></i>
           <h3>Compromisso em cada detalhe</h3>
@@ -211,6 +213,55 @@ const equipe = [equipe1, equipe2, equipe3, equipe4, equipe5, equipe6].map((foto)
   .compromisso__painel {
     position: relative;
     padding: 24px 14px 20px;
+  }
+
+  /*
+   * Motion de entrada (Issue #24). Cada card entra pelo [data-reveal] global, uma única vez.
+   * Por dentro, as sequências ficam pausadas até o card ganhar .is-visible.
+   * Sem JavaScript ou com movimento reduzido, tudo aparece no estado final.
+   */
+  :global(.js) .bento :global(.experiencia__foto) {
+    transform-origin: 70% 40%;
+    animation: foto-assenta 1.6s var(--ease-out) 0.1s both paused;
+  }
+  :global(.js) .experiencia__texto > *,
+  :global(.js) .compromisso__texto > * {
+    animation: texto-sobe 0.7s var(--ease-out) calc(var(--atraso, 0s) + 0.25s + var(--ordem, 0) * 0.1s) both paused;
+  }
+  .experiencia__texto > :nth-child(2),
+  .compromisso__texto > :nth-child(2) {
+    --ordem: 1;
+  }
+  .experiencia__texto > :nth-child(3),
+  .compromisso__texto > :nth-child(3) {
+    --ordem: 2;
+  }
+  :global(.js) .compromisso__texto > .compromisso__traco {
+    transform-origin: left;
+    animation-name: traco-cresce;
+  }
+  :global(.js) .bento :global(.is-visible .experiencia__foto),
+  :global(.js .is-visible) .experiencia__texto > *,
+  :global(.js .is-visible) .compromisso__texto > * {
+    animation-play-state: running;
+  }
+
+  @keyframes foto-assenta {
+    from {
+      transform: scale(1.08);
+    }
+  }
+  @keyframes texto-sobe {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  @keyframes traco-cresce {
+    from {
+      opacity: 0;
+      transform: scaleX(0);
+    }
   }
 
   @media (min-width: 720px) {

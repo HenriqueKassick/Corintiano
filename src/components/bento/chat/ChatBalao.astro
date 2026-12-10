@@ -1,22 +1,36 @@
 ---
 // Balão de mensagem: "recebida" (do escritório, à esquerda) ou "enviada" (do cliente, à direita).
+// Entra na conversa quando o card aparece na tela, no momento definido por `atraso`.
 interface Props {
   lado: 'recebida' | 'enviada';
   hora: string;
   /** Mostra a confirmação de leitura (dois checks). Só faz sentido em mensagens enviadas. */
   lida?: boolean;
+  /** Quando a mensagem chega, em segundos depois de o card entrar na tela. */
+  atraso?: number;
 }
 
-const { lado, hora, lida = false } = Astro.props;
+const { lado, hora, lida = false, atraso = 0 } = Astro.props;
 ---
 
-<div class:list={['balao', `balao--${lado}`]} data-chat-mensagem={lado}>
+<div class:list={['balao', `balao--${lado}`]} style={`--msg: ${atraso}s`} data-chat-mensagem={lado}>
   <p class="balao__texto"><slot /></p>
   <span class="balao__meta">
     <time>{hora}</time>
     {
       lida && (
-        <svg class="balao__lida" width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" data-chat-lida>
+        <svg
+          class="balao__lida"
+          width="16"
+          height="10"
+          viewBox="0 0 16 10"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          data-chat-lida
+        >
           <path d="m1 5.5 3 3 6.5-7" />
           <path d="m7.5 8 .5.5 7-7" />
         </svg>
@@ -51,6 +65,7 @@ const { lado, hora, lida = false } = Astro.props;
 
   .balao--recebida {
     justify-self: start;
+    transform-origin: bottom left;
   }
   .balao--recebida .balao__texto {
     border-bottom-left-radius: 4px;
@@ -64,6 +79,7 @@ const { lado, hora, lida = false } = Astro.props;
     border-radius: 14px;
     border-bottom-right-radius: 4px;
     background: var(--azul-claro);
+    transform-origin: bottom right;
   }
   .balao--enviada .balao__texto {
     padding: 0;
@@ -74,5 +90,30 @@ const { lado, hora, lida = false } = Astro.props;
   }
   .balao__lida {
     color: var(--azul-vivo);
+  }
+
+  /* Conversa: cada balão chega no seu momento; os checks de leitura aparecem logo depois. */
+  :global(.js) .balao {
+    animation: balao-chega 0.55s var(--ease-out) calc(var(--atraso, 0s) + var(--msg)) both paused;
+  }
+  :global(.js) .balao__lida {
+    animation: lida 0.4s var(--ease-out) calc(var(--atraso, 0s) + var(--msg) + 0.8s) both paused;
+  }
+  :global(.js .is-visible) .balao,
+  :global(.js .is-visible) .balao__lida {
+    animation-play-state: running;
+  }
+
+  @keyframes balao-chega {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.92);
+    }
+  }
+  @keyframes lida {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
   }
 </style>

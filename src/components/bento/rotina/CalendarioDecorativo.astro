@@ -38,4 +38,29 @@
     left: 34px;
     filter: drop-shadow(0 12px 20px rgb(0 136 255 / 0.18));
   }
+
+  /* O brilho acende e o calendário pousa atrás do painel, logo depois dele. */
+  :global(.js) .calendario__brilho {
+    animation: brilho 1.2s var(--ease-out) calc(var(--atraso, 0s) + 0.5s) both paused;
+  }
+  :global(.js) .calendario__desenho {
+    animation: pousa 0.9s var(--ease-out) calc(var(--atraso, 0s) + 0.6s) both paused;
+  }
+  :global(.js .is-visible) .calendario__brilho,
+  :global(.js .is-visible) .calendario__desenho {
+    animation-play-state: running;
+  }
+
+  @keyframes brilho {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+  @keyframes pousa {
+    from {
+      opacity: 0;
+      transform: translate(16px, -16px) rotate(8deg);
+    }
+  }
 </style>

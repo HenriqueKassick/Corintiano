@@ -68,4 +68,25 @@ const { titulo } = Astro.props;
     padding: 0;
     list-style: none;
   }
+
+  /*
+   * Sequência: o painel sobe com suavidade, os itens recebem o check um por um (RotinaItem)
+   * e o selo de status aparece por último. --selo vale para três itens (1,1 s + 2 × 0,5 s + respiro).
+   */
+  .rotina {
+    --selo: 2.6s;
+  }
+  :global(.js) .rotina {
+    animation: painel-entra 0.8s var(--ease-out) calc(var(--atraso, 0s) + 0.3s) both paused;
+  }
+  :global(.js .is-visible) .rotina {
+    animation-play-state: running;
+  }
+
+  @keyframes painel-entra {
+    from {
+      opacity: 0;
+      transform: translateY(32px) scale(0.96);
+    }
+  }
 </style>

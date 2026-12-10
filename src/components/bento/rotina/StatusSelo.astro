@@ -1,5 +1,6 @@
 ---
 // Selo de situação ("Em dia"), com ponto colorido.
+// Aparece no momento definido por --selo (o painel da rotina define depois do último check).
 interface Props {
   tom?: 'positivo' | 'neutro';
 }
@@ -40,5 +41,22 @@ const { tom = 'positivo' } = Astro.props;
   .status-selo--neutro {
     background: var(--cinza-100);
     color: var(--cinza-600);
+  }
+
+  :global(.js) .status-selo {
+    animation: selo-aparece 0.5s var(--ease-out) calc(var(--atraso, 0s) + var(--selo, 0s)) both paused;
+  }
+  :global(.js .is-visible) .status-selo {
+    animation-play-state: running;
+  }
+
+  @keyframes selo-aparece {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    60% {
+      transform: scale(1.08);
+    }
   }
 </style>

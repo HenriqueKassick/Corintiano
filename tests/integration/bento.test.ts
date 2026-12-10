@@ -4,6 +4,7 @@ import { Window } from 'happy-dom';
 import { beforeAll, describe, expect, it } from 'vitest';
 import ChatBalao from '../../src/components/bento/chat/ChatBalao.astro';
 import ChatCabecalho from '../../src/components/bento/chat/ChatCabecalho.astro';
+import ChatDigitando from '../../src/components/bento/chat/ChatDigitando.astro';
 import ChatJanela from '../../src/components/bento/chat/ChatJanela.astro';
 import RotinaItem from '../../src/components/bento/rotina/RotinaItem.astro';
 import RotinaPainel from '../../src/components/bento/rotina/RotinaPainel.astro';
@@ -59,6 +60,28 @@ describe('Chat do card "Atendimento próximo"', () => {
     );
     expect(doc.querySelector('[data-chat-mensagem]')?.getAttribute('data-chat-mensagem')).toBe('recebida');
     expect(doc.querySelector('[data-chat-lida]')).toBeNull();
+  });
+});
+
+describe('Linha do tempo da conversa', () => {
+  it('cada balão recebe o seu momento de chegada', async () => {
+    const doc = parse(
+      await container.renderToString(ChatBalao, {
+        props: { lado: 'enviada', hora: '10:26', atraso: 3 },
+        slots: { default: 'Oi' },
+      }),
+    );
+    expect(doc.querySelector('[data-chat-mensagem]')?.getAttribute('style')).toContain('--msg: 3s');
+  });
+
+  it('o indicador de digitação recebe início e duração', async () => {
+    const doc = parse(
+      await container.renderToString(ChatDigitando, { props: { atraso: 0.9, duracao: 1.2 } }),
+    );
+    const estilo = doc.querySelector('[data-chat-digitando]')?.getAttribute('style') ?? '';
+    expect(estilo).toContain('--msg: 0.9s');
+    expect(estilo).toContain('--dur: 1.2s');
+    expect(doc.querySelectorAll('[data-chat-digitando] i')).toHaveLength(3);
   });
 });
 

@@ -58,6 +58,33 @@ test.describe('Seções institucionais', () => {
     await expect(rotina.locator('[data-rotina-item]')).toHaveCount(3);
   });
 
+  test('os cards do bento animam por dentro uma única vez e terminam no estado final', async ({ page }) => {
+    const enviada = page.locator('.balao--enviada');
+    const ultimoCheck = page.locator('[data-rotina-item]:last-child .rotina-item__preenchimento');
+    // Antes de o card entrar na tela, a conversa ainda não começou.
+    await expect(enviada).toHaveCSS('opacity', '0');
+    await page.locator('.bento__atendimento').scrollIntoViewIfNeeded();
+    await page.locator('.bento__compromisso').scrollIntoViewIfNeeded();
+    await expect(enviada).toHaveCSS('opacity', '1', { timeout: 8000 });
+    await expect(ultimoCheck).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)', { timeout: 8000 });
+    await expect(page.locator('[data-chat-digitando]')).toHaveCSS('opacity', '0');
+    // Ao rolar para longe e voltar, a sequência não recomeça.
+    await page.locator('#historia').scrollIntoViewIfNeeded();
+    await page.locator('.bento__atendimento').scrollIntoViewIfNeeded();
+    await expect(enviada).toHaveCSS('opacity', '1');
+  });
+
+  test('com movimento reduzido, chat, rotina e avatares aparecem já no estado final', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    await expect(page.locator('.balao--enviada')).toHaveCSS('opacity', '1');
+    await expect(page.locator('[data-chat-lida]')).toHaveCSS('opacity', '1');
+    await expect(page.locator('[data-chat-digitando]')).toHaveCSS('opacity', '0');
+    await expect(page.locator('.rotina-item__preenchimento').first()).toHaveCSS('transform', 'none');
+    await expect(page.locator('.status-selo')).toHaveCSS('opacity', '1');
+    await expect(page.locator('.avatares__item').last()).toHaveCSS('opacity', '1');
+  });
+
   test('a pilha de avatares mostra as seis fotos, decorativas enquanto não têm nome', async ({ page }) => {
     const avatares = page.locator('.bento__pessoas [data-avatares]');
     await avatares.scrollIntoViewIfNeeded();
