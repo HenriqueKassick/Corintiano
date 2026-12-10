@@ -17,6 +17,7 @@
       "!**/test-results",
       "!**/.stryker-tmp",
       "!prototipo",
+      "!.claude",
       "!src/assets"
     ]
   },
