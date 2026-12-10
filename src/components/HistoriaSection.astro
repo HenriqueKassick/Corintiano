@@ -1,93 +1,14 @@
 ---
-import fundadores from '../assets/fotos/fundadores.webp';
-import Foto from './Foto.astro';
-import Selo from './Selo.astro';
+// word-highlight (momento sorteado pela skill design-taste-frontend): a frase sobre o escritório
+// acende palavra por palavra com a rolagem; com movimento reduzido ela já aparece inteira.
 ---
 
-<section class="historia" id="historia" data-header="dark" aria-labelledby="historia-titulo">
-  <span class="historia__ano" aria-hidden="true" data-parallax="-110">1975</span>
-  <div class="container historia__grade">
-    <div class="historia__midia" data-reveal>
-      <Foto
-        src={fundadores}
-        alt="Celso e Neusa Werb, fundadores do Escritório Corintiano, com a camisa polo do escritório"
-        sizes="(min-width: 900px) 40vw, 100vw"
-        foco="50% 30%"
-      />
-    </div>
-    <div class="historia__texto" data-reveal style="--atraso: 0.1s">
-      <Selo escuro>Desde 1975</Selo>
-      <h2 class="titulo-secao" id="historia-titulo">O tempo passa. Nosso compromisso permanece.</h2>
-      <p>
-        Em 1974, Neusa e Celso voltaram ao Rio Grande do Sul trazendo grandes planos para o futuro. No início do
-        ano seguinte, transformaram esses planos em realidade com a fundação do Escritório Corintiano.
-      </p>
-      <p>
-        Mais de 50 anos depois, essa história continua sendo escrita. Hoje, Fabrício dá sequência ao legado dos
-        pais, mantendo a seriedade, o comprometimento e a proximidade que fazem parte da nossa essência.
-      </p>
-      <p>
-        Mudamos, crescemos e acompanhamos novas gerações de empresários, mas seguimos acreditando que boas
-        relações são a base de um trabalho bem-feito.
-      </p>
-      <!-- TODO: a página Sobre nós ainda não existe (CLAUDE.md, seção 6). -->
-      <a class="btn btn--contorno" href="/sobre-nos/">Saiba mais sobre o Corintiano</a>
-    </div>
+<section class="section statement" id="historia" data-moment="word-highlight" aria-label="Sobre o escritório">
+  <div class="wrap">
+    <p class="t-label">Sobre o escritório</p>
+    <p class="mo-wh__text" role="group">
+      Desde 1975, a família Werb acompanha empresas de Sapiranga e região: primeiro com Neusa e Celso, hoje com
+      Fabrício à frente do escritório há mais de <strong>20 anos</strong>.
+    </p>
   </div>
 </section>
-
-<style>
-  .historia {
-    position: relative;
-    padding-block: var(--secao);
-    overflow: clip;
-    background: var(--azul-noite);
-    color: var(--branco);
-  }
-  .historia__ano {
-    position: absolute;
-    right: -2vw;
-    top: 28px;
-    color: #0b2b4a;
-    font-size: clamp(8.125rem, 31vw, 30rem);
-    font-weight: 300;
-    line-height: 0.9;
-    pointer-events: none;
-  }
-  .historia__grade {
-    position: relative;
-    display: grid;
-    gap: 32px;
-  }
-  .historia__midia :global(.foto) {
-    aspect-ratio: 4 / 3;
-    border-radius: var(--raio-lg);
-    background: #12385a;
-  }
-  .historia__texto h2 {
-    margin-bottom: 24px;
-  }
-  .historia__texto p:not(.selo) {
-    max-width: 58ch;
-    color: var(--cinza-300);
-  }
-  .historia__texto p:not(.selo) + p {
-    margin-top: 14px;
-  }
-  .historia__texto .btn {
-    margin-top: 28px;
-  }
-
-  @media (min-width: 900px) {
-    .historia__grade {
-      grid-template-columns: 5fr 6fr;
-      align-items: center;
-      gap: 88px;
-      padding-top: 80px;
-    }
-    .historia__midia :global(.foto) {
-      aspect-ratio: 4 / 5;
-      border-radius: 32px;
-    }
-  }
-</style>

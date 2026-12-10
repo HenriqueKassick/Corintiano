@@ -1,140 +1,68 @@
 ---
-import retratoFabricio from '../assets/fotos/retrato-fabricio.webp';
-import retratoNeusa from '../assets/fotos/retrato-neusa.webp';
-import EspacoReservado from './EspacoReservado.astro';
-import Foto from './Foto.astro';
-import Selo from './Selo.astro';
+import { Image } from 'astro:assets';
+import fotoFamilia from '../assets/fotos/familia-werb.webp';
 
-// TODO: validar com o cliente: cargos e o retrato individual do Celso.
+// A divisão da página (skill design-taste-frontend): o texto à esquerda, a foto real da família à direita.
+// TODO: validar com o cliente: cargos de cada um.
 const pessoas = [
-  {
-    nome: 'Fabrício Werb',
-    cargo: 'Diretor Geral',
-    foto: retratoFabricio,
-    alt: 'Retrato de Fabrício Werb, de camisa clara e braços cruzados',
-  },
-  {
-    nome: 'Neusa Werb',
-    cargo: 'Sócia Fundadora',
-    foto: retratoNeusa,
-    alt: 'Retrato de Neusa Werb, com a camisa polo do escritório',
-  },
-  { nome: 'Celso Werb', cargo: 'Sócio Fundador' },
+  { nome: 'Fabrício Werb', cargo: 'Diretor Geral', linha: 'À frente do escritório há mais de 20 anos.' },
+  { nome: 'Neusa Werb', cargo: 'Sócia Fundadora', linha: 'Fundou o Corintiano com Celso em 1975.' },
+  { nome: 'Celso Werb', cargo: 'Sócio Fundador', linha: 'Fundou o Corintiano com Neusa em 1975.' },
 ];
 ---
 
-<section class="pessoas" data-header="light" aria-labelledby="pessoas-titulo">
-  <div class="container">
-    <div class="pessoas__topo" data-reveal>
-      <div>
-        <Selo>Quem faz o Corintiano</Selo>
-        <h2 class="titulo-secao" id="pessoas-titulo">Uma história construída por pessoas.</h2>
+<section class="section" id="equipe" aria-labelledby="equipe-titulo">
+  <div class="wrap">
+    <div class="grid grid--top fill">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="equipe-titulo">Uma história construída por pessoas</h2>
+          <p>
+            Uma história que começou com Neusa e Celso e segue com Fabrício, mantendo os valores que deram origem
+            ao escritório.
+          </p>
+        </div>
+        <ul class="rows">
+          {
+            pessoas.map((pessoa) => (
+              <li>
+                <h3 class="rows__name">{pessoa.nome}</h3>
+                <p>{pessoa.linha}</p>
+                <span class="rows__value">{pessoa.cargo}</span>
+              </li>
+            ))
+          }
+        </ul>
       </div>
-      <div>
-        <p class="texto-apoio">
-          Por trás de mais de cinco décadas de trabalho, existem pessoas que acreditam no que fazem. Uma história
-          que começou com Neusa e Celso e segue com Fabrício, mantendo vivos os valores que deram origem ao
-          escritório.
-        </p>
-        <a class="link-seta" href="#historia">Conheça nossa história</a>
+      <div class="frame frame--photo frame--fill span-6 start-7">
+        <Image
+          class="frame__img"
+          src={fotoFamilia}
+          alt="Celso, Fabrício e Neusa Werb no escritório do Corintiano"
+          widths={[480, 720, 960, 1280]}
+          sizes="(min-width: 1024px) 616px, 100vw"
+          loading="lazy"
+          data-source="client"
+          data-subject="a família Werb no escritório"
+        />
       </div>
-    </div>
-
-    <div class="pessoas__grade">
-      {
-        pessoas.map((p, i) => (
-          <figure
-            class:list={['pessoa', { 'pessoa--destaque': i === 0 }]}
-            data-reveal
-            style={`--atraso: ${i * 0.08}s`}
-          >
-            {p.foto ? (
-              <Foto
-                src={p.foto}
-                alt={p.alt}
-                sizes={i === 0 ? '(min-width: 900px) 40vw, 100vw' : '(min-width: 900px) 30vw, 50vw'}
-                foco="50% 25%"
-              />
-            ) : (
-              <EspacoReservado descricao={`o retrato de ${p.nome}`} rotulo="Retrato" />
-            )}
-            <figcaption>
-              <strong>{p.nome}</strong>
-              <span>{p.cargo}</span>
-            </figcaption>
-          </figure>
-        ))
-      }
     </div>
   </div>
 </section>
 
 <style>
-  .pessoas {
-    padding-block: var(--secao);
-    color: var(--azul-titulo);
-  }
-  .pessoas__topo {
-    display: grid;
-    gap: 20px;
-    margin-bottom: 40px;
-  }
-  .pessoas__topo .link-seta {
-    margin-top: 12px;
-  }
-  .pessoas__grade {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-  .pessoa {
-    margin: 0;
-  }
-  .pessoa--destaque {
-    grid-column: 1 / -1;
-  }
-  .pessoa :global(.foto),
-  .pessoa :global(.espaco) {
-    aspect-ratio: 4 / 5;
-    border-radius: var(--raio-md);
-  }
-  .pessoa--destaque :global(.foto),
-  .pessoa--destaque :global(.espaco) {
-    aspect-ratio: 5 / 4;
-  }
-  .pessoa figcaption {
-    display: grid;
-    margin-top: 12px;
-  }
-  .pessoa strong {
-    font-size: 1.375rem;
-    font-weight: 400;
-    line-height: 1.2;
-  }
-  .pessoa figcaption span {
-    color: var(--cinza-600);
-  }
-
-  @media (min-width: 900px) {
-    .pessoas__topo {
-      grid-template-columns: 1fr 1fr;
-      align-items: end;
-      gap: 48px;
-      margin-bottom: 56px;
+  /* No celular a foto da família fica quadrada, sob a lista, com as três pessoas no quadro. */
+  @media (max-width: 1023px) {
+    .frame--fill {
+      align-self: start;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      margin-top: var(--s-6);
     }
-    .pessoas__grade {
-      grid-template-columns: 1.35fr 1fr 1fr;
-      align-items: end;
-      gap: 24px;
-    }
-    .pessoa--destaque {
-      grid-column: auto;
-    }
-    .pessoa--destaque :global(.foto) {
-      aspect-ratio: 4 / 5;
-    }
-    .pessoa:nth-child(2) {
-      margin-bottom: 56px;
-    }
+  }
+  .rows__name {
+    font: 500 var(--t-body) / 1.4 var(--font-text);
+    letter-spacing: 0;
   }
 </style>

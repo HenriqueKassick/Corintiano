@@ -18,6 +18,14 @@ describe('SERVICOS', () => {
       expect(s.descricao.trim().length).toBeGreaterThan(20);
     }
   });
+
+  it('todo serviço tem um resumo de uma linha para a lista e o menu', () => {
+    for (const s of SERVICOS) {
+      expect(s.resumo.trim(), s.slug).not.toBe('');
+      expect(s.resumo.length, s.slug).toBeLessThanOrEqual(60);
+      expect(s.resumo, s.slug).toMatch(/\.$/);
+    }
+  });
 });
 
 describe('SERVICOS_HOME', () => {

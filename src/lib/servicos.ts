@@ -5,42 +5,50 @@
 export type Servico = {
   slug: string;
   titulo: string;
+  /** Uma linha, para a lista de serviços e o menu. */
+  resumo: string;
   descricao: string;
 };
 
 export const SERVICOS: readonly Servico[] = [
   {
     slug: 'escrituracao-fiscal',
+    resumo: 'Obrigações, documentos e prazos fiscais em dia.',
     titulo: 'Escrituração Fiscal',
     descricao:
       'Mais organização e segurança para a rotina fiscal da sua empresa, com acompanhamento das obrigações, documentos e prazos que fazem parte do dia a dia.',
   },
   {
     slug: 'abertura-de-empresas',
+    resumo: 'Formalizar o negócio com orientação em cada etapa.',
     titulo: 'Abertura de Empresas',
     descricao:
       'Todo grande projeto começa com um primeiro passo. Ajudamos você a formalizar seu negócio e começar essa jornada com orientação e segurança.',
   },
   {
     slug: 'assessoria-trabalhista',
+    resumo: 'Admissões, férias e as rotinas de pessoal.',
     titulo: 'Assessoria Trabalhista',
     descricao:
       'Apoio para lidar com as rotinas e obrigações trabalhistas da sua empresa, desde admissões e férias até os processos que fazem parte da gestão de pessoas.',
   },
   {
     slug: 'folha-de-pagamento',
+    resumo: 'Cálculos, registros e obrigações da folha.',
     titulo: 'Folha de Pagamento',
     descricao:
       'Cuidamos dos cálculos, registros e obrigações da folha de pagamento para trazer mais organização e tranquilidade à rotina do seu negócio.',
   },
   {
     slug: 'assessoria-contabil',
+    resumo: 'Números organizados e acompanhamento próximo.',
     titulo: 'Assessoria Contábil',
     descricao:
       'Informações contábeis organizadas e acompanhamento próximo para ajudar você a compreender melhor a realidade da sua empresa.',
   },
   {
     slug: 'servicos-societarios',
+    resumo: 'Da constituição às alterações contratuais.',
     titulo: 'Serviços Societários',
     descricao:
       'Da constituição às alterações contratuais, oferecemos suporte para acompanhar as diferentes necessidades societárias do seu negócio.',

@@ -27,7 +27,7 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
     <input id="f-nome" name="nome" autocomplete="name" placeholder="Seu nome" required={isRequired('nome')} />
     <p class="field__err" id="f-nome-e"></p>
   </div>
-  <div class="field">
+  <div class="field field--par">
     <label for="f-telefone">Telefone / WhatsApp</label>
     <input
       id="f-telefone"
@@ -39,7 +39,7 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
     />
     <p class="field__err" id="f-telefone-e"></p>
   </div>
-  <div class="field">
+  <div class="field field--par">
     <label for="f-email">E-mail</label>
     <input
       id="f-email"
@@ -70,13 +70,15 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
   </div>
   <!-- TODO: a página de Política de Privacidade ainda não existe (CLAUDE.md, seção 6). -->
   <p class="form__privacidade field--inteiro">
-    Seus dados serão utilizados para responder ao seu contato. Saiba mais em nossa{' '}
+    Usamos seus dados só para responder ao contato. Veja a{' '}
     <a href="/politica-de-privacidade/">Política de Privacidade</a>.
   </p>
-  <button class="form__submit field--inteiro" type="submit">
-    <span class="form__spinner" aria-hidden="true"></span>
-    <span class="form__label">Enviar mensagem</span>
-  </button>
+  <div class="btn-row field--inteiro">
+    <button class="btn btn--primary form__submit" type="submit">
+      <span class="form__spinner" aria-hidden="true"></span>
+      <span class="form__label">Converse com um especialista</span>
+    </button>
+  </div>
   <p class="form__status field--inteiro" role="status"></p>
 </form>
 
@@ -166,112 +168,52 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
 </script>
 
 <style>
+  /* Campos, rótulos e botão vêm do sistema da skill (system.css: .field, .btn). Aqui ficam a grade,
+     o erro de cada campo, o indicador de envio e a mensagem de resultado. */
   .contact-form {
     display: grid;
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-4);
   }
-  .field {
-    display: grid;
-    gap: 6px;
-    min-width: 0;
+  .field--inteiro {
+    grid-column: 1 / -1;
   }
-  .field label {
-    color: var(--cinza-800);
-    font-size: 0.9375rem;
-  }
-  .field input,
-  .field select,
-  .field textarea {
-    width: 100%;
-    min-height: 50px;
-    padding: 12px 14px;
-    border: 1px solid var(--cinza-300);
-    border-radius: 12px;
-    background: var(--cinza-50);
-    color: var(--azul-titulo);
-    font: inherit;
-    font-size: 1rem;
-    transition:
-      border-color 0.2s var(--ease),
-      background-color 0.2s var(--ease);
-  }
-  .field textarea {
-    display: block;
-    resize: vertical;
-  }
-  .field input::placeholder,
-  .field textarea::placeholder {
-    color: var(--cinza-600);
-  }
-  .field input:hover,
-  .field select:hover,
-  .field textarea:hover {
-    border-color: var(--cinza-600);
-  }
-  .field :focus-visible {
-    outline: 2px solid var(--azul);
-    outline-offset: 1px;
-    border-color: var(--azul);
-    background: var(--branco);
+  @media (max-width: 639px) {
+    /* No celular o formulário inteiro cabe na segunda tela da seção Contato: telefone e e-mail
+       dividem uma linha. */
+    .contact-form {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .contact-form > :not(.field--par) {
+      grid-column: 1 / -1;
+    }
+    .field textarea {
+      min-height: 72px;
+    }
   }
   .field [aria-invalid='true'] {
-    border-color: var(--azul);
-    border-width: 2px;
+    border: 2px solid var(--error, #b42318);
   }
-
-  /* Erro do campo: entra curto, logo abaixo do campo. */
   .field__err {
     margin: 0;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--azul);
-    animation: enter-sm 0.24s var(--ease-out) backwards;
+    color: var(--error, #b42318);
+    font: 500 var(--t-small) / 1.4 var(--font-text);
   }
   .field__err:empty {
     display: none;
   }
-
   .form__privacidade {
     margin: 0;
-    color: var(--cinza-600);
-    font-size: 0.875rem;
-  }
-  .form__submit {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    width: 100%;
-    min-height: 52px;
-    padding: 14px 20px;
-    border: 0;
-    border-radius: 15px;
-    background: var(--azul-noite);
-    color: var(--branco);
-    font: inherit;
-    font-weight: 500;
-    cursor: pointer;
-    transition:
-      background-color 0.25s var(--ease),
-      transform var(--dur-press) var(--ease-out);
-  }
-  .form__submit:hover {
-    background: var(--azul);
-  }
-  .form__submit:active {
-    transform: scale(0.97);
-  }
-  .form__submit:focus-visible {
-    outline: 2px solid var(--azul);
-    outline-offset: 3px;
+    color: var(--ink);
+    font-size: var(--t-small);
   }
 
   /* Envio em andamento: indicador giratório ao lado do texto. */
   .form__spinner {
     display: none;
     flex: none;
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     border: 2px solid currentColor;
     border-right-color: transparent;
     border-radius: 50%;
@@ -281,59 +223,40 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
   }
   .form__submit.is-loading .form__spinner {
     display: block;
-    animation:
-      spin 0.7s linear infinite,
-      fade-in 0.2s var(--ease-out) backwards;
+    animation: giro 0.7s linear infinite;
+  }
+  @keyframes giro {
+    to {
+      rotate: 360deg;
+    }
   }
 
-  /* Resultado do envio: entrada suave com ícone; saída curta. */
+  /* Resultado do envio: entra suave; sai mais curto. */
   .form__status {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
     margin: 0;
-    padding: 12px 14px;
-    border-radius: 12px;
-    background: var(--cinza-100);
-    color: var(--cinza-800);
-    animation: enter var(--dur-enter) var(--ease-out) backwards;
+    padding: var(--s-3) var(--s-4);
+    border-radius: var(--r-md);
+    background: var(--bg);
+    color: var(--ink);
+    transition: opacity 0.2s var(--ease-out);
   }
   .form__status:empty {
     display: none;
   }
-  .form__status::before {
-    content: '✓';
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--azul);
-    color: var(--branco);
-    font-size: 13px;
-    line-height: 1;
-    animation: pop 0.4s var(--ease-out) 0.12s backwards;
-  }
   .form__status[data-state='error'] {
-    background: var(--azul);
-    color: var(--branco);
-  }
-  .form__status[data-state='error']::before {
-    content: '!';
-    background: var(--branco);
-    color: var(--azul);
+    background: var(--action);
+    color: var(--action-ink);
   }
   .form__status.is-leaving {
-    animation: leave var(--dur-exit) var(--ease-in) forwards;
+    opacity: 0;
   }
-
-  @media (min-width: 620px) {
-    .contact-form {
-      grid-template-columns: 1fr 1fr;
+  /* Com movimento reduzido o anel fica parado; o texto "Enviando…" continua dizendo o que acontece. */
+  @media (prefers-reduced-motion: reduce) {
+    .form__submit.is-loading .form__spinner {
+      animation: none;
     }
-    .field--inteiro {
-      grid-column: 1 / -1;
+    .form__status {
+      transition: none;
     }
   }
 </style>
