@@ -82,8 +82,8 @@ test.describe('Home: Header, Hero e Serviços', () => {
     }
   });
 
-  test('a seta do Hero leva aos serviços', async ({ page }) => {
-    await page.getByRole('link', { name: 'Ir para os serviços' }).click();
+  test('o CTA secundário do Hero leva aos serviços', async ({ page }) => {
+    await page.getByRole('link', { name: 'Conheça nossos serviços' }).click();
     await expect(page).toHaveURL(/#servicos$/);
     await expect(page.getByRole('heading', { level: 2, name: /Tudo o que sua/ })).toBeInViewport();
   });
@@ -159,20 +159,44 @@ test.describe('Serviços: foto e barrinha acompanham a rolagem (desktop)', () =>
     }
   });
 
-  test('a lista e a foto ficam na tela enquanto os serviços passam', async ({ page }) => {
+  test('o selo, o título, o texto, a lista e a foto ficam na tela enquanto os serviços passam', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 800 });
     await rolarPara(page, 0.1);
     const antes = await page.locator('.servicos__fixo').boundingBox();
     await rolarPara(page, 0.9);
     const depois = await page.locator('.servicos__fixo').boundingBox();
     expect(Math.abs((depois?.y ?? 0) - (antes?.y ?? 1))).toBeLessThan(2);
-    await expect(page.locator('.servicos__foto')).toBeInViewport();
+    for (const alvo of [
+      '.servicos__eyebrow',
+      '.servicos__titulo',
+      '.servicos__intro',
+      '.servicos__lista',
+      '.servicos__foto',
+    ]) {
+      await expect(page.locator(alvo)).toBeInViewport({ ratio: 1 });
+    }
   });
 
-  test('serviço sem foto ainda mostra um espaço reservado acessível', async ({ page }) => {
+  test('o ícone do tópico em foco troca de cor junto com a barrinha', async ({ page }) => {
+    const icones = page.locator('.servico__icone');
     await rolarPara(page, 0.5);
-    await expect(
-      page.getByRole('img', { name: 'Espaço reservado para a foto de Abertura de Empresas' }),
-    ).toBeVisible();
+    await expect(icones.nth(1)).toHaveCSS('background-color', 'rgb(31, 76, 111)');
+    await expect(icones.nth(0)).toHaveCSS('background-color', 'rgb(230, 242, 255)');
+    await rolarPara(page, 0.85);
+    await expect(icones.nth(2)).toHaveCSS('background-color', 'rgb(31, 76, 111)');
+    await expect(icones.nth(1)).toHaveCSS('background-color', 'rgb(230, 242, 255)');
+  });
+
+  test('cada serviço tem a sua foto, com texto alternativo', async ({ page }) => {
+    const fotos = page.locator('.servicos__camada img');
+    await expect(fotos).toHaveCount(3);
+    for (const nome of [/notebook/, /telefone/, /anotações/]) {
+      await expect(
+        page.locator('.servicos__foto').getByRole('img', { name: nome, includeHidden: true }),
+      ).toHaveCount(1);
+    }
   });
 });
 

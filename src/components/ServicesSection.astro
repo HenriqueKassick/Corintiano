@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
-import foto from '../assets/fotos/servicos.webp';
+import fotoAbertura from '../assets/fotos/servico-abertura.webp';
+import fotoEscrituracao from '../assets/fotos/servico-escrituracao.webp';
+import fotoTrabalhista from '../assets/fotos/servico-trabalhista.webp';
 import escrituracao from '../assets/icones/escrituracao.svg';
 import escudo from '../assets/icones/escudo.svg';
 import ponto from '../assets/icones/ponto.svg';
@@ -9,7 +11,6 @@ import predio2 from '../assets/icones/predio-2.svg';
 import predio3 from '../assets/icones/predio-3.svg';
 import janela from '../assets/icones/predio-janela.svg';
 import { SERVICOS_HOME } from '../lib/servicos';
-import EspacoReservado from './EspacoReservado.astro';
 
 // Ícone do prédio (Abertura de Empresas): peças do Figma nas posições originais (top right bottom left, em %).
 const predio = [
@@ -36,88 +37,97 @@ const icones: Record<string, typeof escudo> = {
   'assessoria-trabalhista': escudo,
 };
 
-// Foto de cada serviço, trocada conforme o serviço em foco na rolagem.
-// TODO: validar com o cliente: fotos de Abertura de Empresas e Assessoria Trabalhista.
-const fotos: Record<string, { src: typeof foto; alt: string }> = {
+// Foto de cada serviço, trocada conforme o serviço em foco na rolagem (ordem enviada na Issue #29).
+type FotoServico = { src: typeof fotoEscrituracao; alt: string; foco: string };
+const fotos: Record<string, FotoServico> = {
   'escrituracao-fiscal': {
-    src: foto,
-    alt: 'Mão escrevendo em um caderno ao lado de uma calculadora e um teclado',
+    src: fotoEscrituracao,
+    alt: 'Mão sobre o notebook, ao lado de um caderno e de uma caneta do Escritório Corintiano',
+    foco: '55% 55%',
+  },
+  'abertura-de-empresas': {
+    src: fotoAbertura,
+    alt: 'Mulher sorrindo ao telefone diante do computador, em um escritório',
+    foco: '45% 40%',
+  },
+  'assessoria-trabalhista': {
+    src: fotoTrabalhista,
+    alt: 'Pessoa de camisa azul fazendo anotações em uma agenda',
+    foco: '40% 60%',
   },
 };
 ---
 
 <section class="servicos" id="servicos" data-header="light" aria-labelledby="servicos-titulo">
-  <div class="container servicos__grade">
-    <header class="servicos__topo">
-      <p class="servicos__eyebrow" data-reveal>
-        <img src={ponto.src} width={ponto.width} height={ponto.height} alt="" />
-        Nossas soluções
-      </p>
-      <h2 class="servicos__titulo" id="servicos-titulo" data-reveal style="--atraso: 0.06s">
-        Tudo o que sua <br class="quebra" />empresa precisa para seguir em frente.
-      </h2>
-      <p class="servicos__intro" data-reveal style="--atraso: 0.12s">
-        Cada negócio tem seus próprios desafios, e contar com o suporte certo faz diferença na rotina. Conheça
-        nossas soluções e descubra como podemos ajudar sua empresa em diferentes momentos.
-      </p>
-    </header>
-
+  <div class="container">
     <div class="servicos__palco">
       <div class="servicos__fixo">
-        <ol class="servicos__lista">
-          {
-            SERVICOS_HOME.map((servico, i) => {
-              const icone = icones[servico.slug];
-              return (
-                <li class:list={['servico', { 'is-ativo': i === 0 }]} data-reveal style={`--atraso: ${i * 0.06}s`}>
-                  <span class="servico__icone" aria-hidden="true">
-                    {icone && <img src={icone.src} width={icone.width} height={icone.height} alt="" />}
-                    {servico.slug === 'abertura-de-empresas' && (
-                      <span class="servico__predio">
-                        {predio.map((peca) => (
-                          <span style={`inset: ${peca.inset}`}>
-                            <img src={peca.svg.src} alt="" />
-                          </span>
-                        ))}
-                      </span>
-                    )}
-                  </span>
-                  <div class="servico__texto">
-                    <h3>{servico.titulo}</h3>
-                    <p>{servico.descricao}</p>
-                  </div>
-                </li>
-              );
-            })
-          }
-        </ol>
+        <header class="servicos__topo">
+          <p class="servicos__eyebrow" data-reveal>
+            <img src={ponto.src} width={ponto.width} height={ponto.height} alt="" />
+            Nossas soluções
+          </p>
+          <h2 class="servicos__titulo" id="servicos-titulo" data-reveal style="--atraso: 0.06s">
+            Tudo o que sua <br class="quebra" />empresa precisa para seguir em frente.
+          </h2>
+          <p class="servicos__intro" data-reveal style="--atraso: 0.12s">
+            Cada negócio tem seus próprios desafios, e contar com o suporte certo faz diferença na rotina. Conheça
+            nossas soluções e descubra como podemos ajudar sua empresa em diferentes momentos.
+          </p>
+        </header>
+        <div class="servicos__corpo">
+          <ol class="servicos__lista">
+            {
+              SERVICOS_HOME.map((servico, i) => {
+                const icone = icones[servico.slug];
+                return (
+                  <li class:list={['servico', { 'is-ativo': i === 0 }]} data-reveal style={`--atraso: ${i * 0.06}s`}>
+                    <span class="servico__icone" aria-hidden="true">
+                      {icone && <img src={icone.src} width={icone.width} height={icone.height} alt="" />}
+                      {servico.slug === 'abertura-de-empresas' && (
+                        <span class="servico__predio">
+                          {predio.map((peca) => (
+                            <span style={`inset: ${peca.inset}`}>
+                              <img src={peca.svg.src} alt="" />
+                            </span>
+                          ))}
+                        </span>
+                      )}
+                    </span>
+                    <div class="servico__texto">
+                      <h3>{servico.titulo}</h3>
+                      <p>{servico.descricao}</p>
+                    </div>
+                  </li>
+                );
+              })
+            }
+          </ol>
 
-        <div class="servicos__foto" data-reveal>
-          {
-            SERVICOS_HOME.map((servico, i) => {
-              const imagem = fotos[servico.slug];
-              return (
-                <div class:list={['servicos__camada', { midia: imagem, 'is-ativa': i === 0 }]}>
-                  {imagem ? (
-                    <Image
-                      src={imagem.src}
-                      alt={imagem.alt}
-                      widths={[480, 720, 1120]}
-                      sizes="(min-width: 1024px) 557px, calc(100vw - 40px)"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  ) : (
-                    <EspacoReservado
-                      descricao={`a foto de ${servico.titulo}`}
-                      rotulo={`Foto: ${servico.titulo}`}
-                      tom="medio"
-                    />
-                  )}
-                </div>
-              );
-            })
-          }
+          <div class="servicos__foto" data-reveal>
+            {
+              SERVICOS_HOME.map((servico, i) => {
+                const imagem = fotos[servico.slug];
+                return (
+                  imagem && (
+                    <div
+                      class:list={['servicos__camada', 'midia', { 'is-ativa': i === 0 }]}
+                      style={`--foco: ${imagem.foco}`}
+                    >
+                      <Image
+                        src={imagem.src}
+                        alt={imagem.alt}
+                        widths={[480, 720, imagem.src.width]}
+                        sizes="(min-width: 1024px) 557px, calc(100vw - 40px)"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  )
+                );
+              })
+            }
+          </div>
         </div>
       </div>
     </div>
@@ -128,7 +138,7 @@ const fotos: Record<string, { src: typeof foto; alt: string }> = {
   import { clamp } from '../lib/motion';
   import { etapaServicos } from '../lib/servicos-scroll';
 
-  // Desktop: a lista e a foto ficam fixas enquanto a rolagem passa pelos serviços.
+  // Desktop: o topo (selo, título e texto), a lista e a foto ficam fixos enquanto a rolagem passa pelos serviços.
   // Cada serviço ganha uma fatia do percurso; a barrinha enche e a foto acompanha o serviço em foco.
   // No mobile, a lista e a foto seguem o fluxo normal da página.
   const secao = document.querySelector<HTMLElement>('.servicos');
@@ -202,10 +212,6 @@ const fotos: Record<string, { src: typeof foto; alt: string }> = {
     padding-block: clamp(56px, 7vw, 100px) clamp(64px, 8vw, 120px);
     color: var(--azul-titulo);
     background: var(--branco);
-  }
-  .servicos__grade {
-    display: grid;
-    gap: 40px;
   }
   .servicos__topo {
     display: grid;
@@ -287,10 +293,14 @@ const fotos: Record<string, { src: typeof foto; alt: string }> = {
     height: 52px;
     border-radius: 10px;
     background: var(--azul-claro);
-    transition: transform 0.4s var(--ease-out);
+    transition:
+      transform 0.4s var(--ease-out),
+      background-color 0.5s var(--ease-out),
+      box-shadow 0.5s var(--ease-out);
   }
-  .servico.is-ativo .servico__icone {
-    transform: scale(1.05);
+  .servico__icone > img,
+  .servico__predio {
+    transition: filter 0.5s var(--ease-out);
   }
   .servico__icone > img {
     width: 55%;
@@ -326,7 +336,8 @@ const fotos: Record<string, { src: typeof foto; alt: string }> = {
   .servicos__palco {
     display: grid;
   }
-  .servicos__fixo {
+  .servicos__fixo,
+  .servicos__corpo {
     display: grid;
     gap: 40px;
   }
@@ -354,12 +365,16 @@ const fotos: Record<string, { src: typeof foto; alt: string }> = {
   }
   .servicos__camada :global(img) {
     object-fit: cover;
-    object-position: 45% 50%;
+    object-position: var(--foco, 50% 50%);
   }
 
   @media (min-width: 1024px) {
-    .servicos__grade {
-      row-gap: 64px;
+    /* Tamanhos acompanham a altura da tela para o topo, a lista e a foto caberem juntos no palco. */
+    .servicos__fixo {
+      row-gap: clamp(24px, 4svh, 64px);
+    }
+    .servicos__titulo {
+      font-size: clamp(2.5rem, min(5vw, 6svh), 4.5rem);
     }
     .servicos__topo {
       grid-template-columns: minmax(0, 786fr) minmax(0, 526fr);
@@ -377,23 +392,36 @@ const fotos: Record<string, { src: typeof foto; alt: string }> = {
       align-self: center;
       text-align: right;
     }
-    .servicos__fixo {
+    .servicos__corpo {
       grid-template-columns: minmax(0, 646fr) minmax(0, 557fr);
-      align-items: center;
+      align-items: stretch;
       column-gap: clamp(48px, 8vw, 110px);
+    }
+    .servicos__lista {
+      gap: clamp(8px, 1.6svh, 20px);
     }
     .servico {
       align-items: center;
-      gap: 15px;
-      min-height: 148px;
-      padding: 20px 0 20px 22px;
+      gap: 16px;
+      min-height: clamp(112px, 16svh, 148px);
+      padding: clamp(8px, 1.6svh, 20px) 0 clamp(8px, 1.6svh, 20px) 24px;
+    }
+    .servico h3 {
+      font-size: clamp(1.375rem, min(2.2vw, 3.6svh), 1.9rem);
     }
     .servico__icone {
       width: 80px;
       height: 80px;
     }
+    /* A foto acompanha a altura da lista, sem altura própria. */
     .servicos__foto {
+      aspect-ratio: auto;
+      min-height: 320px;
       border-radius: 32px;
+    }
+    .servicos__camada {
+      position: absolute;
+      inset: 0;
     }
 
     /* Palco: lista e foto ficam fixas enquanto a rolagem passa pelos serviços. */
@@ -402,7 +430,17 @@ const fotos: Record<string, { src: typeof foto; alt: string }> = {
     }
     .servicos.is-palco .servicos__fixo {
       position: sticky;
-      top: max(112px, calc(50vh - 230px));
+      top: 104px;
+    }
+    /* Tópico em foco: quadrado e ícone trocam de cor junto com a barrinha. */
+    .servicos.is-palco .servico.is-ativo .servico__icone {
+      transform: scale(1.05);
+      background-color: var(--azul);
+      box-shadow: 0 10px 24px rgb(31 76 111 / 0.24);
+    }
+    .servicos.is-palco .servico.is-ativo .servico__icone > img,
+    .servicos.is-palco .servico.is-ativo .servico__predio {
+      filter: brightness(0) invert(1);
     }
     .servicos.is-palco .servico:first-child {
       --preenchido: 0;
@@ -425,6 +463,9 @@ const fotos: Record<string, { src: typeof foto; alt: string }> = {
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .servico__icone,
+    .servico__icone > img,
+    .servico__predio,
     .servico::after,
     .servicos.is-palco .servicos__camada,
     .servicos.is-palco .servicos__camada.is-ativa {
