@@ -1,376 +1,78 @@
 ---
+import { Image } from 'astro:assets';
+import fotoAbertura from '../assets/fotos/servico-abertura.webp';
 import logo from '../assets/marca/logo-corintiano.svg';
+import { SERVICOS } from '../lib/servicos';
 
-// Âncoras da Home, como no protótipo aprovado. As seções Sobre nós (#historia) e Conteúdos
-// (#conteudos) chegam nas Issues #19 e #20.
-const links = [
-  { href: '#inicio', label: 'Início' },
-  { href: '#historia', label: 'Sobre nós' },
-  { href: '#servicos', label: 'Serviços' },
-  { href: '#conteudos', label: 'Conteúdos de Valor' },
-];
+// nav-mega (skill design-taste-frontend): Serviços abre o painel com os seis serviços e um cartão.
+// A troca de menu no celular, o foco e o painel são do system.js do kit.
+const colunas = [SERVICOS.slice(0, 3), SERVICOS.slice(3)];
 ---
 
-<header class="header">
-  <div class="header__inner">
-    <a class="logo" href="#inicio" aria-label="Escritório Corintiano, voltar ao início">
-      <!-- URL entre aspas: em desenvolvimento o caminho tem espaço ("Site Corintiano") e, sem aspas, a máscara quebra. -->
-      <span class="logo__marca" style={`--src: url(${JSON.stringify(logo.src)})`}></span>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Pular para o conteúdo</a>
+    <a class="nav__logo" href="#top" aria-label="Escritório Corintiano, voltar ao início">
+      <!-- URL entre aspas: em desenvolvimento o caminho tem espaço ("Site Corintiano"). -->
+      <span class="logo-corintiano" style={`--src: url(${JSON.stringify(logo.src)})`} aria-hidden="true"></span>
     </a>
-
-    <button class="header__menu" type="button" aria-expanded="false" aria-controls="menu-principal">
-      <span class="header__menu-icone" aria-hidden="true"></span>
-      <span class="sr-only">Abrir menu</span>
-    </button>
-
-    <nav class="nav" id="menu-principal" aria-label="Principal">
-      <ul class="nav__lista">
-        {
-          links.map((link, i) => (
-            <li style={`--i: ${i}`}>
-              <a href={link.href}>{link.label}</a>
-            </li>
-          ))
-        }
-      </ul>
-      <a class="btn btn--claro nav__cta" style={`--i: ${links.length}`} href="#contato">
-        Fale com um especialista
-      </a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#servicos"
+          >Serviços <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"
+            ><path
+              d="M3 4.5l3 3 3-3"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path></svg
+          ></a
+        >
+        <div class="nav__menu">
+          <div class="wrap grid">
+            {
+              colunas.map((coluna, i) => (
+                <div class="menu-col span-3">
+                  <p class="t-label">{i === 0 ? 'Rotina da empresa' : 'Pessoas e contabilidade'}</p>
+                  {coluna.map((servico) => (
+                    <a href="#servicos">
+                      {servico.titulo}
+                      <span>{servico.resumo}</span>
+                    </a>
+                  ))}
+                </div>
+              ))
+            }
+            <a class="menu-card span-3 start-10" href="#contato">
+              <div class="panel">
+                <Image
+                  class="frame__img"
+                  src={fotoAbertura}
+                  alt="Mulher sorrindo ao telefone diante do computador, em um escritório"
+                  widths={[320, 640]}
+                  sizes="300px"
+                  data-source="client"
+                  data-subject="atendimento no escritório"
+                />
+              </div>
+              <span class="t-card">Vai abrir uma empresa?</span>
+              <span class="t-small muted">Orientamos cada etapa, do enquadramento ao CNPJ.</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#historia">Sobre nós</a></div>
+      <div class="nav__item"><a class="nav__link" href="#equipe">Equipe</a></div>
+      <div class="nav__item"><a class="nav__link" href="#conteudos">Conteúdos</a></div>
     </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#contato">Converse com um especialista</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"
+        ><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg
+      >
+    </button>
   </div>
-  <span class="header__progresso" aria-hidden="true"></span>
 </header>
-
-<script>
-  import { type Faixa, temaEm } from '../lib/motion';
-
-  const header = document.querySelector<HTMLElement>('.header');
-  const button = header?.querySelector<HTMLButtonElement>('.header__menu');
-  const label = button?.querySelector('.sr-only');
-  const nav = header?.querySelector<HTMLElement>('.nav');
-  const progresso = header?.querySelector<HTMLElement>('.header__progresso');
-
-  /* Menu mobile */
-  const setMenu = (open: boolean, instant = false) => {
-    if (!header || !button || !nav || !label) return;
-    // Abertura ou fechamento pelo teclado acontece sem animação (resposta imediata).
-    nav.classList.toggle('is-instant', instant);
-    header.classList.toggle('is-open', open);
-    button.setAttribute('aria-expanded', String(open));
-    label.textContent = open ? 'Fechar menu' : 'Abrir menu';
-    document.body.classList.toggle('menu-aberto', open);
-    if (open) nav.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
-  };
-
-  button?.addEventListener('click', (event) => {
-    setMenu(button.getAttribute('aria-expanded') !== 'true', event.detail === 0);
-  });
-
-  nav?.addEventListener('click', (event) => {
-    if ((event.target as HTMLElement).closest('a')) setMenu(false, (event as MouseEvent).detail === 0);
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || !header?.classList.contains('is-open')) return;
-    setMenu(false, true);
-    button?.focus();
-  });
-
-  // Ao passar para o layout de desktop, o menu mobile deixa de existir.
-  matchMedia('(min-width: 900px)').addEventListener('change', (event) => {
-    if (event.matches) setMenu(false, true);
-  });
-
-  /* Tema conforme a seção que está embaixo do header, fundo ao rolar e progresso de leitura. */
-  let faixas: Faixa[] = [];
-  let maximo = 1;
-
-  const atualizar = () => {
-    if (!header || !progresso) return;
-    const y = scrollY;
-    const tema = temaEm(y + 40, faixas);
-    if (tema) header.classList.toggle('is-light', tema === 'claro');
-    header.classList.toggle('is-solid', y > 24);
-    progresso.style.transform = `scaleX(${Math.min(1, y / maximo)})`;
-  };
-
-  const medir = () => {
-    faixas = [...document.querySelectorAll<HTMLElement>('[data-header]')].map((el) => {
-      const top = el.getBoundingClientRect().top + scrollY;
-      return { top, bottom: top + el.offsetHeight, escuro: el.dataset.header === 'dark' };
-    });
-    maximo = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    atualizar();
-  };
-
-  addEventListener('scroll', atualizar, { passive: true });
-  let espera = 0;
-  addEventListener('resize', () => {
-    clearTimeout(espera);
-    espera = window.setTimeout(medir, 120);
-  });
-  addEventListener('load', medir);
-  document.fonts?.ready.then(medir);
-  // A Hero muda de altura quando a coreografia liga; mede de novo depois disso.
-  new ResizeObserver(medir).observe(document.body);
-  medir();
-</script>
-
-<style>
-  .header {
-    --header-h: 72px;
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: 50;
-    height: var(--header-h);
-    color: var(--branco);
-    transition:
-      background-color 0.35s var(--ease),
-      color 0.35s var(--ease);
-    animation: drop-in 0.7s var(--ease-out) 0.15s backwards;
-  }
-  .header.is-solid {
-    background: rgb(0 29 55 / 0.55);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-  }
-  .header.is-light {
-    color: var(--azul-titulo);
-  }
-  .header.is-light.is-solid {
-    background: rgb(255 255 255 / 0.86);
-  }
-  .header.is-open {
-    color: var(--branco);
-    background: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  .header__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    width: min(100% - 2 * var(--margem), var(--largura));
-    height: 100%;
-    margin-inline: auto;
-  }
-
-  /* Progresso de leitura da página, preso à borda inferior do header. */
-  .header__progresso {
-    position: absolute;
-    inset: auto 0 0;
-    height: 2px;
-    background: currentColor;
-    opacity: 0.45;
-    transform: scaleX(0);
-    transform-origin: 0 50%;
-    pointer-events: none;
-  }
-  .header.is-open .header__progresso {
-    opacity: 0;
-  }
-
-  /* Logo: os SVGs viram máscara, então a cor acompanha o tema do header. */
-  .logo {
-    position: relative;
-    z-index: 2;
-    display: block;
-    flex: none;
-    width: 156px;
-    aspect-ratio: 454 / 99;
-    border-radius: 4px;
-  }
-  /* O SVG oficial tem fundo transparente; a máscara preserva o contorno e acompanha o tema. */
-  .logo__marca {
-    position: absolute;
-    inset: 0;
-    background: currentColor;
-    -webkit-mask: var(--src) no-repeat center / contain;
-    mask: var(--src) no-repeat center / contain;
-  }
-  /* Botão do menu mobile: dois traços que viram um X. */
-  .header__menu {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    margin-right: -10px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    cursor: pointer;
-  }
-  .header__menu-icone,
-  .header__menu-icone::before {
-    display: block;
-    width: 24px;
-    height: 1.5px;
-    background: currentColor;
-    transition:
-      translate 0.3s var(--ease),
-      rotate 0.3s var(--ease);
-  }
-  .header__menu-icone {
-    position: relative;
-    translate: 0 -4.5px;
-  }
-  .header__menu-icone::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    translate: 0 9px;
-  }
-  .is-open .header__menu-icone {
-    translate: 0 0;
-    rotate: 45deg;
-  }
-  .is-open .header__menu-icone::before {
-    translate: 0 0;
-    rotate: -90deg;
-  }
-
-  /* Mobile: menu em tela cheia sobre o azul-noite. Na saída, só o fundo some, rápido. */
-  .nav {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 32px;
-    padding: calc(var(--header-h) + 16px) var(--margem) 32px;
-    background: var(--azul-noite);
-    color: var(--branco);
-    visibility: hidden;
-    opacity: 0;
-    transition:
-      opacity var(--dur-exit) var(--ease-in),
-      visibility 0s var(--dur-exit);
-  }
-  .is-open .nav {
-    visibility: visible;
-    opacity: 1;
-    transition:
-      opacity 0.32s var(--ease-out),
-      visibility 0s;
-  }
-  .nav__lista {
-    display: grid;
-    gap: 8px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .nav__lista a {
-    display: block;
-    padding: 8px 0;
-    font-size: 2.125rem;
-    line-height: 1.2;
-    text-decoration: none;
-  }
-  /* Os links chegam em sequência; na saída voltam ao início sem ser vistos. */
-  .nav__lista li,
-  .nav__cta {
-    opacity: 0;
-    translate: 0 16px;
-    filter: blur(4px);
-    transition:
-      opacity 0s var(--dur-exit),
-      translate 0s var(--dur-exit),
-      filter 0s var(--dur-exit);
-  }
-  .is-open .nav__lista li,
-  .is-open .nav__cta {
-    opacity: 1;
-    translate: 0 0;
-    filter: none;
-    transition:
-      opacity var(--dur-enter) var(--ease-out) calc(60ms + var(--i) * 45ms),
-      translate 0.55s var(--ease-out) calc(60ms + var(--i) * 45ms),
-      filter var(--dur-enter) var(--ease-out) calc(60ms + var(--i) * 45ms);
-  }
-  .nav.is-instant,
-  .nav.is-instant * {
-    transition: none !important;
-  }
-  .nav__cta {
-    align-self: flex-start;
-  }
-
-  @media (min-width: 900px) {
-    .header {
-      --header-h: 96px;
-    }
-    .logo {
-      width: 200px;
-    }
-    .header__menu {
-      display: none;
-    }
-    .nav,
-    .is-open .nav {
-      position: static;
-      flex-direction: row;
-      align-items: center;
-      gap: 40px;
-      padding: 0;
-      background: none;
-      color: inherit;
-      visibility: visible;
-      opacity: 1;
-      transition: none;
-    }
-    .nav__lista {
-      display: flex;
-      gap: 28px;
-    }
-    .nav__lista a {
-      padding: 8px 0;
-      font-size: 1.0625rem;
-      white-space: nowrap;
-      background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-      transition: background-size 0.28s var(--ease);
-    }
-    .nav__lista a:hover {
-      background-size: 100% 1px;
-    }
-    .nav__lista li,
-    .nav__cta,
-    .is-open .nav__lista li,
-    .is-open .nav__cta {
-      opacity: 1;
-      translate: none;
-      filter: none;
-      transition: none;
-    }
-    .nav__cta {
-      font-size: 1.0625rem;
-      white-space: nowrap;
-    }
-    .is-light .nav__cta {
-      background: var(--azul);
-      color: var(--branco);
-    }
-    .is-light .nav__cta:hover {
-      background: var(--azul-titulo);
-    }
-  }
-  @media (min-width: 1200px) {
-    .logo {
-      width: 236px;
-    }
-    .nav {
-      gap: 56px;
-    }
-    .nav__lista {
-      gap: 32px;
-    }
-    .nav__lista a {
-      font-size: 1.125rem;
-    }
-  }
-</style>

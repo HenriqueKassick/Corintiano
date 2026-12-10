@@ -1,8 +1,6 @@
 ---
-import ClientesSection from '../components/ClientesSection.astro';
 import ContatoSection from '../components/ContatoSection.astro';
 import ConteudosSection from '../components/ConteudosSection.astro';
-import ConversaSection from '../components/ConversaSection.astro';
 import DiferenciaisSection from '../components/DiferenciaisSection.astro';
 import Hero from '../components/Hero.astro';
 import HistoriaSection from '../components/HistoriaSection.astro';
@@ -16,18 +14,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout
   title="Escritório Corintiano | Contabilidade em Sapiranga, RS"
   description="Escritório de contabilidade em Sapiranga desde 1975. Assessoria contábil, fiscal e trabalhista para empresas. Conheça o Corintiano."
+  momentos={['pinned-chapters', 'word-highlight']}
 >
   <SiteHeader />
-  <main id="conteudo">
+  <main id="top">
     <Hero />
     <ServicesSection />
-    <ConversaSection />
     <DiferenciaisSection />
-    <ClientesSection />
     <HistoriaSection />
     <PessoasSection />
     <ConteudosSection />
     <ContatoSection />
   </main>
   <SiteFooter />
+  <!-- Barra de ação do celular (system.js): aparece quando o botão da Hero sai da tela. -->
+  <nav class="actionbar" aria-label="Ação rápida">
+    <a class="btn btn--primary" href="#contato">Converse com um especialista</a>
+  </nav>
 </BaseLayout>

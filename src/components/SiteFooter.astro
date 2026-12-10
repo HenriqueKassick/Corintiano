@@ -1,268 +1,78 @@
 ---
+import { Image } from 'astro:assets';
+import fotoCaderno from '../assets/fotos/provisorias/photo-d183.jpg';
 import logo from '../assets/marca/logo-corintiano.svg';
-import logoNome from '../assets/marca/logo-nome.svg';
-import logoSimbolo from '../assets/marca/logo-simbolo.svg';
-import { CONTATO, LINKS_CONTATO } from '../lib/contato';
+import { CONTATO } from '../lib/contato';
 
+// footer.closing (skill design-taste-frontend): close-photo (o chamado final ao lado de uma foto)
+// e footer-visit (onde fica o escritório, em destaque, com o caminho e o horário).
+// A foto do fechamento é provisória (Wikimedia Commons). TODO: validar com o cliente e trocar.
 const ano = new Date().getFullYear();
 const navegacao = [
-  { href: '#inicio', label: 'Início' },
-  { href: '#historia', label: 'Sobre nós' },
   { href: '#servicos', label: 'Serviços' },
-  { href: '#conteudos', label: 'Conteúdos de Valor' },
+  { href: '#historia', label: 'Sobre nós' },
+  { href: '#equipe', label: 'Equipe' },
+  { href: '#conteudos', label: 'Conteúdos' },
   { href: '#contato', label: 'Contato' },
 ];
+const busca = encodeURIComponent(`${CONTATO.endereco}, ${CONTATO.cidade}, ${CONTATO.uf}`);
 ---
 
-<footer class="rodape" data-header="dark">
-  <div class="rodape__topo">
-    <div class="rodape__marca">
-      <div>
-        <img
-          class="rodape__logo"
-          src={logo.src}
-          width={logo.width}
-          height={logo.height}
-          alt="Escritório Corintiano"
+<footer class="footer closing footer--visit g2" id="rodape" aria-labelledby="fechamento-titulo">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div>
+          <h2 id="fechamento-titulo">Fale com quem acompanha empresas desde 1975</h2>
+          <p class="t-lead">{CONTATO.horario}.</p>
+        </div>
+        <a class="btn btn--primary" href="#contato"
+          >Converse com um especialista<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"
+            ><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"
+            ></path></svg
+          ></a
+        >
+      </div>
+      <div class="close__media">
+        <Image
+          src={fotoCaderno}
+          alt="Caderno aberto com um lápis sobre as páginas, em uma mesa de madeira escura"
+          widths={[640, 960, 1280]}
+          sizes="(max-width: 639px) 960px, (min-width: 1280px) 1280px, 100vw"
           loading="lazy"
-          decoding="async"
+          data-source="library"
+          data-subject="caderno e lápis sobre a mesa"
         />
-        <p class="rodape__lema">Seu sucesso é o nosso compromisso.</p>
-        <p class="rodape__descricao">
-          Há mais de 50 anos, unindo experiência, seriedade e proximidade para acompanhar quem empreende.
-        </p>
-      </div>
-      <div>
-        <h2 class="rodape__titulo">Redes sociais</h2>
-        <!-- TODO: validar com o cliente: endereços de Instagram, Facebook e LinkedIn. -->
-        <ul class="redes">
-          <li><a href={LINKS_CONTATO.whatsapp}>WhatsApp</a></li>
-        </ul>
       </div>
     </div>
-
-    <div class="rodape__principal">
-      <img
-        class="rodape__marca-dagua"
-        src={logoSimbolo.src}
-        width={logoSimbolo.width}
-        height={logoSimbolo.height}
-        alt=""
-        loading="lazy"
-        decoding="async"
-      />
-      <div class="rodape__colunas">
-        <nav aria-label="Rodapé">
-          <h2 class="rodape__titulo">Navegação</h2>
-          <ul>
-            {
-              navegacao.map((link) => (
-                <li>
-                  <a href={link.href}>{link.label}</a>
-                </li>
-              ))
-            }
-          </ul>
-        </nav>
-        <div>
-          <h2 class="rodape__titulo">Informações</h2>
-          <ul>
-            <li>{CONTATO.endereco}, {CONTATO.cidade}/{CONTATO.uf}</li>
-            <li><a href={LINKS_CONTATO.telefone}>{CONTATO.telefone}</a></li>
-            <li><a href={LINKS_CONTATO.email}>{CONTATO.email}</a></li>
-          </ul>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <address class="footer__address">{CONTATO.endereco}</address>
+          <p>
+            {CONTATO.cidade}, {CONTATO.uf} &nbsp;
+            <a class="link" href={`https://www.openstreetmap.org/search?query=${busca}`}>Como chegar</a>
+          </p>
         </div>
-        <div>
-          <h2 class="rodape__titulo">Links institucionais</h2>
-          <!-- TODO: as páginas de Política de Privacidade e Termos de Uso ainda não existem. -->
-          <ul>
-            <li><a href="/politica-de-privacidade/">Política de Privacidade</a></li>
-            <li><a href="/termos-de-uso/">Termos de Uso</a></li>
-          </ul>
+        <div class="span-6 start-7 stack-4">
+          <h3>Horário de atendimento</h3>
+          <dl class="hours" data-tz="America/Sao_Paulo">
+            <dt>Segunda a sexta</dt>
+            <dd>8h às 18h</dd>
+          </dl>
         </div>
       </div>
-      <div class="rodape__legal">
-        <p>© {ano} Escritório Corintiano. Todos os direitos reservados.</p>
-        <p>CNPJ: {CONTATO.cnpj}</p>
+      <nav class="footer__nav" aria-label="Rodapé">
+        <a class="nav__logo" href="#top" aria-label="Escritório Corintiano, voltar ao início">
+          <span class="logo-corintiano" style={`--src: url(${JSON.stringify(logo.src)})`} aria-hidden="true"
+          ></span>
+        </a>
+        {navegacao.map((link) => <a href={link.href}>{link.label}</a>)}
+      </nav>
+      <div class="footer__legal">
+        <span>&copy; {ano} Escritório Corintiano</span>
+        <a class="credits" href="/creditos/">Fotos provisórias via Wikimedia Commons</a>
       </div>
     </div>
-  </div>
-
-  <div class="rodape__assinatura">
-    <p>Contabilidade é no Corintiano.</p>
-    <img
-      class="rodape__palavra"
-      src={logoNome.src}
-      width={logoNome.width}
-      height={logoNome.height}
-      alt=""
-      loading="lazy"
-      decoding="async"
-    />
   </div>
 </footer>
-
-<style>
-  .rodape {
-    position: relative;
-    z-index: 1;
-    padding: 16px 16px 0;
-    overflow: clip;
-    background: var(--azul-profundo);
-    color: var(--branco);
-  }
-  .rodape__topo {
-    display: grid;
-    gap: 12px;
-  }
-  .rodape__marca {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 40px;
-    padding: 24px;
-    border-radius: var(--raio-md);
-    background: linear-gradient(to bottom, var(--azul-noite), var(--azul));
-  }
-  .rodape__logo {
-    display: block;
-    width: 220px;
-    height: auto;
-  }
-  .rodape__lema {
-    margin-top: 24px;
-    font-size: 1.375rem;
-    line-height: 1.2;
-  }
-  .rodape__descricao {
-    max-width: 34ch;
-    margin-top: 8px;
-    color: var(--cinza-300);
-  }
-  .rodape__titulo {
-    margin-bottom: 10px;
-    font-size: 1.0625rem;
-    font-weight: 400;
-    line-height: 1.3;
-  }
-  .redes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .redes a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 14px;
-    border-radius: 10px;
-    background: var(--branco);
-    color: var(--azul-noite);
-    font-size: 0.9375rem;
-    text-decoration: none;
-    transition: background-color 0.25s var(--ease);
-  }
-  .redes a:hover {
-    background: var(--azul-claro);
-  }
-  .rodape__principal {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 40px;
-    padding: 24px;
-    overflow: hidden;
-    border-radius: var(--raio-md);
-    background: var(--azul-noite);
-  }
-  .rodape__marca-dagua {
-    position: absolute;
-    right: -6%;
-    bottom: 14%;
-    width: 62%;
-    height: auto;
-    opacity: 0.04;
-    pointer-events: none;
-  }
-  .rodape__colunas {
-    position: relative;
-    display: grid;
-    gap: 28px;
-  }
-  .rodape__colunas ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .rodape__colunas li {
-    padding-block: 3px;
-    color: var(--cinza-300);
-    overflow-wrap: anywhere;
-  }
-  .rodape__colunas a {
-    display: inline-block;
-    padding-block: 3px;
-    text-decoration: none;
-  }
-  .rodape__colunas a:hover {
-    color: var(--branco);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .rodape__legal {
-    position: relative;
-    display: grid;
-    gap: 4px;
-    padding-top: 18px;
-    border-top: 1px solid rgb(255 255 255 / 0.2);
-    color: var(--cinza-400);
-    font-size: 0.9375rem;
-  }
-  .rodape__assinatura {
-    margin-top: 24px;
-    padding-inline: 4px;
-  }
-  .rodape__assinatura p {
-    margin-bottom: 14px;
-    font-size: 1.125rem;
-  }
-  .rodape__palavra {
-    width: 100%;
-    height: auto;
-    margin-bottom: -1px;
-    translate: 0 14%;
-  }
-
-  @media (min-width: 900px) {
-    .rodape {
-      padding: 24px 24px 0;
-    }
-    .rodape__topo {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
-      gap: 16px;
-      min-height: 480px;
-    }
-    .rodape__marca,
-    .rodape__principal {
-      padding: 32px;
-    }
-    .rodape__colunas {
-      grid-template-columns: 0.8fr 1.2fr 1fr;
-      gap: 32px;
-    }
-    .rodape__legal {
-      display: flex;
-      justify-content: space-between;
-    }
-    .rodape__assinatura {
-      margin-top: 48px;
-    }
-    .rodape__assinatura p {
-      text-align: right;
-    }
-  }
-</style>

@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Créditos das fotos provisórias de banco com licença (Wikimedia Commons), usadas até o cliente
+// enviar as fotos do escritório. TODO: validar com o cliente e remover quando as fotos forem trocadas.
+const fotos = [
+  {
+    onde: 'Diferenciais',
+    autor: 'Shixart1985',
+    licenca: 'CC BY 2.0',
+    licencaUrl: 'https://creativecommons.org/licenses/by/2.0',
+    pagina: 'https://commons.wikimedia.org/wiki/File:Desk_with_notebook_pens_and_glasses.jpg',
+  },
+  {
+    onde: 'Serviços (Assessoria Contábil)',
+    autor: 'Nenad Stojkovic',
+    licenca: 'CC BY 2.0',
+    licencaUrl: 'https://creativecommons.org/licenses/by/2.0/',
+    pagina: 'https://commons.wikimedia.org/wiki/File:Close-up_of_stacked_books._(51539890528).jpg',
+  },
+  {
+    onde: 'Serviços (Serviços Societários)',
+    autor: 'Martin Vorel',
+    licenca: 'Public Domain',
+    licencaUrl:
+      'https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/',
+    pagina: 'https://commons.wikimedia.org/wiki/File:Silver_Pen_and_Envelopes_in_Office_by_Martin_Vorel.jpeg',
+  },
+  {
+    onde: 'Serviços (Folha de Pagamento)',
+    autor: 'Kristin Hardwick',
+    licenca: 'CC0',
+    licencaUrl: 'http://creativecommons.org/publicdomain/zero/1.0/deed.en',
+    pagina: 'https://commons.wikimedia.org/wiki/File:Woman_writing_on_a_notebook_with_a_pen.jpg',
+  },
+  {
+    onde: 'Conteúdos',
+    autor: 'Fructibus',
+    licenca: 'CC0',
+    licencaUrl: 'http://creativecommons.org/publicdomain/zero/1.0/deed.en',
+    pagina: 'https://commons.wikimedia.org/wiki/File:A4_-_A5_-_A6_folders_-_A.jpg',
+  },
+  {
+    onde: 'Rodapé',
+    autor: 'Jan Kahánek',
+    licenca: 'CC0',
+    licencaUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    pagina: 'https://commons.wikimedia.org/wiki/File:Tabel_day_1_(Unsplash).jpg',
+  },
+  {
+    onde: 'Conteúdos',
+    autor: 'screaming_monkey',
+    licenca: 'CC BY-SA 2.0',
+    licencaUrl: 'https://creativecommons.org/licenses/by-sa/2.0',
+    pagina: 'https://commons.wikimedia.org/wiki/File:Shelves_from_a_Saree_shop_(6543977625).jpg',
+  },
+  {
+    onde: 'Conteúdos',
+    autor: 'Gordeonbleu at English Wikipedia',
+    licenca: 'Public domain',
+    licencaUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+    pagina: 'https://commons.wikimedia.org/wiki/File:D_ring_binder.jpg',
+  },
+];
+---
+
+<BaseLayout
+  title="Créditos das fotos | Escritório Corintiano"
+  description="Autores e licenças das fotos provisórias usadas no site do Escritório Corintiano."
+>
+  <main id="top">
+    <section class="section" aria-labelledby="creditos-titulo">
+      <div class="wrap">
+        <div class="section-head">
+          <h1 id="creditos-titulo" class="t-h2">Créditos das fotos</h1>
+          <p>Fotos provisórias do Wikimedia Commons, usadas com a licença de cada autor.</p>
+        </div>
+        <ul class="rows">
+          {
+            fotos.map((foto) => (
+              <li>
+                <span class="rows__name">{foto.onde}</span>
+                <p>
+                  <a href={foto.pagina}>Foto de {foto.autor}</a>, licença <a href={foto.licencaUrl}>{foto.licenca}</a>
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+        <p><a class="link" href="/">Voltar ao início</a></p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
