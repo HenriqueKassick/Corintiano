@@ -1,0 +1,397 @@
+---
+import equipe1 from '../assets/fotos/equipe-1.webp';
+import equipe2 from '../assets/fotos/equipe-2.webp';
+import equipe3 from '../assets/fotos/equipe-3.webp';
+import equipe4 from '../assets/fotos/equipe-4.webp';
+import equipe5 from '../assets/fotos/equipe-5.webp';
+import equipe6 from '../assets/fotos/equipe-6.webp';
+import familiaWerb from '../assets/fotos/familia-werb.webp';
+import AvatarPilha from './bento/AvatarPilha.astro';
+import BentoCard from './bento/BentoCard.astro';
+import ChatBalao from './bento/chat/ChatBalao.astro';
+import ChatCabecalho from './bento/chat/ChatCabecalho.astro';
+import ChatDigitando from './bento/chat/ChatDigitando.astro';
+import ChatJanela from './bento/chat/ChatJanela.astro';
+import CalendarioDecorativo from './bento/rotina/CalendarioDecorativo.astro';
+import RotinaItem from './bento/rotina/RotinaItem.astro';
+import RotinaPainel from './bento/rotina/RotinaPainel.astro';
+import StatusSelo from './bento/rotina/StatusSelo.astro';
+import Foto from './Foto.astro';
+import Selo from './Selo.astro';
+
+// Bento Grid dos diferenciais (Figma: Corintiano-Site, nó 1:5754). Textos: docs/HOME_ARQUITETURA_E_COPY.md, seção 05.
+// Fotos da pilha de avatares escolhidas no Figma (nó 5:113). Sem nome, ficam decorativas.
+// TODO: validar com o cliente: trocar por fotos reais da equipe, com o nome de cada pessoa, antes de publicar.
+const equipe = [equipe1, equipe2, equipe3, equipe4, equipe5, equipe6].map((foto) => ({ foto }));
+---
+
+<section class="diferenciais" data-header="light" aria-labelledby="diferenciais-titulo">
+  <div class="container">
+    <header class="diferenciais__topo" data-reveal>
+      <Selo>Nosso jeito de fazer contabilidade</Selo>
+      <h2 class="titulo-secao" id="diferenciais-titulo">Experiência importa. Proximidade também.</h2>
+      <p class="texto-apoio">
+        Acreditamos que uma boa contabilidade vai além de números e obrigações. Ela também é construída com
+        responsabilidade, confiança e relações próximas de quem faz a empresa acontecer.
+      </p>
+    </header>
+
+    <div class="bento">
+      <BentoCard tom="escuro" class="bento__experiencia" data-reveal="bloco">
+        <Foto
+          src={familiaWerb}
+          alt="Celso, Fabrício e Neusa Werb no escritório do Corintiano"
+          sizes="(min-width: 1080px) 560px, (min-width: 720px) 90vw, 100vw"
+          foco="50% 42%"
+          class="experiencia__foto"
+        />
+        <div class="experiencia__texto">
+          <h3>Mais de 50 anos de experiência</h3>
+          <p>
+            Uma trajetória construída desde 1975, acompanhando empresas e diferentes momentos do mundo dos
+            negócios.
+          </p>
+          <a class="btn btn--claro" href="#contato">Fale com um especialista</a>
+        </div>
+      </BentoCard>
+
+      <BentoCard class="bento__atendimento" data-reveal="bloco" style="--atraso: 0.08s">
+        <div class="bento__texto">
+          <h3>Atendimento próximo</h3>
+          <p>Valorizamos o contato humano, a escuta e a atenção às necessidades de cada empresa.</p>
+        </div>
+        <div class="atendimento__chat" data-loop>
+          <ChatJanela>
+            <ChatCabecalho slot="cabecalho" nome="Atendimento Contábil" iniciais="AC" />
+            <ChatDigitando atraso={0.9} duracao={1.2} />
+            <ChatBalao lado="recebida" hora="10:24" atraso={2}>Olá! Em que podemos ajudar hoje?</ChatBalao>
+            <ChatBalao lado="enviada" hora="10:26" atraso={3} lida>Preciso de orientação sobre a folha.</ChatBalao>
+          </ChatJanela>
+        </div>
+      </BentoCard>
+
+      <BentoCard tom="gelo" class="bento__pessoas" data-reveal="bloco" style="--atraso: 0.12s">
+        <div class="bento__texto">
+          <div data-loop><AvatarPilha pessoas={equipe} /></div>
+          <h3>Pessoas que fazem a diferença</h3>
+          <p>
+            Uma equipe dedicada a oferecer orientação e suporte para os desafios contábeis, fiscais e
+            trabalhistas do dia a dia.
+          </p>
+        </div>
+      </BentoCard>
+
+      <BentoCard tom="azulado" class="bento__compromisso" data-reveal="bloco" style="--atraso: 0.16s">
+        <div class="bento__texto compromisso__texto">
+          <h3>Compromisso em cada detalhe</h3>
+          <p>
+            Levamos a sério as responsabilidades que fazem parte da rotina de quem empreende, com cuidado e
+            atenção às informações e aos prazos.
+          </p>
+        </div>
+        <div class="compromisso__painel" data-loop>
+          <CalendarioDecorativo />
+          <RotinaPainel titulo="Rotina contábil">
+            <StatusSelo slot="status">Em dia</StatusSelo>
+            <RotinaItem>Entrega de obrigações</RotinaItem>
+            <RotinaItem>Folha de pagamento</RotinaItem>
+            <RotinaItem>Apuração de impostos</RotinaItem>
+          </RotinaPainel>
+        </div>
+      </BentoCard>
+    </div>
+  </div>
+</section>
+
+<style>
+  .diferenciais {
+    padding-block: var(--secao);
+    background: var(--cinza-50);
+    color: var(--azul-titulo);
+  }
+  .diferenciais__topo {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  .diferenciais__topo :global(.selo) {
+    justify-self: center;
+  }
+  .diferenciais__topo h2 {
+    max-width: 15em;
+  }
+  .diferenciais__topo .texto-apoio {
+    margin-top: 16px;
+  }
+
+  /* Grade: 1 coluna no celular, 2 no tablet e o bento do Figma (2 + 1 / 1 + 2) no desktop. */
+  .bento {
+    display: grid;
+    gap: 16px;
+  }
+
+  /* Tipografia comum dos cards. */
+  .bento h3 {
+    margin-bottom: 10px;
+    color: var(--azul-noite);
+    font-size: clamp(1.625rem, 2.4vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .bento p {
+    color: var(--cinza-600);
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+  .bento__texto {
+    padding: 28px 24px 24px;
+  }
+
+  /* Mais de 50 anos: foto real com degradê azul por cima. */
+  .bento :global(.bento__experiencia) {
+    min-height: 520px;
+    justify-content: flex-end;
+  }
+  .bento :global(.experiencia__foto) {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -2;
+    height: 62%;
+    background: #0b1a26;
+  }
+  .bento :global(.bento__experiencia)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, var(--azul-noite) 40%, rgb(0 29 55 / 0.45) 56%, rgb(31 76 111 / 0) 78%);
+  }
+  .experiencia__texto {
+    display: grid;
+    justify-items: start;
+    padding: 28px 24px;
+  }
+  .experiencia__texto h3 {
+    max-width: 11em;
+    color: var(--cinza-50);
+  }
+  .experiencia__texto p {
+    max-width: 30em;
+    margin-bottom: 24px;
+    color: var(--cinza-100);
+  }
+  .experiencia__texto .btn {
+    min-width: 220px;
+  }
+
+  /* Atendimento próximo: a janela de chat fica na base do card. */
+  .atendimento__chat {
+    margin-top: auto;
+    padding: 0 16px 20px;
+  }
+
+  /* Pessoas que fazem a diferença. */
+  .bento :global(.bento__pessoas .avatares) {
+    margin-bottom: 20px;
+  }
+
+  /* Compromisso em cada detalhe: texto e painel da rotina. */
+  .compromisso__painel {
+    position: relative;
+    padding: 24px 14px 20px;
+  }
+
+  /*
+   * Motion de entrada (Issue #24). Cada card entra pelo [data-reveal] global, uma única vez.
+   * Por dentro, as sequências ficam pausadas até o card ganhar .is-visible e, depois de uma pausa,
+   * as ilustrações marcadas com [data-loop] recomeçam (Issue #29, script abaixo).
+   * Sem JavaScript ou com movimento reduzido, tudo aparece no estado final.
+   */
+  :global(.js) .bento :global(.experiencia__foto) {
+    transform-origin: 70% 40%;
+    animation:
+      foto-assenta 1.6s var(--ease-out) 0.1s both paused,
+      foto-respira 14s ease-in-out 1.7s infinite alternate paused;
+  }
+  :global(.js) .experiencia__texto > *,
+  :global(.js) .compromisso__texto > * {
+    animation: texto-sobe 0.7s var(--ease-out) calc(var(--atraso, 0s) + 0.25s + var(--ordem, 0) * 0.1s) both paused;
+  }
+  .experiencia__texto > :nth-child(2),
+  .compromisso__texto > :nth-child(2) {
+    --ordem: 1;
+  }
+  .experiencia__texto > :nth-child(3),
+  .compromisso__texto > :nth-child(3) {
+    --ordem: 2;
+  }
+  :global(.js) .bento :global(.is-visible .experiencia__foto),
+  :global(.js .is-visible) .experiencia__texto > *,
+  :global(.js .is-visible) .compromisso__texto > * {
+    animation-play-state: running;
+  }
+
+  @keyframes foto-assenta {
+    from {
+      transform: scale(1.08);
+    }
+  }
+  @keyframes texto-sobe {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  /* Depois de assentar, a foto "respira" devagar, sem parar, para o card nunca ficar estático. */
+  @keyframes foto-respira {
+    to {
+      transform: scale(1.05);
+    }
+  }
+
+  @media (min-width: 720px) {
+    .bento {
+      grid-template-columns: 1fr 1fr;
+    }
+    .bento :global(.bento__experiencia),
+    .bento :global(.bento__compromisso) {
+      grid-column: 1 / -1;
+    }
+    .bento :global(.bento__experiencia) {
+      min-height: 420px;
+      justify-content: center;
+    }
+    .bento :global(.experiencia__foto) {
+      inset: 0 0 0 auto;
+      width: 70%;
+      height: 100%;
+    }
+    .bento :global(.bento__experiencia)::before {
+      /* Degradê do Figma: azul translúcido à direita, azul-noite à esquerda, sob o texto. */
+      background: linear-gradient(268.8deg, rgb(31 76 111 / 0.2) 13%, var(--azul-noite) 72%);
+    }
+    .experiencia__texto {
+      max-width: 62%;
+      padding: 40px 36px;
+    }
+    .bento :global(.bento__pessoas) {
+      justify-content: center;
+    }
+    .bento :global(.bento__compromisso) {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      align-items: center;
+    }
+    .compromisso__texto {
+      padding: 40px 0 40px 36px;
+    }
+    .compromisso__painel {
+      padding: 48px 36px 40px 24px;
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .diferenciais__topo {
+      margin-bottom: 56px;
+    }
+    .bento {
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: minmax(420px, auto);
+    }
+    .bento :global(.bento__experiencia),
+    .bento :global(.bento__compromisso) {
+      grid-column: span 2;
+    }
+    .bento :global(.experiencia__foto) {
+      width: 72%;
+    }
+    .experiencia__texto {
+      max-width: 52%;
+      padding: 48px 40px;
+    }
+    .bento__texto {
+      padding: 36px 28px 28px;
+    }
+    .compromisso__texto {
+      padding: 48px 0 48px 44px;
+    }
+    .compromisso__painel {
+      padding: 56px 56px 48px 32px;
+    }
+  }
+</style>
+
+<script>
+  import { atrasoReinicio, SAIDA_LOOP_MS } from '../lib/bento-loop';
+
+  // Recomeça as sequências das ilustrações do Bento (chat, rotina e avatares) depois de uma pausa.
+  // Só roda com o card na tela e a aba ativa; com movimento reduzido, tudo fica no estado final.
+  const reduzido = matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const alvo of document.querySelectorAll<HTMLElement>('.bento [data-loop]')) {
+    const card = alvo.closest<HTMLElement>('[data-reveal]');
+    if (!card) continue;
+    let visivel = false;
+    let pendente = false;
+    let iniciado = false;
+
+    const animacoes = () =>
+      alvo
+        .getAnimations({ subtree: true })
+        .filter((a) => a instanceof CSSAnimation && a.effect?.getComputedTiming().iterations !== Infinity);
+
+    const agendar = () => {
+      const fins = animacoes().map((a) => Number(a.effect?.getComputedTiming().endTime ?? 0));
+      window.setTimeout(tentar, atrasoReinicio(fins));
+    };
+
+    const reiniciar = async () => {
+      pendente = false;
+      // Saída curta e discreta; a entrada é a própria sequência, que já começa suave.
+      const saida = alvo.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: SAIDA_LOOP_MS,
+        easing: 'cubic-bezier(0.55, 0, 1, 0.45)',
+        fill: 'forwards',
+      });
+      await saida.finished;
+      for (const a of animacoes()) {
+        a.currentTime = 0;
+        a.play();
+      }
+      saida.cancel();
+      alvo.dataset.ciclo = String(Number(alvo.dataset.ciclo ?? 0) + 1);
+      agendar();
+    };
+
+    function tentar() {
+      if (!visivel || document.hidden || reduzido.matches) {
+        pendente = true;
+        return;
+      }
+      void reiniciar();
+    }
+
+    // Fora da tela, espera: ao voltar, o visitante vê a sequência desde o começo.
+    new IntersectionObserver(([entrada]) => {
+      visivel = entrada?.isIntersecting ?? false;
+      if (visivel && pendente) void reiniciar();
+    }).observe(card);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && visivel && pendente) void reiniciar();
+    });
+
+    // A primeira sequência começa quando o card ganha .is-visible (reveal global).
+    const comecar = () => {
+      if (iniciado || !card.classList.contains('is-visible') || reduzido.matches) return;
+      iniciado = true;
+      agendar();
+    };
+    new MutationObserver(comecar).observe(card, { attributes: true, attributeFilter: ['class'] });
+    comecar();
+  }
+</script>

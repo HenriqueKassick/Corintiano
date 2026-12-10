@@ -16,7 +16,9 @@
       "!**/playwright-report",
       "!**/test-results",
       "!**/.stryker-tmp",
-      "!prototipo"
+      "!prototipo",
+      "!.claude",
+      "!src/assets"
     ]
   },
   "formatter": {
@@ -52,6 +54,16 @@
           "correctness": {
             "noUnusedVariables": "off",
             "noUnusedImports": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/styles/global.css"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noImportantStyles": "off"
           }
         }
       }

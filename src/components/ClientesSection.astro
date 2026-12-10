@@ -1,0 +1,198 @@
+---
+import Selo from './Selo.astro';
+
+// Logos ilustrativos, com nomes de "lorem ipsum", só para mostrar a composição da parede (Issue #29).
+// Não são clientes reais: marcas reais só entram com autorização (CLAUDE.md, seção 7, item 08).
+// TODO: validar com o cliente: trocar pelos logos autorizados antes de publicar.
+type Marca = 'circulo' | 'losango' | 'triangulo' | 'aneis' | 'barras' | 'folha' | 'hexagono' | 'arco';
+type Logo = { nome: string; marca: Marca; estilo?: 'caixa-alta' | 'serifa' | 'forte' };
+const logos: Logo[] = [
+  { nome: 'Logoipsum', marca: 'circulo', estilo: 'forte' },
+  { nome: 'Ipsum & Filhos', marca: 'losango', estilo: 'serifa' },
+  { nome: 'Dolor', marca: 'triangulo', estilo: 'caixa-alta' },
+  { nome: 'Sitamet', marca: 'aneis' },
+  { nome: 'Consec', marca: 'barras', estilo: 'caixa-alta' },
+  { nome: 'Adipisci', marca: 'folha', estilo: 'serifa' },
+  { nome: 'Elitra', marca: 'hexagono', estilo: 'forte' },
+  { nome: 'Tempor', marca: 'arco' },
+];
+const colunas = [
+  { amplitude: -190, logos: logos.slice(0, 4) },
+  { amplitude: 190, logos: logos.slice(4) },
+];
+const escuros = new Set(['Consec', 'Elitra']);
+---
+
+<section class="clientes" data-header="light" aria-labelledby="clientes-titulo">
+  <div class="container clientes__grade">
+    <div class="clientes__intro" data-reveal>
+      <Selo>Quem confia no nosso trabalho</Selo>
+      <h2 class="titulo-secao" id="clientes-titulo">A confiança se constrói todos os dias.</h2>
+      <p class="texto-apoio">
+        Ao longo da nossa história, tivemos a oportunidade de caminhar ao lado de diferentes empresas,
+        construindo relações que representam muito mais do que números.
+      </p>
+      <p class="texto-apoio">
+        Cada cliente faz parte dessa trajetória e reforça o nosso compromisso de continuar fazendo um trabalho
+        sério, próximo e responsável.
+      </p>
+    </div>
+
+    <!-- Colunas que andam em sentidos opostos ao rolar. -->
+    <div class="parede" data-scroll-host role="img" aria-label="Logos ilustrativos de empresas clientes">
+      {
+        colunas.map((coluna, c) => (
+          <div class:list={['parede__coluna', { 'parede__coluna--b': c === 1 }]} data-parallax={coluna.amplitude}>
+            {coluna.logos.map((logo) => (
+              <div
+                class:list={['logo-cliente', { 'logo-cliente--escuro': escuros.has(logo.nome) }]}
+                data-reveal="bloco"
+              >
+                <span class:list={['logo-exemplo', logo.estilo && `logo-exemplo--${logo.estilo}`]}>
+                  <svg class="logo-exemplo__marca" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+                    {logo.marca === 'circulo' && (
+                      <>
+                        <circle cx="16" cy="16" r="14" fill="currentColor" />
+                        <circle cx="16" cy="16" r="6" fill="var(--fundo-logo)" />
+                      </>
+                    )}
+                    {logo.marca === 'losango' && <path d="M16 2 30 16 16 30 2 16Z" fill="currentColor" />}
+                    {logo.marca === 'triangulo' && <path d="M16 3 30 28H2Z" fill="currentColor" />}
+                    {logo.marca === 'aneis' && (
+                      <g fill="none" stroke="currentColor" stroke-width="3">
+                        <circle cx="12" cy="16" r="8" />
+                        <circle cx="20" cy="16" r="8" />
+                      </g>
+                    )}
+                    {logo.marca === 'barras' && (
+                      <g fill="currentColor">
+                        <rect x="3" y="14" width="6" height="15" rx="1.5" />
+                        <rect x="13" y="8" width="6" height="21" rx="1.5" />
+                        <rect x="23" y="3" width="6" height="26" rx="1.5" />
+                      </g>
+                    )}
+                    {logo.marca === 'folha' && <path d="M5 27C5 12 14 4 28 4c0 14-8 23-23 23Z" fill="currentColor" />}
+                    {logo.marca === 'hexagono' && (
+                      <path d="m16 2 12 7v14l-12 7-12-7V9Z" fill="none" stroke="currentColor" stroke-width="3" />
+                    )}
+                    {logo.marca === 'arco' && (
+                      <path d="M4 26a12 12 0 0 1 24 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+                    )}
+                  </svg>
+                  <span class="logo-exemplo__nome">{logo.nome}</span>
+                </span>
+              </div>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .clientes {
+    padding-block: var(--secao);
+    overflow: clip;
+    color: var(--azul-titulo);
+  }
+  .clientes__intro h2 {
+    margin-bottom: 18px;
+  }
+  .clientes__intro .texto-apoio + .texto-apoio {
+    margin-top: 14px;
+  }
+  .parede {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .parede__coluna {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    will-change: transform;
+  }
+  .parede__coluna--b {
+    margin-top: 48px;
+  }
+  .logo-cliente {
+    --fundo-logo: var(--cinza-100);
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    padding: 12px;
+    border-radius: var(--raio-md);
+    background: var(--fundo-logo);
+    color: var(--cinza-800);
+    font-size: 0.9375rem;
+    text-align: center;
+  }
+  .logo-cliente--escuro {
+    --fundo-logo: var(--azul-noite);
+    color: var(--branco);
+  }
+  .logo-exemplo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: clamp(1rem, 1.6vw, 1.375rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    opacity: 0.85;
+  }
+  .logo-exemplo__marca {
+    flex: none;
+    width: 1.4em;
+    height: 1.4em;
+  }
+  .logo-exemplo--forte {
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .logo-exemplo--caixa-alta {
+    font-size: clamp(0.875rem, 1.3vw, 1.125rem);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .logo-exemplo--serifa {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  @media (min-width: 900px) {
+    .clientes__grade {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: start;
+      gap: 72px;
+    }
+    /* Introdução centralizada na altura da tela enquanto a parede de logos rola. */
+    .clientes__intro {
+      position: sticky;
+      top: 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      min-height: calc(100svh - 96px);
+    }
+    .parede {
+      gap: 20px;
+      margin-block: 120px;
+    }
+    .parede__coluna {
+      gap: 20px;
+    }
+    .parede__coluna--b {
+      margin-top: 110px;
+    }
+    .logo-cliente {
+      aspect-ratio: 370 / 330;
+    }
+  }
+</style>

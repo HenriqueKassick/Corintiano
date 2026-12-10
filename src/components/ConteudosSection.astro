@@ -1,0 +1,95 @@
+---
+import EspacoReservado from './EspacoReservado.astro';
+import Selo from './Selo.astro';
+
+// TODO: validar com o cliente: ligar aos artigos reais quando o blog existir (CLAUDE.md, seção 6).
+const artigos = [
+  'CNPJ para aluguel de imóveis: IBS e CBS mudam a tributação?',
+  'Contabilidade para comércio: como funciona? Quais os pontos de atenção?',
+  'Lucro Presumido na Reforma Tributária: o que muda na tributação?',
+];
+---
+
+<section class="conteudos" id="conteudos" data-header="light" aria-labelledby="conteudos-titulo">
+  <div class="container conteudos__grade">
+    <div class="conteudos__intro" data-reveal>
+      <Selo>Conteúdos de valor</Selo>
+      <h2 class="titulo-secao" id="conteudos-titulo">Informação que ajuda sua empresa a ir mais longe.</h2>
+      <p class="texto-apoio">
+        O mundo dos negócios está sempre mudando, e acompanhar essas transformações faz parte de uma boa gestão.
+        Por aqui, compartilhamos conteúdos sobre contabilidade, legislação, tributos e assuntos que fazem parte
+        da rotina de quem empreende.
+      </p>
+      <a class="btn btn--azul" href="/conteudos/">Ver todos os conteúdos</a>
+    </div>
+    {
+      artigos.map((titulo, i) => (
+        <article class="artigo" data-reveal style={`--atraso: ${i * 0.08}s`}>
+          <EspacoReservado descricao="a imagem do artigo" rotulo="Imagem do artigo" />
+          <h3>{titulo}</h3>
+          <a class="link-seta" href="/conteudos/" aria-label={`Ler artigo: ${titulo}`}>
+            Ler artigo
+          </a>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .conteudos {
+    padding-block: var(--secao);
+    color: var(--azul-titulo);
+  }
+  .conteudos__grade {
+    display: grid;
+    gap: 40px;
+  }
+  .conteudos__intro h2 {
+    margin-bottom: 14px;
+    font-size: clamp(2rem, 3.4vw, 2.875rem);
+  }
+  .conteudos__intro .btn {
+    margin-top: 24px;
+  }
+  .artigo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .artigo :global(.espaco) {
+    width: 100%;
+    aspect-ratio: 368 / 320;
+    border-radius: var(--raio-lg);
+    transition: translate 0.5s var(--ease);
+  }
+  .artigo:hover :global(.espaco) {
+    translate: 0 -4px;
+  }
+  .artigo h3 {
+    margin: 18px 0 8px;
+    font-size: 1.375rem;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+
+  @media (min-width: 720px) {
+    .conteudos__grade {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px 20px;
+    }
+    .conteudos__intro {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 1200px) {
+    .conteudos__grade {
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+      gap: 24px;
+    }
+    .conteudos__intro {
+      grid-column: auto;
+      padding-right: 24px;
+    }
+  }
+</style>
