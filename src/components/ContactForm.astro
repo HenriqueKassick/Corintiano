@@ -22,24 +22,38 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
 ---
 
 <form class="contact-form" data-endpoint={endpoint} novalidate>
-  <div class="field">
+  <div class="field field--inteiro">
     <label for="f-nome">Nome completo</label>
-    <input id="f-nome" name="nome" autocomplete="name" required={isRequired('nome')} />
+    <input id="f-nome" name="nome" autocomplete="name" placeholder="Seu nome" required={isRequired('nome')} />
     <p class="field__err" id="f-nome-e"></p>
   </div>
   <div class="field">
     <label for="f-telefone">Telefone / WhatsApp</label>
-    <input id="f-telefone" name="telefone" type="tel" autocomplete="tel" required={isRequired('telefone')} />
+    <input
+      id="f-telefone"
+      name="telefone"
+      type="tel"
+      autocomplete="tel"
+      placeholder="(DDD) Número"
+      required={isRequired('telefone')}
+    />
     <p class="field__err" id="f-telefone-e"></p>
   </div>
   <div class="field">
     <label for="f-email">E-mail</label>
-    <input id="f-email" name="email" type="email" autocomplete="email" required={isRequired('email')} />
+    <input
+      id="f-email"
+      name="email"
+      type="email"
+      autocomplete="email"
+      placeholder="Seu melhor e-mail"
+      required={isRequired('email')}
+    />
     <p class="field__err" id="f-email-e"></p>
   </div>
   <div class="field">
     <label for="f-empresa">Empresa</label>
-    <input id="f-empresa" name="empresa" autocomplete="organization" />
+    <input id="f-empresa" name="empresa" autocomplete="organization" placeholder="Nome da sua empresa" />
   </div>
   <div class="field">
     <label for="f-servico">Serviço de interesse</label>
@@ -49,12 +63,21 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
     </select>
     <p class="field__err" id="f-servico-e"></p>
   </div>
-  <div class="field">
+  <div class="field field--inteiro">
     <label for="f-mensagem">Mensagem</label>
-    <textarea id="f-mensagem" name="mensagem" rows="3"></textarea>
+    <textarea id="f-mensagem" name="mensagem" rows="3" placeholder="Conte um pouco sobre o que você precisa"
+    ></textarea>
   </div>
-  <button class="form__submit" type="submit">Enviar mensagem</button>
-  <p class="form__status" role="status"></p>
+  <!-- TODO: a página de Política de Privacidade ainda não existe (CLAUDE.md, seção 6). -->
+  <p class="form__privacidade field--inteiro">
+    Seus dados serão utilizados para responder ao seu contato. Saiba mais em nossa{' '}
+    <a href="/politica-de-privacidade/">Política de Privacidade</a>.
+  </p>
+  <button class="form__submit field--inteiro" type="submit">
+    <span class="form__spinner" aria-hidden="true"></span>
+    <span class="form__label">Enviar mensagem</span>
+  </button>
+  <p class="form__status field--inteiro" role="status"></p>
 </form>
 
 <script>
@@ -91,24 +114,226 @@ const isRequired = (name: string) => (REQUIRED_FIELDS as readonly string[]).incl
       });
     }
 
+    const label = submit?.querySelector<HTMLElement>('.form__label');
+    const idleLabel = label?.textContent ?? '';
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let busy = false;
+
+    // Saída da mensagem anterior: mais curta e discreta que a entrada.
+    const hideStatus = async () => {
+      if (!status?.textContent) return;
+      if (!reducedMotion.matches) {
+        status.classList.add('is-leaving');
+        await new Promise((done) => setTimeout(done, 200));
+      }
+      status.classList.remove('is-leaving');
+      status.textContent = '';
+    };
+
+    const setLoading = (on: boolean) => {
+      if (!submit || !label) return;
+      // aria-disabled em vez de disabled: o botão não perde o foco durante o envio.
+      submit.classList.toggle('is-loading', on);
+      if (on) submit.setAttribute('aria-busy', 'true');
+      else submit.removeAttribute('aria-busy');
+      submit.setAttribute('aria-disabled', String(on));
+      label.textContent = on ? 'Enviando…' : idleLabel;
+    };
+
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (!status || !submit) return;
-      status.textContent = '';
+      if (!status || !submit || busy) return;
       const invalid = fields.filter((field) => !check(field));
       if (invalid.length > 0) {
+        await hideStatus();
         invalid[0]?.focus();
         return;
       }
-      submit.disabled = true;
-      submit.setAttribute('aria-busy', 'true');
+      busy = true;
+      setLoading(true);
       const payload = Object.fromEntries(new FormData(form)) as Record<string, string>;
-      const result = await submitContact(payload, form.dataset.endpoint ?? '/api/contato');
-      submit.disabled = false;
-      submit.removeAttribute('aria-busy');
-      status.textContent = result.ok ? SUCCESS : FAILURE;
+      const [result] = await Promise.all([
+        submitContact(payload, form.dataset.endpoint ?? '/api/contato'),
+        hideStatus(),
+      ]);
+      setLoading(false);
+      busy = false;
       status.dataset.state = result.ok ? 'success' : 'error';
+      status.textContent = result.ok ? SUCCESS : FAILURE;
       if (result.ok) form.reset();
     });
   }
 </script>
+
+<style>
+  .contact-form {
+    display: grid;
+    gap: 14px;
+  }
+  .field {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+  }
+  .field label {
+    color: var(--cinza-800);
+    font-size: 0.9375rem;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 14px;
+    border: 1px solid var(--cinza-300);
+    border-radius: 12px;
+    background: var(--cinza-50);
+    color: var(--azul-titulo);
+    font: inherit;
+    font-size: 1rem;
+    transition:
+      border-color 0.2s var(--ease),
+      background-color 0.2s var(--ease);
+  }
+  .field textarea {
+    display: block;
+    resize: vertical;
+  }
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: var(--cinza-600);
+  }
+  .field input:hover,
+  .field select:hover,
+  .field textarea:hover {
+    border-color: var(--cinza-600);
+  }
+  .field :focus-visible {
+    outline: 2px solid var(--azul);
+    outline-offset: 1px;
+    border-color: var(--azul);
+    background: var(--branco);
+  }
+  .field [aria-invalid='true'] {
+    border-color: var(--azul);
+    border-width: 2px;
+  }
+
+  /* Erro do campo: entra curto, logo abaixo do campo. */
+  .field__err {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--azul);
+    animation: enter-sm 0.24s var(--ease-out) backwards;
+  }
+  .field__err:empty {
+    display: none;
+  }
+
+  .form__privacidade {
+    margin: 0;
+    color: var(--cinza-600);
+    font-size: 0.875rem;
+  }
+  .form__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 20px;
+    border: 0;
+    border-radius: 15px;
+    background: var(--azul-noite);
+    color: var(--branco);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 0.25s var(--ease),
+      transform var(--dur-press) var(--ease-out);
+  }
+  .form__submit:hover {
+    background: var(--azul);
+  }
+  .form__submit:active {
+    transform: scale(0.97);
+  }
+  .form__submit:focus-visible {
+    outline: 2px solid var(--azul);
+    outline-offset: 3px;
+  }
+
+  /* Envio em andamento: indicador giratório ao lado do texto. */
+  .form__spinner {
+    display: none;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+  }
+  .form__submit.is-loading {
+    cursor: progress;
+  }
+  .form__submit.is-loading .form__spinner {
+    display: block;
+    animation:
+      spin 0.7s linear infinite,
+      fade-in 0.2s var(--ease-out) backwards;
+  }
+
+  /* Resultado do envio: entrada suave com ícone; saída curta. */
+  .form__status {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--cinza-100);
+    color: var(--cinza-800);
+    animation: enter var(--dur-enter) var(--ease-out) backwards;
+  }
+  .form__status:empty {
+    display: none;
+  }
+  .form__status::before {
+    content: '✓';
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--azul);
+    color: var(--branco);
+    font-size: 13px;
+    line-height: 1;
+    animation: pop 0.4s var(--ease-out) 0.12s backwards;
+  }
+  .form__status[data-state='error'] {
+    background: var(--azul);
+    color: var(--branco);
+  }
+  .form__status[data-state='error']::before {
+    content: '!';
+    background: var(--branco);
+    color: var(--azul);
+  }
+  .form__status.is-leaving {
+    animation: leave var(--dur-exit) var(--ease-in) forwards;
+  }
+
+  @media (min-width: 620px) {
+    .contact-form {
+      grid-template-columns: 1fr 1fr;
+    }
+    .field--inteiro {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -1,0 +1,180 @@
+---
+import { CONTATO, LINKS_CONTATO } from '../lib/contato';
+import EspacoReservado from './EspacoReservado.astro';
+---
+
+<!-- CTA intermediário: convite para conversar, com os canais diretos. -->
+<section class="conversa" data-header="light" aria-labelledby="conversa-titulo">
+  <div class="container">
+    <h2 class="conversa__titulo" id="conversa-titulo" data-reveal>
+      Cada empresa tem uma história. <span>Queremos conhecer a sua.</span>
+    </h2>
+    <div class="conversa__painel">
+      <div class="conversa__texto" data-reveal>
+        <p>
+          Seja para começar um negócio, organizar a rotina ou enfrentar novos desafios, estamos aqui para ouvir
+          você e entender como podemos ajudar.
+        </p>
+        <div class="conversa__acoes">
+          <a class="btn btn--claro" href="#contato">Vamos conversar?</a>
+          <ul class="canais" aria-label="Outros canais">
+            <li>
+              <a href={LINKS_CONTATO.whatsapp} aria-label="Falar pelo WhatsApp">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M20.5 11.6a8.6 8.6 0 0 1-12.7 7.6L3.5 20.5l1.4-4.1a8.6 8.6 0 1 1 15.6-4.8Z"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"></path>
+                  <path
+                    d="M9 8.6c.2-.4.6-.5.9-.4l.6.2.8 1.8-.6.8c.4.9 1.2 1.7 2.1 2.1l.8-.6 1.8.8.2.6c.1.4-.1.8-.5 1-1.7.8-6-2.7-5.9-5.6 0-.3.2-.6.4-.9Z"
+                    fill="currentColor"></path>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href={LINKS_CONTATO.telefone} aria-label={`Ligar para ${CONTATO.telefone}`}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M5.2 3.5h3l1.5 4-2 1.3a11 11 0 0 0 5.5 5.5l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3.2 5.7a2 2 0 0 1 2-2.2Z"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"></path>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href={LINKS_CONTATO.email} aria-label="Enviar e-mail">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.5"
+                  ></rect>
+                  <path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="conversa__midia-area">
+        <EspacoReservado
+          class="conversa__midia"
+          descricao="a foto de atendimento"
+          rotulo="Foto de atendimento"
+          tom="medio"
+          data-parallax="-60"
+          data-rotate="5"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .conversa {
+    padding-block: var(--secao);
+    overflow: clip;
+    color: var(--azul-titulo);
+  }
+  .conversa__titulo {
+    font-size: clamp(2.625rem, 8vw, 7rem);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .conversa__titulo span {
+    display: block;
+    color: var(--cinza-500);
+  }
+  .conversa__painel {
+    position: relative;
+    margin-top: 32px;
+    padding: 32px 24px 0;
+    overflow: hidden;
+    border-radius: var(--raio-lg);
+    background: var(--azul-noite);
+    color: var(--branco);
+  }
+  .conversa__texto p {
+    max-width: 26em;
+    font-size: 1.25rem;
+    line-height: 1.35;
+  }
+  .conversa__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .canais {
+    display: flex;
+    margin: 0;
+    padding: 4px;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    border-radius: 100px;
+    list-style: none;
+  }
+  .canais a {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    transition:
+      background-color 0.25s var(--ease),
+      color 0.25s var(--ease);
+  }
+  .canais a:hover {
+    background: var(--branco);
+    color: var(--azul-noite);
+  }
+  .conversa__midia-area {
+    margin-top: 32px;
+  }
+  .conversa__midia-area :global(.conversa__midia) {
+    height: 240px;
+    border-radius: var(--raio-lg) var(--raio-lg) 0 0;
+  }
+
+  @media (min-width: 900px) {
+    .conversa__titulo {
+      position: relative;
+      z-index: 1;
+      width: 60%;
+      font-size: clamp(3.25rem, 5.9vw, 5.5rem);
+    }
+    /* A foto passa da borda de cima do painel; o recorte só corta embaixo. */
+    .conversa__painel {
+      display: flex;
+      align-items: center;
+      min-height: 420px;
+      margin-top: 48px;
+      padding: 72px 64px;
+      overflow: visible;
+      border-radius: 32px;
+      clip-path: inset(-600px -200px 0 -200px round 0 0 32px 32px);
+    }
+    .conversa__texto {
+      position: relative;
+      z-index: 1;
+      width: 54%;
+    }
+    .conversa__texto p {
+      font-size: 1.5rem;
+    }
+    .conversa__midia-area {
+      position: absolute;
+      right: 6%;
+      bottom: -70px;
+      width: 30%;
+      margin: 0;
+    }
+    .conversa__midia-area :global(.conversa__midia) {
+      height: 780px;
+      border-radius: 32px;
+      transform-origin: 50% 100%;
+      will-change: transform;
+    }
+  }
+</style>
